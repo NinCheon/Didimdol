@@ -1,0 +1,210 @@
+{
+    "version": "1.0.0",
+    "layout_name": "didimdol/notice_detail",
+    "extends": "_user_base",
+    "permissions": [],
+    "data_sources": [
+        {
+            "id": "notice",
+            "type": "api",
+            "endpoint": "/api/modules/sirsoft-board/boards/notice/posts/{{route.id}}",
+            "method": "GET",
+            "auto_fetch": true,
+            "auth_mode": "optional",
+            "refetchOnMount": true,
+            "errorHandling": {
+                "403": {
+                    "handler": "showErrorPage",
+                    "params": {
+                        "target": "content"
+                    }
+                },
+                "404": {
+                    "handler": "showErrorPage",
+                    "params": {
+                        "target": "content"
+                    }
+                }
+            }
+        }
+    ],
+    "slots": {
+        "content": [
+            {
+                "type": "basic",
+                "name": "Div",
+                "props": {
+                    "className": "mx-auto flex w-full max-w-[1200px] flex-col gap-5 px-1 pb-6 pt-3 lg:gap-[30px] lg:px-0 lg:pb-[60px] lg:pt-9 lg:gap-7",
+                    "data-testid": "didimdol-notice-detail"
+                },
+                "children": [
+                    {
+                        "type": "basic",
+                        "name": "Div",
+                        "props": {
+                            "className": "hidden lg:block"
+                        },
+                        "children": [
+                            {
+                                "type": "basic",
+                                "name": "Div",
+                                "props": {
+                                    "className": "flex w-full flex-col"
+                                },
+                                "children": [
+                                    {
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "props": {
+                                            "className": "flex flex-wrap items-center gap-2 text-[12px] leading-[1.65] tracking-[-0.4px] text-didim-muted dark:text-gray-400"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "Button",
+                                                "props": {
+                                                    "className": "hover:text-didim-green cursor-pointer",
+                                                    "type": "button"
+                                                },
+                                                "actions": [
+                                                    {
+                                                        "type": "click",
+                                                        "handler": "navigate",
+                                                        "params": {
+                                                            "path": "/"
+                                                        }
+                                                    }
+                                                ],
+                                                "text": "$t:didimdol.nav.home"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "props": {
+                                                    "className": "text-didim-line"
+                                                },
+                                                "text": "/"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Button",
+                                                "props": {
+                                                    "className": "hover:text-didim-green cursor-pointer",
+                                                    "type": "button"
+                                                },
+                                                "actions": [
+                                                    {
+                                                        "type": "click",
+                                                        "handler": "navigate",
+                                                        "params": {
+                                                            "path": "/notice",
+                                                            "mergeQuery": true,
+                                                            "query": {}
+                                                        }
+                                                    }
+                                                ],
+                                                "text": "$t:didimdol.nav.notice"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "type": "basic",
+                        "name": "Div",
+                        "props": {
+                            "className": "flex w-full flex-col gap-3 rounded-[22px] bg-didim-mint p-[18px] lg:gap-4 lg:rounded-[20px] lg:p-9 dark:bg-gray-800"
+                        },
+                        "children": [
+                            {
+                                "type": "basic",
+                                "name": "Div",
+                                "props": {
+                                    "className": "flex items-center gap-2"
+                                },
+                                "children": [
+                                    {
+                                        "type": "basic",
+                                        "name": "Img",
+                                        "props": {
+                                            "className": "size-4",
+                                            "src": "/api/templates/assets/sirsoft-basic?file=images/didimdol/icon-pin.svg",
+                                            "alt": ""
+                                        },
+                                        "if": "{{notice?.data?.is_notice}}"
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Span",
+                                        "props": {
+                                            "className": "text-[12px] font-bold leading-[1.5] tracking-[-0.3px] text-didim-green dark:text-emerald-400 lg:text-[14px]"
+                                        },
+                                        "text": "{{notice?.data?.category ?? ''}}"
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "basic",
+                                "name": "H1",
+                                "props": {
+                                    "className": "break-keep text-[22px] font-bold leading-[1.5] tracking-[-0.3px] text-didim-ink dark:text-white lg:text-[32px] lg:leading-[1.5]"
+                                },
+                                "text": "{{notice?.data?.title ?? ''}}"
+                            },
+                            {
+                                "type": "basic",
+                                "name": "Span",
+                                "props": {
+                                    "className": "text-[12px] text-didim-muted dark:text-gray-400 lg:text-[13px]"
+                                },
+                                "text": "{{(notice?.data?.created_at ?? '').slice(0, 10).replaceAll('-', '.')}}"
+                            }
+                        ]
+                    },
+                    {
+                        "type": "basic",
+                        "name": "Div",
+                        "props": {
+                            "className": "w-full rounded-[14px] border border-didim-line bg-white p-5 lg:rounded-[20px] lg:p-9 dark:border-gray-700 dark:bg-gray-900",
+                            "data-testid": "didimdol-notice-body"
+                        },
+                        "children": [
+                            {
+                                "type": "composite",
+                                "name": "HtmlContent",
+                                "props": {
+                                    "className": "max-w-none text-[14px] leading-[1.65] tracking-[-0.4px] text-didim-ink dark:text-white lg:text-[15px] [&_p]:mb-3 [&_p:last-child]:mb-0 [&_ul]:mb-3 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:mb-3 [&_ol]:list-decimal [&_ol]:pl-5 [&_li]:mb-1 [&_a]:text-didim-green [&_a]:underline [&_strong]:font-bold [&_h2]:mb-3 [&_h2]:text-[20px] [&_h2]:font-bold [&_h3]:mb-2 [&_h3]:text-[17px] [&_h3]:font-bold [&_img]:my-4 [&_img]:rounded-[12px]",
+                                    "content": "{{notice?.data?.content ?? ''}}",
+                                    "isHtml": "{{(notice?.data?.content_mode ?? 'text') === 'html'}}"
+                                }
+                            }
+                        ]
+                    },
+                    {
+                        "type": "basic",
+                        "name": "Button",
+                        "props": {
+                            "className": "flex min-h-[46px] items-center justify-center self-start rounded-[10px] border border-didim-line bg-white px-5 py-2.5 text-[15px] font-bold leading-[1.65] tracking-[-0.4px] text-didim-green dark:text-emerald-400 hover:bg-didim-mist dark:border-gray-700 dark:bg-gray-900 cursor-pointer",
+                            "type": "button",
+                            "data-testid": "didimdol-notice-back"
+                        },
+                        "actions": [
+                            {
+                                "type": "click",
+                                "handler": "navigate",
+                                "params": {
+                                    "path": "/notice",
+                                    "mergeQuery": true,
+                                    "query": {}
+                                }
+                            }
+                        ],
+                        "text": "$t:didimdol.notice.back"
+                    }
+                ]
+            }
+        ]
+    }
+}

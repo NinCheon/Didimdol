@@ -1,0 +1,1171 @@
+{
+    "version": "1.0.0",
+    "layout_name": "auth/social",
+    "extends": "_user_base",
+    "meta": {
+        "title": "$t:social.title",
+        "guest_only": false
+    },
+    "data_sources": [
+        {
+            "id": "termsContent",
+            "type": "api",
+            "endpoint": "/api/modules/sirsoft-page/pages/terms",
+            "method": "GET",
+            "auto_fetch": false,
+            "auth_mode": "optional"
+        },
+        {
+            "id": "privacyContent",
+            "type": "api",
+            "endpoint": "/api/modules/sirsoft-page/pages/privacy",
+            "method": "GET",
+            "auto_fetch": false,
+            "auth_mode": "optional"
+        }
+    ],
+    "init_actions": [
+        {
+            "handler": "setState",
+            "params": {
+                "target": "local",
+                "socialMode": "loading",
+                "socialError": null,
+                "errors": null,
+                "isSubmitting": false,
+                "socialForm": {},
+                "challengeId": null,
+                "verificationToken": null,
+                "verifyCode": "",
+                "verifyError": null,
+                "codeSending": false
+            }
+        },
+        {
+            "handler": "sirsoft-basic.readSocialResult",
+            "onSuccess": [
+                {
+                    "handler": "setState",
+                    "params": {
+                        "target": "local",
+                        "socialResult": "{{response}}"
+                    }
+                },
+                {
+                    "handler": "sirsoft-basic.establishSocialSession",
+                    "if": "{{!!response.ticket}}",
+                    "params": {
+                        "endpoint": "/api/plugins/sirsoft-social_login/session",
+                        "body": {
+                            "ticket": "{{response.ticket}}"
+                        }
+                    },
+                    "onSuccess": [
+                        {
+                            "handler": "setState",
+                            "params": {
+                                "target": "global",
+                                "currentUser": "{{response.user}}"
+                            }
+                        },
+                        {
+                            "handler": "toast",
+                            "params": {
+                                "type": "success",
+                                "message": "$t:auth.login_success"
+                            }
+                        },
+                        {
+                            "handler": "navigate",
+                            "params": {
+                                "path": "{{_local.socialResult?.return ?? '/'}}"
+                            }
+                        }
+                    ],
+                    "onError": [
+                        {
+                            "handler": "setState",
+                            "params": {
+                                "target": "local",
+                                "socialMode": "error",
+                                "socialError": "{{error.errors?.code ?? 'ticket_invalid'}}"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "handler": "apiCall",
+                    "if": "{{!!response.signup}}",
+                    "target": "/api/plugins/sirsoft-social_login/signup/preview",
+                    "params": {
+                        "method": "POST",
+                        "body": {
+                            "ticket": "{{response.signup}}"
+                        }
+                    },
+                    "onSuccess": [
+                        {
+                            "handler": "setState",
+                            "params": {
+                                "target": "local",
+                                "socialMode": "signup",
+                                "socialPreview": "{{response.data}}",
+                                "socialForm": {
+                                    "name": "{{response.data?.name ?? ''}}",
+                                    "nickname": "{{response.data?.nickname ?? ''}}",
+                                    "email": "{{response.data?.email ?? ''}}",
+                                    "member_type": "{{response.data?.member_type ?? 'user'}}"
+                                },
+                                "useAvatar": true
+                            }
+                        }
+                    ],
+                    "onError": [
+                        {
+                            "handler": "setState",
+                            "params": {
+                                "target": "local",
+                                "socialMode": "error",
+                                "socialError": "{{error.errors?.code ?? 'ticket_invalid'}}"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "handler": "toast",
+                    "if": "{{!!response.linked}}",
+                    "params": {
+                        "type": "success",
+                        "message": "$t:social.linked_done"
+                    }
+                },
+                {
+                    "handler": "navigate",
+                    "if": "{{!!response.linked}}",
+                    "params": {
+                        "path": "{{response.return ?? '/mypage'}}"
+                    }
+                },
+                {
+                    "handler": "setState",
+                    "params": {
+                        "target": "local",
+                        "socialMode": "error",
+                        "socialError": "{{response.error ?? 'ticket_invalid'}}"
+                    },
+                    "if": "{{!response.ticket && !response.signup && !response.linked}}"
+                }
+            ]
+        }
+    ],
+    "slots": {
+        "content": [
+            {
+                "type": "layout",
+                "name": "Flex",
+                "props": {
+                    "className": "min-h-[60vh] py-12",
+                    "justify": "center",
+                    "align": "start"
+                },
+                "children": [
+                    {
+                        "type": "basic",
+                        "name": "Div",
+                        "props": {
+                            "className": "w-full max-w-md p-8 bg-white dark:bg-gray-800 rounded-lg shadow",
+                            "data-testid": "social-result"
+                        },
+                        "children": [
+                            {
+                                "type": "basic",
+                                "name": "Div",
+                                "if": "{{_local.socialMode === 'loading'}}",
+                                "props": {
+                                    "className": "flex flex-col items-center gap-3 py-10"
+                                },
+                                "children": [
+                                    {
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "props": {
+                                            "className": "w-8 h-8 border-2 border-gray-300 border-t-gray-900 dark:border-gray-600 dark:border-t-white rounded-full animate-spin"
+                                        }
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "P",
+                                        "props": {
+                                            "className": "text-sm text-gray-500 dark:text-gray-400"
+                                        },
+                                        "text": "$t:social.processing"
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "basic",
+                                "name": "Div",
+                                "if": "{{_local.socialMode === 'error'}}",
+                                "props": {
+                                    "className": "flex flex-col gap-4",
+                                    "data-testid": "social-error"
+                                },
+                                "children": [
+                                    {
+                                        "type": "basic",
+                                        "name": "H2",
+                                        "props": {
+                                            "className": "text-xl font-bold text-gray-900 dark:text-white"
+                                        },
+                                        "text": "$t:social.error_title"
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "P",
+                                        "if": "{{_local.socialError === 'disabled'}}",
+                                        "props": {
+                                            "className": "text-sm text-gray-600 dark:text-gray-300"
+                                        },
+                                        "text": "$t:sirsoft-social_login.errors.disabled"
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "P",
+                                        "if": "{{_local.socialError === 'denied'}}",
+                                        "props": {
+                                            "className": "text-sm text-gray-600 dark:text-gray-300"
+                                        },
+                                        "text": "$t:sirsoft-social_login.errors.denied"
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "P",
+                                        "if": "{{_local.socialError === 'state_invalid'}}",
+                                        "props": {
+                                            "className": "text-sm text-gray-600 dark:text-gray-300"
+                                        },
+                                        "text": "$t:sirsoft-social_login.errors.state_invalid"
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "P",
+                                        "if": "{{_local.socialError === 'provider_error'}}",
+                                        "props": {
+                                            "className": "text-sm text-gray-600 dark:text-gray-300"
+                                        },
+                                        "text": "$t:sirsoft-social_login.errors.provider_error"
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "P",
+                                        "if": "{{_local.socialError === 'email_exists'}}",
+                                        "props": {
+                                            "className": "text-sm text-gray-600 dark:text-gray-300"
+                                        },
+                                        "text": "$t:sirsoft-social_login.errors.email_exists"
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "P",
+                                        "if": "{{_local.socialError === 'already_linked'}}",
+                                        "props": {
+                                            "className": "text-sm text-gray-600 dark:text-gray-300"
+                                        },
+                                        "text": "$t:sirsoft-social_login.errors.already_linked"
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "P",
+                                        "if": "{{_local.socialError === 'provider_linked'}}",
+                                        "props": {
+                                            "className": "text-sm text-gray-600 dark:text-gray-300"
+                                        },
+                                        "text": "$t:sirsoft-social_login.errors.provider_linked"
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "P",
+                                        "if": "{{_local.socialError === 'ticket_invalid'}}",
+                                        "props": {
+                                            "className": "text-sm text-gray-600 dark:text-gray-300"
+                                        },
+                                        "text": "$t:sirsoft-social_login.errors.ticket_invalid"
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "P",
+                                        "if": "{{_local.socialError === 'account_inactive'}}",
+                                        "props": {
+                                            "className": "text-sm text-gray-600 dark:text-gray-300"
+                                        },
+                                        "text": "$t:sirsoft-social_login.errors.account_inactive"
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "P",
+                                        "if": "{{_local.socialError === 'account_locked'}}",
+                                        "props": {
+                                            "className": "text-sm text-gray-600 dark:text-gray-300"
+                                        },
+                                        "text": "$t:sirsoft-social_login.errors.account_locked"
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "P",
+                                        "if": "{{_local.socialError === 'two_factor_required'}}",
+                                        "props": {
+                                            "className": "text-sm text-gray-600 dark:text-gray-300"
+                                        },
+                                        "text": "$t:sirsoft-social_login.errors.two_factor_required"
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "P",
+                                        "if": "{{![\"disabled\", \"denied\", \"state_invalid\", \"provider_error\", \"email_exists\", \"already_linked\", \"provider_linked\", \"ticket_invalid\", \"account_inactive\", \"account_locked\", \"two_factor_required\"].includes(_local.socialError)}}",
+                                        "props": {
+                                            "className": "text-sm text-gray-600 dark:text-gray-300"
+                                        },
+                                        "text": "$t:sirsoft-social_login.errors.ticket_invalid"
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "props": {
+                                            "className": "flex flex-col gap-2 sm:flex-row"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "Button",
+                                                "props": {
+                                                    "className": "flex-1 py-3 bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-lg font-medium cursor-pointer",
+                                                    "type": "button"
+                                                },
+                                                "actions": [
+                                                    {
+                                                        "type": "click",
+                                                        "handler": "navigate",
+                                                        "params": {
+                                                            "path": "/login"
+                                                        }
+                                                    }
+                                                ],
+                                                "text": "$t:auth.login"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Button",
+                                                "props": {
+                                                    "className": "flex-1 py-3 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-700 dark:text-gray-200 cursor-pointer",
+                                                    "type": "button"
+                                                },
+                                                "actions": [
+                                                    {
+                                                        "type": "click",
+                                                        "handler": "navigate",
+                                                        "params": {
+                                                            "path": "/"
+                                                        }
+                                                    }
+                                                ],
+                                                "text": "$t:social.go_home"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "basic",
+                                "name": "Form",
+                                "if": "{{_local.socialMode === 'signup'}}",
+                                "props": {
+                                    "className": "flex flex-col gap-4",
+                                    "id": "socialSignupForm"
+                                },
+                                "dataKey": "socialForm",
+                                "actions": [
+                                    {
+                                        "type": "submit",
+                                        "handler": "sequence",
+                                        "actions": [
+                                            {
+                                                "handler": "setState",
+                                                "params": {
+                                                    "target": "local",
+                                                    "isSubmitting": true,
+                                                    "submitError": null,
+                                                    "errors": null
+                                                }
+                                            },
+                                            {
+                                                "handler": "sirsoft-basic.establishSocialSession",
+                                                "params": {
+                                                    "endpoint": "/api/plugins/sirsoft-social_login/signup",
+                                                    "body": "{{Object.assign({}, _local.socialForm, { signup_ticket: _local.socialResult?.signup ?? '', language: $locale }, _local.verificationToken ? { verification_token: _local.verificationToken } : {}, { use_avatar: !!_local.socialPreview?.avatar_url && _local.useAvatar !== false })}}"
+                                                },
+                                                "onSuccess": [
+                                                    {
+                                                        "handler": "setState",
+                                                        "params": {
+                                                            "target": "global",
+                                                            "currentUser": "{{response.user}}"
+                                                        }
+                                                    },
+                                                    {
+                                                        "handler": "toast",
+                                                        "params": {
+                                                            "type": "success",
+                                                            "message": "$t:social.signup_done"
+                                                        }
+                                                    },
+                                                    {
+                                                        "handler": "navigate",
+                                                        "params": {
+                                                            "path": "{{_local.socialResult?.return ?? '/'}}"
+                                                        }
+                                                    }
+                                                ],
+                                                "onError": [
+                                                    {
+                                                        "handler": "setState",
+                                                        "params": {
+                                                            "target": "local",
+                                                            "isSubmitting": false,
+                                                            "errors": "{{error.errors ?? null}}",
+                                                            "submitError": "{{error.message ?? null}}"
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "children": [
+                                    {
+                                        "type": "basic",
+                                        "name": "H2",
+                                        "props": {
+                                            "className": "text-xl font-bold text-gray-900 dark:text-white"
+                                        },
+                                        "text": "$t:social.signup_title"
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "P",
+                                        "if": "{{_local.socialPreview?.provider === 'kakao'}}",
+                                        "props": {
+                                            "className": "text-sm text-gray-500 dark:text-gray-400"
+                                        },
+                                        "text": "$t:social.signup_kakao"
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "P",
+                                        "if": "{{_local.socialPreview?.provider === 'google'}}",
+                                        "props": {
+                                            "className": "text-sm text-gray-500 dark:text-gray-400"
+                                        },
+                                        "text": "$t:social.signup_google"
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "if": "{{!!_local.submitError && !_local.errors}}",
+                                        "props": {
+                                            "className": "p-4 rounded-lg bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "P",
+                                                "props": {
+                                                    "className": "text-sm text-red-600 dark:text-red-400"
+                                                },
+                                                "text": "{{_local.submitError ?? ''}}"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "props": {
+                                            "className": "flex flex-col gap-2",
+                                            "data-testid": "social-member-type"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "props": {
+                                                    "className": "block text-sm font-medium text-gray-700 dark:text-gray-300"
+                                                },
+                                                "text": "$t:social.member_type"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Div",
+                                                "props": {
+                                                    "className": "flex gap-2"
+                                                },
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Button",
+                                                        "props": {
+                                                            "className": "{{(_local.socialForm?.member_type ?? 'user') === 'user' ? 'border-gray-900 bg-gray-50 dark:border-white dark:bg-gray-700' : 'border-gray-200 bg-white hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-800'}} flex flex-1 flex-col items-start gap-1 rounded-lg border-2 p-3 text-left cursor-pointer",
+                                                            "type": "button",
+                                                            "aria-pressed": "{{(_local.socialForm?.member_type ?? 'user') === 'user'}}",
+                                                            "data-testid": "social-member-type-user"
+                                                        },
+                                                        "actions": [
+                                                            {
+                                                                "type": "click",
+                                                                "handler": "setState",
+                                                                "params": {
+                                                                    "target": "local",
+                                                                    "socialForm.member_type": "user"
+                                                                }
+                                                            }
+                                                        ],
+                                                        "children": [
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "props": {
+                                                                    "className": "text-sm font-semibold text-gray-900 dark:text-white"
+                                                                },
+                                                                "text": "$t:social.member_user"
+                                                            },
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "props": {
+                                                                    "className": "text-xs text-gray-500 dark:text-gray-400"
+                                                                },
+                                                                "text": "$t:social.member_user_desc"
+                                                            }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Button",
+                                                        "props": {
+                                                            "className": "{{(_local.socialForm?.member_type ?? 'user') === 'mentor' ? 'border-gray-900 bg-gray-50 dark:border-white dark:bg-gray-700' : 'border-gray-200 bg-white hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-800'}} flex flex-1 flex-col items-start gap-1 rounded-lg border-2 p-3 text-left cursor-pointer",
+                                                            "type": "button",
+                                                            "aria-pressed": "{{(_local.socialForm?.member_type ?? 'user') === 'mentor'}}",
+                                                            "data-testid": "social-member-type-mentor"
+                                                        },
+                                                        "actions": [
+                                                            {
+                                                                "type": "click",
+                                                                "handler": "setState",
+                                                                "params": {
+                                                                    "target": "local",
+                                                                    "socialForm.member_type": "mentor"
+                                                                }
+                                                            }
+                                                        ],
+                                                        "children": [
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "props": {
+                                                                    "className": "text-sm font-semibold text-gray-900 dark:text-white"
+                                                                },
+                                                                "text": "$t:social.member_mentor"
+                                                            },
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "props": {
+                                                                    "className": "text-xs text-gray-500 dark:text-gray-400"
+                                                                },
+                                                                "text": "$t:social.member_mentor_desc"
+                                                            }
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "Label",
+                                                "props": {
+                                                    "className": "block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1"
+                                                },
+                                                "text": "$t:auth.email"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Input",
+                                                "props": {
+                                                    "className": "{{_local.socialPreview?.email_locked ? 'w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg bg-gray-100 dark:bg-gray-900 text-gray-500 dark:text-gray-400' : 'w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent'}}",
+                                                    "type": "email",
+                                                    "name": "email",
+                                                    "readOnly": "{{!!_local.socialPreview?.email_locked || !!_local.verificationToken}}",
+                                                    "autoComplete": "email",
+                                                    "placeholder": "$t:social.email_placeholder",
+                                                    "data-testid": "social-email"
+                                                }
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "P",
+                                                "if": "{{!!_local.socialPreview?.email_locked}}",
+                                                "props": {
+                                                    "className": "mt-1 text-xs text-gray-500 dark:text-gray-400"
+                                                },
+                                                "text": "$t:social.email_from_provider"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "P",
+                                                "if": "{{!_local.socialPreview?.email_locked}}",
+                                                "props": {
+                                                    "className": "mt-1 text-xs text-gray-500 dark:text-gray-400"
+                                                },
+                                                "text": "$t:social.email_needed"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "P",
+                                                "if": "{{!!_local.errors?.email}}",
+                                                "props": {
+                                                    "className": "mt-1 text-sm text-red-600 dark:text-red-400"
+                                                },
+                                                "text": "{{_local.errors?.email?.[0] ?? ''}}"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "if": "{{!!_local.socialPreview?.email_verification_required}}",
+                                        "props": {
+                                            "className": "flex flex-col gap-2 rounded-lg bg-gray-50 dark:bg-gray-900 p-3",
+                                            "data-testid": "social-verify"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "P",
+                                                "if": "{{!_local.verificationToken}}",
+                                                "props": {
+                                                    "className": "text-xs text-gray-600 dark:text-gray-400"
+                                                },
+                                                "text": "$t:social.verify_help"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Div",
+                                                "if": "{{!_local.verificationToken}}",
+                                                "props": {
+                                                    "className": "flex gap-2"
+                                                },
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Input",
+                                                        "if": "{{!!_local.challengeId}}",
+                                                        "props": {
+                                                            "className": "w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent",
+                                                            "type": "text",
+                                                            "inputMode": "numeric",
+                                                            "autoComplete": "one-time-code",
+                                                            "maxLength": 16,
+                                                            "placeholder": "$t:social.verify_code_placeholder",
+                                                            "value": "{{_local.verifyCode ?? ''}}",
+                                                            "data-testid": "social-verify-code"
+                                                        },
+                                                        "actions": [
+                                                            {
+                                                                "type": "change",
+                                                                "handler": "setState",
+                                                                "params": {
+                                                                    "target": "local",
+                                                                    "verifyCode": "{{$event.target.value}}"
+                                                                }
+                                                            }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Button",
+                                                        "if": "{{!!_local.challengeId}}",
+                                                        "props": {
+                                                            "className": "shrink-0 rounded-lg border border-gray-300 dark:border-gray-600 px-3 py-2 text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-50 cursor-pointer",
+                                                            "type": "button",
+                                                            "disabled": "{{!_local.verifyCode}}",
+                                                            "data-testid": "social-verify-confirm"
+                                                        },
+                                                        "actions": [
+                                                            {
+                                                                "type": "click",
+                                                                "handler": "apiCall",
+                                                                "target": "/api/identity/challenges/{{_local.challengeId}}/verify",
+                                                                "params": {
+                                                                    "method": "POST",
+                                                                    "body": {
+                                                                        "code": "{{_local.verifyCode ?? ''}}"
+                                                                    }
+                                                                },
+                                                                "onSuccess": [
+                                                                    {
+                                                                        "handler": "setState",
+                                                                        "params": {
+                                                                            "target": "local",
+                                                                            "verificationToken": "{{response.data?.verification_token ?? null}}",
+                                                                            "verifyError": null
+                                                                        }
+                                                                    }
+                                                                ],
+                                                                "onError": [
+                                                                    {
+                                                                        "handler": "setState",
+                                                                        "params": {
+                                                                            "target": "local",
+                                                                            "verifyError": "{{error.message}}"
+                                                                        }
+                                                                    }
+                                                                ]
+                                                            }
+                                                        ],
+                                                        "text": "$t:social.verify_confirm"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Button",
+                                                        "props": {
+                                                            "className": "shrink-0 rounded-lg border border-gray-300 dark:border-gray-600 px-3 py-2 text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-50 cursor-pointer",
+                                                            "type": "button",
+                                                            "disabled": "{{!!_local.codeSending}}",
+                                                            "data-testid": "social-verify-send"
+                                                        },
+                                                        "actions": [
+                                                            {
+                                                                "type": "click",
+                                                                "handler": "sequence",
+                                                                "actions": [
+                                                                    {
+                                                                        "handler": "setState",
+                                                                        "params": {
+                                                                            "target": "local",
+                                                                            "codeSending": true,
+                                                                            "verifyError": null
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "handler": "apiCall",
+                                                                        "target": "/api/identity/challenges",
+                                                                        "params": {
+                                                                            "method": "POST",
+                                                                            "body": {
+                                                                                "purpose": "signup",
+                                                                                "target": {
+                                                                                    "email": "{{_local.socialPreview?.email_locked ? _local.socialPreview?.email : (_local.socialForm?.email ?? '')}}"
+                                                                                }
+                                                                            }
+                                                                        },
+                                                                        "onSuccess": [
+                                                                            {
+                                                                                "handler": "setState",
+                                                                                "params": {
+                                                                                    "target": "local",
+                                                                                    "codeSending": false,
+                                                                                    "challengeId": "{{response.data?.id ?? null}}",
+                                                                                    "verifyCode": ""
+                                                                                }
+                                                                            },
+                                                                            {
+                                                                                "handler": "toast",
+                                                                                "params": {
+                                                                                    "type": "success",
+                                                                                    "message": "$t:social.verify_sent"
+                                                                                }
+                                                                            }
+                                                                        ],
+                                                                        "onError": [
+                                                                            {
+                                                                                "handler": "setState",
+                                                                                "params": {
+                                                                                    "target": "local",
+                                                                                    "codeSending": false,
+                                                                                    "verifyError": "{{error.message}}"
+                                                                                }
+                                                                            }
+                                                                        ]
+                                                                    }
+                                                                ]
+                                                            }
+                                                        ],
+                                                        "children": [
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "if": "{{!_local.challengeId}}",
+                                                                "text": "$t:social.verify_send"
+                                                            },
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "if": "{{!!_local.challengeId}}",
+                                                                "text": "$t:social.verify_resend"
+                                                            }
+                                                        ]
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "P",
+                                                "if": "{{!!_local.verifyError}}",
+                                                "props": {
+                                                    "className": "mt-1 text-sm text-red-600 dark:text-red-400"
+                                                },
+                                                "text": "{{_local.verifyError ?? ''}}"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "P",
+                                                "if": "{{!!_local.verificationToken}}",
+                                                "props": {
+                                                    "className": "text-sm font-medium text-green-700 dark:text-green-400",
+                                                    "data-testid": "social-verify-done"
+                                                },
+                                                "text": "$t:social.verify_done"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "if": "{{!!_local.socialPreview?.avatar_url}}",
+                                        "props": {
+                                            "className": "flex items-center gap-4 rounded-lg border border-gray-200 dark:border-gray-700 p-3"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "Img",
+                                                "props": {
+                                                    "className": "h-14 w-14 shrink-0 rounded-full object-cover bg-gray-100 dark:bg-gray-700",
+                                                    "src": "{{_local.socialPreview?.avatar_url ?? ''}}",
+                                                    "alt": "$t:social.avatar_alt",
+                                                    "referrerPolicy": "no-referrer",
+                                                    "data-testid": "social-avatar-preview"
+                                                }
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Label",
+                                                "props": {
+                                                    "className": "flex flex-1 items-start gap-2 text-sm text-gray-700 dark:text-gray-300 cursor-pointer"
+                                                },
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Checkbox",
+                                                        "props": {
+                                                            "checked": "{{_local.useAvatar !== false}}",
+                                                            "disabled": "{{_local.isSubmitting}}",
+                                                            "data-testid": "social-use-avatar"
+                                                        },
+                                                        "actions": [
+                                                            {
+                                                                "type": "change",
+                                                                "handler": "setState",
+                                                                "params": {
+                                                                    "target": "local",
+                                                                    "useAvatar": "{{$event.target.checked}}"
+                                                                }
+                                                            }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "text": "$t:social.use_avatar"
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "Label",
+                                                "props": {
+                                                    "className": "block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1"
+                                                },
+                                                "text": "$t:auth.name"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Input",
+                                                "props": {
+                                                    "className": "w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent",
+                                                    "type": "text",
+                                                    "name": "name",
+                                                    "autoComplete": "name"
+                                                }
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "P",
+                                                "if": "{{!!_local.errors?.name}}",
+                                                "props": {
+                                                    "className": "mt-1 text-sm text-red-600 dark:text-red-400"
+                                                },
+                                                "text": "{{_local.errors?.name?.[0] ?? ''}}"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "Label",
+                                                "props": {
+                                                    "className": "block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1"
+                                                },
+                                                "text": "$t:social.nickname"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Input",
+                                                "props": {
+                                                    "className": "w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent",
+                                                    "type": "text",
+                                                    "name": "nickname",
+                                                    "maxLength": 50,
+                                                    "autoComplete": "nickname",
+                                                    "data-testid": "social-nickname"
+                                                }
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "P",
+                                                "props": {
+                                                    "className": "mt-1 text-xs text-gray-500 dark:text-gray-400"
+                                                },
+                                                "text": "$t:social.nickname_help"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "P",
+                                                "if": "{{!!_local.errors?.nickname}}",
+                                                "props": {
+                                                    "className": "mt-1 text-sm text-red-600 dark:text-red-400"
+                                                },
+                                                "text": "{{_local.errors?.nickname?.[0] ?? ''}}"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "props": {
+                                            "className": "space-y-2 pt-2"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "Div",
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Div",
+                                                        "props": {
+                                                            "className": "flex items-center gap-2"
+                                                        },
+                                                        "children": [
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Checkbox",
+                                                                "props": {
+                                                                    "name": "agree_terms",
+                                                                    "value": "1",
+                                                                    "disabled": "{{_local.isSubmitting}}"
+                                                                }
+                                                            },
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Label",
+                                                                "props": {
+                                                                    "className": "text-sm text-gray-700 dark:text-gray-300"
+                                                                },
+                                                                "children": [
+                                                                    {
+                                                                        "type": "basic",
+                                                                        "name": "Button",
+                                                                        "props": {
+                                                                            "className": "text-blue-600 dark:text-blue-400 hover:underline cursor-pointer",
+                                                                            "type": "button"
+                                                                        },
+                                                                        "actions": [
+                                                                            {
+                                                                                "type": "click",
+                                                                                "handler": "sequence",
+                                                                                "actions": [
+                                                                                    {
+                                                                                        "handler": "refetchDataSource",
+                                                                                        "params": {
+                                                                                            "dataSourceId": "termsContent"
+                                                                                        }
+                                                                                    },
+                                                                                    {
+                                                                                        "handler": "openModal",
+                                                                                        "target": "termsModal"
+                                                                                    }
+                                                                                ]
+                                                                            }
+                                                                        ],
+                                                                        "text": "$t:auth.terms"
+                                                                    },
+                                                                    {
+                                                                        "type": "basic",
+                                                                        "name": "Span",
+                                                                        "text": " $t:auth.agree_required"
+                                                                    }
+                                                                ]
+                                                            }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "P",
+                                                        "if": "{{!!_local.errors?.agree_terms}}",
+                                                        "props": {
+                                                            "className": "mt-1 text-sm text-red-600 dark:text-red-400"
+                                                        },
+                                                        "text": "{{_local.errors?.agree_terms?.[0] ?? ''}}"
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Div",
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Div",
+                                                        "props": {
+                                                            "className": "flex items-center gap-2"
+                                                        },
+                                                        "children": [
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Checkbox",
+                                                                "props": {
+                                                                    "name": "agree_privacy",
+                                                                    "value": "1",
+                                                                    "disabled": "{{_local.isSubmitting}}"
+                                                                }
+                                                            },
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Label",
+                                                                "props": {
+                                                                    "className": "text-sm text-gray-700 dark:text-gray-300"
+                                                                },
+                                                                "children": [
+                                                                    {
+                                                                        "type": "basic",
+                                                                        "name": "Button",
+                                                                        "props": {
+                                                                            "className": "text-blue-600 dark:text-blue-400 hover:underline cursor-pointer",
+                                                                            "type": "button"
+                                                                        },
+                                                                        "actions": [
+                                                                            {
+                                                                                "type": "click",
+                                                                                "handler": "sequence",
+                                                                                "actions": [
+                                                                                    {
+                                                                                        "handler": "refetchDataSource",
+                                                                                        "params": {
+                                                                                            "dataSourceId": "privacyContent"
+                                                                                        }
+                                                                                    },
+                                                                                    {
+                                                                                        "handler": "openModal",
+                                                                                        "target": "privacyModal"
+                                                                                    }
+                                                                                ]
+                                                                            }
+                                                                        ],
+                                                                        "text": "$t:auth.privacy"
+                                                                    },
+                                                                    {
+                                                                        "type": "basic",
+                                                                        "name": "Span",
+                                                                        "text": " $t:auth.agree_required"
+                                                                    }
+                                                                ]
+                                                            }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "P",
+                                                        "if": "{{!!_local.errors?.agree_privacy}}",
+                                                        "props": {
+                                                            "className": "mt-1 text-sm text-red-600 dark:text-red-400"
+                                                        },
+                                                        "text": "{{_local.errors?.agree_privacy?.[0] ?? ''}}"
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Button",
+                                        "props": {
+                                            "className": "w-full py-3 mt-2 bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-lg font-medium disabled:opacity-50 cursor-pointer",
+                                            "type": "submit",
+                                            "disabled": "{{_local.isSubmitting || (!!_local.socialPreview?.email_verification_required && !_local.verificationToken)}}",
+                                            "data-testid": "social-signup-submit"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "if": "{{!_local.isSubmitting}}",
+                                                "text": "$t:social.signup_submit"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "if": "{{_local.isSubmitting}}",
+                                                "text": "$t:social.signup_processing"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    "modals": [
+        {
+            "partial": "partials/auth/_modal_terms.json"
+        },
+        {
+            "partial": "partials/auth/_modal_privacy.json"
+        }
+    ]
+}

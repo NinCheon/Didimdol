@@ -1,0 +1,18 @@
+{
+  "comment": "디딤돌은 간편 로그인 연결을 환경설정(/mypage/settings, 확장점 user_settings_accounts)에서 관리한다 — 마이페이지 프로필의 같은 카드는 숨기고, 계정 목록도 여기서는 불러오지 않는다. 프로필에 다시 두려면 이 파일을 지우고 template:update 를 실행한다.",
+  "target_layout": "mypage/profile",
+  "injections": [
+    {
+      "target_id": "mypage_tab_content",
+      "position": "append",
+      "components": [
+        {
+          "id": "social_accounts_card",
+          "type": "basic",
+          "name": "Div",
+          "if": "{{false}}"
+        }
+      ]
+    }
+  ]
+}

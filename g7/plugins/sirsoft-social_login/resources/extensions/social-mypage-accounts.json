@@ -1,0 +1,367 @@
+{
+    "target_layout": "mypage/profile",
+    "data_sources": [
+        {
+            "id": "socialAccounts",
+            "type": "api",
+            "endpoint": "/api/plugins/sirsoft-social_login/accounts",
+            "method": "GET",
+            "auto_fetch": true,
+            "auth_required": true,
+            "errorHandling": {
+                "401": {
+                    "handler": "suppress"
+                }
+            }
+        }
+    ],
+    "injections": [
+        {
+            "target_id": "mypage_tab_content",
+            "position": "append",
+            "components": [
+                {
+                    "type": "basic",
+                    "name": "Div",
+                    "id": "social_accounts_card",
+                    "if": "{{!!socialAccounts?.data}}",
+                    "props": {
+                        "className": "mt-6 rounded-lg border border-gray-200 bg-white p-6 dark:border-gray-700 dark:bg-gray-800"
+                    },
+                    "children": [
+                        {
+                            "type": "basic",
+                            "name": "H3",
+                            "props": {
+                                "className": "text-base font-semibold text-gray-900 dark:text-white"
+                            },
+                            "text": "$t:sirsoft-social_login.mypage.title"
+                        },
+                        {
+                            "type": "basic",
+                            "name": "P",
+                            "props": {
+                                "className": "mt-1 text-sm text-gray-500 dark:text-gray-400"
+                            },
+                            "text": "$t:sirsoft-social_login.mypage.description"
+                        },
+                        {
+                            "type": "basic",
+                            "name": "Div",
+                            "props": {
+                                "className": "mt-3 divide-y divide-gray-100 dark:divide-gray-700"
+                            },
+                            "children": [
+                                {
+                                    "type": "basic",
+                                    "name": "Div",
+                                    "props": {
+                                        "className": "flex items-center justify-between gap-3 py-3"
+                                    },
+                                    "children": [
+                                        {
+                                            "type": "basic",
+                                            "name": "Div",
+                                            "props": {
+                                                "className": "flex items-center gap-3"
+                                            },
+                                            "children": [
+                                                {
+                                                    "type": "basic",
+                                                    "name": "Img",
+                                                    "props": {
+                                                        "className": "h-6 w-6",
+                                                        "src": "/api/plugins/assets/sirsoft-social_login?file=dist/images/kakao.svg",
+                                                        "alt": ""
+                                                    }
+                                                },
+                                                {
+                                                    "type": "basic",
+                                                    "name": "Div",
+                                                    "props": {
+                                                        "className": "flex flex-col"
+                                                    },
+                                                    "children": [
+                                                        {
+                                                            "type": "basic",
+                                                            "name": "Span",
+                                                            "props": {
+                                                                "className": "text-sm font-medium text-gray-900 dark:text-white"
+                                                            },
+                                                            "text": "$t:sirsoft-social_login.provider.kakao"
+                                                        },
+                                                        {
+                                                            "type": "basic",
+                                                            "name": "Span",
+                                                            "if": "{{!!(socialAccounts?.data?.providers ?? []).find(p => p.provider === 'kakao')?.linked}}",
+                                                            "props": {
+                                                                "className": "text-xs text-gray-500 dark:text-gray-400"
+                                                            },
+                                                            "text": "$t:sirsoft-social_login.mypage.linked"
+                                                        },
+                                                        {
+                                                            "type": "basic",
+                                                            "name": "Span",
+                                                            "if": "{{!(socialAccounts?.data?.providers ?? []).find(p => p.provider === 'kakao')?.linked}}",
+                                                            "props": {
+                                                                "className": "text-xs text-gray-500 dark:text-gray-400"
+                                                            },
+                                                            "text": "$t:sirsoft-social_login.mypage.not_linked"
+                                                        }
+                                                    ]
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "type": "basic",
+                                            "name": "Button",
+                                            "if": "{{!(socialAccounts?.data?.providers ?? []).find(p => p.provider === 'kakao')?.linked && (socialAccounts?.data?.providers ?? []).find(p => p.provider === 'kakao')?.available}}",
+                                            "props": {
+                                                "className": "rounded-lg border border-gray-300 px-3 py-1.5 text-sm text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:text-gray-200 dark:hover:bg-gray-700 cursor-pointer",
+                                                "type": "button",
+                                                "data-testid": "social-link-kakao"
+                                            },
+                                            "actions": [
+                                                {
+                                                    "type": "click",
+                                                    "handler": "apiCall",
+                                                    "auth_required": true,
+                                                    "target": "/api/plugins/sirsoft-social_login/accounts/kakao/link",
+                                                    "params": {
+                                                        "method": "POST"
+                                                    },
+                                                    "onSuccess": [
+                                                        {
+                                                            "handler": "openWindow",
+                                                            "target": "{{response.data?.url ?? '/mypage'}}",
+                                                            "params": {
+                                                                "target": "_self"
+                                                            }
+                                                        }
+                                                    ],
+                                                    "onError": [
+                                                        {
+                                                            "handler": "toast",
+                                                            "params": {
+                                                                "type": "error",
+                                                                "message": "{{error.message}}"
+                                                            }
+                                                        }
+                                                    ]
+                                                }
+                                            ],
+                                            "text": "$t:sirsoft-social_login.mypage.link"
+                                        },
+                                        {
+                                            "type": "basic",
+                                            "name": "Button",
+                                            "if": "{{!!(socialAccounts?.data?.providers ?? []).find(p => p.provider === 'kakao')?.linked}}",
+                                            "props": {
+                                                "className": "rounded-lg border border-gray-300 px-3 py-1.5 text-sm text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:text-gray-200 dark:hover:bg-gray-700 cursor-pointer",
+                                                "type": "button",
+                                                "data-testid": "social-unlink-kakao"
+                                            },
+                                            "actions": [
+                                                {
+                                                    "type": "click",
+                                                    "handler": "apiCall",
+                                                    "auth_required": true,
+                                                    "target": "/api/plugins/sirsoft-social_login/accounts/kakao",
+                                                    "params": {
+                                                        "method": "DELETE"
+                                                    },
+                                                    "onSuccess": [
+                                                        {
+                                                            "handler": "refetchDataSource",
+                                                            "params": {
+                                                                "dataSourceId": "socialAccounts"
+                                                            }
+                                                        },
+                                                        {
+                                                            "handler": "toast",
+                                                            "params": {
+                                                                "type": "success",
+                                                                "message": "$t:sirsoft-social_login.mypage.unlinked"
+                                                            }
+                                                        }
+                                                    ],
+                                                    "onError": [
+                                                        {
+                                                            "handler": "toast",
+                                                            "params": {
+                                                                "type": "error",
+                                                                "message": "{{error.message}}"
+                                                            }
+                                                        }
+                                                    ]
+                                                }
+                                            ],
+                                            "text": "$t:sirsoft-social_login.mypage.unlink"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "basic",
+                                    "name": "Div",
+                                    "props": {
+                                        "className": "flex items-center justify-between gap-3 py-3"
+                                    },
+                                    "children": [
+                                        {
+                                            "type": "basic",
+                                            "name": "Div",
+                                            "props": {
+                                                "className": "flex items-center gap-3"
+                                            },
+                                            "children": [
+                                                {
+                                                    "type": "basic",
+                                                    "name": "Img",
+                                                    "props": {
+                                                        "className": "h-6 w-6",
+                                                        "src": "/api/plugins/assets/sirsoft-social_login?file=dist/images/google.svg",
+                                                        "alt": ""
+                                                    }
+                                                },
+                                                {
+                                                    "type": "basic",
+                                                    "name": "Div",
+                                                    "props": {
+                                                        "className": "flex flex-col"
+                                                    },
+                                                    "children": [
+                                                        {
+                                                            "type": "basic",
+                                                            "name": "Span",
+                                                            "props": {
+                                                                "className": "text-sm font-medium text-gray-900 dark:text-white"
+                                                            },
+                                                            "text": "$t:sirsoft-social_login.provider.google"
+                                                        },
+                                                        {
+                                                            "type": "basic",
+                                                            "name": "Span",
+                                                            "if": "{{!!(socialAccounts?.data?.providers ?? []).find(p => p.provider === 'google')?.linked}}",
+                                                            "props": {
+                                                                "className": "text-xs text-gray-500 dark:text-gray-400"
+                                                            },
+                                                            "text": "$t:sirsoft-social_login.mypage.linked"
+                                                        },
+                                                        {
+                                                            "type": "basic",
+                                                            "name": "Span",
+                                                            "if": "{{!(socialAccounts?.data?.providers ?? []).find(p => p.provider === 'google')?.linked}}",
+                                                            "props": {
+                                                                "className": "text-xs text-gray-500 dark:text-gray-400"
+                                                            },
+                                                            "text": "$t:sirsoft-social_login.mypage.not_linked"
+                                                        }
+                                                    ]
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "type": "basic",
+                                            "name": "Button",
+                                            "if": "{{!(socialAccounts?.data?.providers ?? []).find(p => p.provider === 'google')?.linked && (socialAccounts?.data?.providers ?? []).find(p => p.provider === 'google')?.available}}",
+                                            "props": {
+                                                "className": "rounded-lg border border-gray-300 px-3 py-1.5 text-sm text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:text-gray-200 dark:hover:bg-gray-700 cursor-pointer",
+                                                "type": "button",
+                                                "data-testid": "social-link-google"
+                                            },
+                                            "actions": [
+                                                {
+                                                    "type": "click",
+                                                    "handler": "apiCall",
+                                                    "auth_required": true,
+                                                    "target": "/api/plugins/sirsoft-social_login/accounts/google/link",
+                                                    "params": {
+                                                        "method": "POST"
+                                                    },
+                                                    "onSuccess": [
+                                                        {
+                                                            "handler": "openWindow",
+                                                            "target": "{{response.data?.url ?? '/mypage'}}",
+                                                            "params": {
+                                                                "target": "_self"
+                                                            }
+                                                        }
+                                                    ],
+                                                    "onError": [
+                                                        {
+                                                            "handler": "toast",
+                                                            "params": {
+                                                                "type": "error",
+                                                                "message": "{{error.message}}"
+                                                            }
+                                                        }
+                                                    ]
+                                                }
+                                            ],
+                                            "text": "$t:sirsoft-social_login.mypage.link"
+                                        },
+                                        {
+                                            "type": "basic",
+                                            "name": "Button",
+                                            "if": "{{!!(socialAccounts?.data?.providers ?? []).find(p => p.provider === 'google')?.linked}}",
+                                            "props": {
+                                                "className": "rounded-lg border border-gray-300 px-3 py-1.5 text-sm text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:text-gray-200 dark:hover:bg-gray-700 cursor-pointer",
+                                                "type": "button",
+                                                "data-testid": "social-unlink-google"
+                                            },
+                                            "actions": [
+                                                {
+                                                    "type": "click",
+                                                    "handler": "apiCall",
+                                                    "auth_required": true,
+                                                    "target": "/api/plugins/sirsoft-social_login/accounts/google",
+                                                    "params": {
+                                                        "method": "DELETE"
+                                                    },
+                                                    "onSuccess": [
+                                                        {
+                                                            "handler": "refetchDataSource",
+                                                            "params": {
+                                                                "dataSourceId": "socialAccounts"
+                                                            }
+                                                        },
+                                                        {
+                                                            "handler": "toast",
+                                                            "params": {
+                                                                "type": "success",
+                                                                "message": "$t:sirsoft-social_login.mypage.unlinked"
+                                                            }
+                                                        }
+                                                    ],
+                                                    "onError": [
+                                                        {
+                                                            "handler": "toast",
+                                                            "params": {
+                                                                "type": "error",
+                                                                "message": "{{error.message}}"
+                                                            }
+                                                        }
+                                                    ]
+                                                }
+                                            ],
+                                            "text": "$t:sirsoft-social_login.mypage.unlink"
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "type": "basic",
+                            "name": "P",
+                            "if": "{{socialAccounts?.data?.can_unlink_last === false}}",
+                            "props": {
+                                "className": "mt-3 text-xs text-gray-500 dark:text-gray-400"
+                            },
+                            "text": "$t:sirsoft-social_login.mypage.last_method_note"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

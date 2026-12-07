@@ -1,0 +1,145 @@
+{
+  "version": "1.0.0",
+  "layout_name": "mypage/notifications",
+  "extends": "_user_base",
+  "permissions": [],
+  "transition_overlay": {
+    "enabled": true,
+    "style": "spinner",
+    "target": "mypage_tab_content",
+    "fallback_target": "main_content_area",
+    "spinner": {
+      "component": "PageLoading"
+    }
+  },
+  "computed": {
+    "currentTab": "notifications"
+  },
+  "data_sources": [
+    {
+      "id": "userNotifications",
+      "label_key": "$t:editor.data_source.userNotifications",
+      "type": "api",
+      "endpoint": "/api/user/notifications",
+      "method": "GET",
+      "auto_fetch": true,
+      "auth_required": true,
+      "loading_strategy": "progressive",
+      "params": {
+        "page": "{{_local.notificationsPage ?? 1}}",
+        "sort_order": "desc",
+        "read": "{{_local.userNotificationsUnreadOnly ? 'unread' : 'all'}}"
+      }
+    },
+    {
+      "comment": "미읽음 건수 — 목록 응답에는 unread_count 가 없어 전용 API 로 받는다. 디딤돌 베이스 레이아웃은 모든 화면의 요청을 줄이려 이 소스를 빼서, 쓰는 이 화면에서 직접 선언한다",
+      "id": "notification_unread_count",
+      "label_key": "$t:editor.data_source.notification_unread_count",
+      "type": "api",
+      "endpoint": "/api/user/notifications/unread-count",
+      "method": "GET",
+      "auto_fetch": true,
+      "auth_required": true,
+      "loading_strategy": "progressive",
+      "initGlobal": {
+        "key": "notificationCount",
+        "path": "unread_count"
+      },
+      "fallback": {
+        "data": {
+          "unread_count": 0
+        }
+      },
+      "errorHandling": {
+        "401": {
+          "handler": "suppress"
+        },
+        "403": {
+          "handler": "suppress"
+        }
+      }
+    }
+  ],
+  "init_actions": [
+    {
+      "handler": "setState",
+      "params": {
+        "target": "local",
+        "notificationsPage": 1,
+        "userNotificationsUnreadOnly": false
+      }
+    }
+  ],
+  "slots": {
+    "content": [
+      {
+        "type": "basic",
+        "name": "Div",
+        "props": {
+          "className": "min-h-screen bg-gray-50 dark:bg-gray-900"
+        },
+        "children": [
+          {
+            "type": "layout",
+            "name": "Container",
+            "props": {
+              "className": "py-8"
+            },
+            "responsive": {
+              "portable": {
+                "props": {
+                  "className": "py-4"
+                }
+              }
+            },
+            "children": [
+              {
+                "comment": "페이지 제목",
+                "type": "basic",
+                "name": "Div",
+                "props": {
+                  "className": "flex items-center gap-2 mb-6"
+                },
+                "children": [
+                  {
+                    "type": "basic",
+                    "name": "Icon",
+                    "props": {
+                      "name": "user",
+                      "size": "xl",
+                      "className": "text-gray-900 dark:text-white"
+                    }
+                  },
+                  {
+                    "type": "basic",
+                    "name": "H1",
+                    "props": {
+                      "className": "text-2xl font-bold text-gray-900 dark:text-white"
+                    },
+                    "text": "$t:mypage.title"
+                  }
+                ]
+              },
+              {
+                "comment": "탭 네비게이션",
+                "partial": "partials/mypage/_tab_navigation.json"
+              },
+              {
+                "comment": "탭 컨텐츠 영역 (스켈레톤 타겟)",
+                "type": "basic",
+                "name": "Div",
+                "id": "mypage_tab_content",
+                "children": [
+                  {
+                    "comment": "알림",
+                    "partial": "partials/mypage/notifications/_list.json"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

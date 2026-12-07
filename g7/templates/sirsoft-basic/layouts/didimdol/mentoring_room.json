@@ -1,0 +1,163 @@
+{
+    "version": "1.0.0",
+    "layout_name": "didimdol/mentoring_room",
+    "extends": "_user_base",
+    "meta": {
+        "title": "$t:didimdol.room.title"
+    },
+    "permissions": [],
+    "slots": {
+        "content": [
+            {
+                "type": "basic",
+                "name": "Div",
+                "props": {
+                    "className": "mx-auto flex w-full max-w-[1200px] flex-col gap-4 px-1 pb-6 pt-3 lg:gap-6 lg:px-0 lg:pb-[60px] lg:pt-9",
+                    "data-testid": "didimdol-mentoring-room"
+                },
+                "children": [
+                    {
+                        "type": "basic",
+                        "name": "Div",
+                        "props": {
+                            "className": "flex w-full flex-col gap-[7px] lg:gap-[9px]"
+                        },
+                        "children": [
+                            {
+                                "type": "basic",
+                                "name": "Div",
+                                "props": {
+                                    "className": "hidden flex-wrap items-center gap-2 text-[12px] leading-[1.65] tracking-[-0.4px] text-didim-muted dark:text-gray-400 lg:flex"
+                                },
+                                "children": [
+                                    {
+                                        "type": "basic",
+                                        "name": "Button",
+                                        "props": {
+                                            "type": "button",
+                                            "className": "hover:text-didim-green cursor-pointer"
+                                        },
+                                        "actions": [
+                                            {
+                                                "type": "click",
+                                                "handler": "navigate",
+                                                "params": {
+                                                    "path": "/"
+                                                }
+                                            }
+                                        ],
+                                        "text": "$t:didimdol.nav.home"
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Span",
+                                        "props": {
+                                            "className": "text-didim-line"
+                                        },
+                                        "text": "/"
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Button",
+                                        "props": {
+                                            "type": "button",
+                                            "className": "hover:text-didim-green cursor-pointer"
+                                        },
+                                        "actions": [
+                                            {
+                                                "type": "click",
+                                                "handler": "navigate",
+                                                "params": {
+                                                    "path": "/mentoring",
+                                                    "mergeQuery": true,
+                                                    "query": {}
+                                                }
+                                            }
+                                        ],
+                                        "text": "$t:didimdol.nav.mentoring"
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Span",
+                                        "props": {
+                                            "className": "text-didim-line"
+                                        },
+                                        "text": "/"
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Button",
+                                        "props": {
+                                            "type": "button",
+                                            "className": "hover:text-didim-green cursor-pointer"
+                                        },
+                                        "actions": [
+                                            {
+                                                "type": "click",
+                                                "handler": "navigate",
+                                                "params": {
+                                                    "path": "/mentoring/{{route.id}}",
+                                                    "mergeQuery": true,
+                                                    "query": {}
+                                                }
+                                            }
+                                        ],
+                                        "text": "$t:didimdol.mentoring.crumb_detail"
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Span",
+                                        "props": {
+                                            "className": "text-didim-line"
+                                        },
+                                        "text": "/"
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Span",
+                                        "text": "$t:didimdol.room.title"
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "basic",
+                                "name": "H1",
+                                "props": {
+                                    "className": "break-keep text-[24px] font-bold leading-[1.5] tracking-[-0.8px] text-didim-ink dark:text-white lg:text-[32px]"
+                                },
+                                "text": "$t:didimdol.room.headline"
+                            },
+                            {
+                                "type": "basic",
+                                "name": "P",
+                                "props": {
+                                    "className": "break-keep text-[13px] leading-[1.5] tracking-[-0.3px] text-didim-muted dark:text-gray-400 lg:text-[15px] lg:leading-[1.65]"
+                                },
+                                "text": "$t:didimdol.room.subtitle"
+                            }
+                        ]
+                    },
+                    {
+                        "comment": "멘토링 미팅룸 — 3D 엔진은 이 컴포넌트가 미팅룸 화면에서만 불러온다 (dist/js/meeting-room-engine.iife.js). 참여 자격·열린 시간은 서버가 판정한다",
+                        "type": "composite",
+                        "name": "MeetingRoom",
+                        "id": "didimdol_meeting_room",
+                        "props": {
+                            "postId": "{{route.id}}",
+                            "className": "w-full"
+                        }
+                    },
+                    {
+                        "type": "basic",
+                        "name": "P",
+                        "props": {
+                            "className": "rounded-[16px] bg-didim-mist px-4 py-3 text-[12px] leading-[1.7] text-didim-muted dark:text-gray-400 dark:bg-gray-800 break-keep lg:text-[13px]",
+                            "data-testid": "didimdol-room-notice"
+                        },
+                        "text": "$t:didimdol.room.notice"
+                    }
+                ]
+            }
+        ]
+    }
+}

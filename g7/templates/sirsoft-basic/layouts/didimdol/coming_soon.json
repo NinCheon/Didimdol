@@ -1,0 +1,90 @@
+{
+    "version": "1.0.0",
+    "layout_name": "didimdol/coming_soon",
+    "extends": "_user_base",
+    "permissions": [],
+    "slots": {
+        "content": [
+            {
+                "type": "basic",
+                "name": "Div",
+                "props": {
+                    "className": "mx-auto flex w-full max-w-[1200px] flex-col items-center gap-5 px-4 py-24 text-center",
+                    "data-testid": "didimdol-coming-soon"
+                },
+                "children": [
+                    {
+                        "type": "basic",
+                        "name": "Div",
+                        "props": {
+                            "className": "flex size-16 items-center justify-center rounded-full bg-didim-mint dark:bg-gray-800"
+                        },
+                        "children": [
+                            {
+                                "type": "basic",
+                                "name": "Div",
+                                "props": {
+                                    "className": "relative size-[40px] shrink-0"
+                                },
+                                "children": [
+                                    {
+                                        "type": "basic",
+                                        "name": "Img",
+                                        "props": {
+                                            "className": "absolute left-[14.06%] top-[57.21%] max-w-none",
+                                            "src": "/api/templates/assets/sirsoft-basic?file=images/didimdol/logo-stone.svg",
+                                            "alt": ""
+                                        }
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Img",
+                                        "props": {
+                                            "className": "absolute left-1/4 top-[15.58%] max-w-none",
+                                            "src": "/api/templates/assets/sirsoft-basic?file=images/didimdol/logo-sprout.svg",
+                                            "alt": ""
+                                        }
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "type": "basic",
+                        "name": "H1",
+                        "props": {
+                            "className": "text-[28px] font-bold leading-[1.65] tracking-[-0.4px] text-didim-ink dark:text-white"
+                        },
+                        "text": "$t:didimdol.coming_soon.title"
+                    },
+                    {
+                        "type": "basic",
+                        "name": "P",
+                        "props": {
+                            "className": "text-[15px] leading-[1.65] tracking-[-0.4px] text-didim-muted dark:text-gray-400"
+                        },
+                        "text": "$t:didimdol.coming_soon.desc"
+                    },
+                    {
+                        "type": "basic",
+                        "name": "Button",
+                        "props": {
+                            "className": "flex min-h-[46px] items-center justify-center rounded-[10px] border border-didim-line bg-white px-5 py-2.5 text-[15px] font-bold leading-[1.65] tracking-[-0.4px] text-didim-green dark:text-emerald-400 hover:bg-didim-mist dark:border-gray-700 dark:bg-gray-800 cursor-pointer",
+                            "type": "button"
+                        },
+                        "actions": [
+                            {
+                                "type": "click",
+                                "handler": "navigate",
+                                "params": {
+                                    "path": "/"
+                                }
+                            }
+                        ],
+                        "text": "$t:didimdol.coming_soon.back"
+                    }
+                ]
+            }
+        ]
+    }
+}

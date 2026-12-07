@@ -1,0 +1,863 @@
+{
+  "meta": {
+    "is_partial": true,
+    "description": "마이페이지 프로필 - View 모드 (시안 기반 레이아웃)"
+  },
+  "type": "basic",
+  "name": "Div",
+  "blur_until_loaded": {
+    "enabled": true,
+    "data_sources": "user"
+  },
+  "props": {
+    "className": "space-y-6"
+  },
+  "responsive": {
+    "portable": {
+      "props": {
+        "className": "space-y-4"
+      }
+    }
+  },
+  "children": [
+    {
+      "comment": "상태별 안내 메시지 - 비활성화 (회색 - secondary)",
+      "if": "{{user.data?.status === 'inactive'}}",
+      "type": "basic",
+      "name": "Div",
+      "props": {
+        "className": "flex items-center gap-3 p-4 bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg"
+      },
+      "children": [
+        {
+          "type": "basic",
+          "name": "Icon",
+          "props": {
+            "name": "circle-pause",
+            "size": "lg",
+            "className": "text-gray-500 dark:text-gray-400 flex-shrink-0"
+          }
+        },
+        {
+          "type": "basic",
+          "name": "P",
+          "props": {
+            "className": "text-sm text-gray-700 dark:text-gray-300"
+          },
+          "text": "$t:mypage.profile.status_inactive_notice"
+        }
+      ]
+    },
+    {
+      "comment": "상태별 안내 메시지 - 차단 (빨간색 경고)",
+      "if": "{{user.data?.status === 'blocked'}}",
+      "type": "basic",
+      "name": "Div",
+      "props": {
+        "className": "flex items-center gap-3 p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg"
+      },
+      "children": [
+        {
+          "type": "basic",
+          "name": "Icon",
+          "props": {
+            "name": "ban",
+            "size": "lg",
+            "className": "text-red-600 dark:text-red-400 flex-shrink-0"
+          }
+        },
+        {
+          "type": "basic",
+          "name": "P",
+          "props": {
+            "className": "text-sm text-red-800 dark:text-red-200"
+          },
+          "text": "$t:mypage.profile.status_blocked_notice"
+        }
+      ]
+    },
+    {
+      "comment": "상태별 안내 메시지 - 탈퇴 (노란색 - warning)",
+      "if": "{{user.data?.status === 'withdrawn'}}",
+      "type": "basic",
+      "name": "Div",
+      "props": {
+        "className": "flex items-center gap-3 p-4 bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg"
+      },
+      "children": [
+        {
+          "type": "basic",
+          "name": "Icon",
+          "props": {
+            "name": "circle-xmark",
+            "size": "lg",
+            "className": "text-yellow-600 dark:text-yellow-400 flex-shrink-0"
+          }
+        },
+        {
+          "type": "basic",
+          "name": "Div",
+          "props": {
+            "className": "flex flex-col gap-1"
+          },
+          "children": [
+            {
+              "type": "basic",
+              "name": "P",
+              "props": {
+                "className": "text-sm text-yellow-800 dark:text-yellow-200"
+              },
+              "text": "$t:mypage.profile.status_withdrawn_notice"
+            },
+            {
+              "if": "{{user.data?.withdrawn_at}}",
+              "type": "basic",
+              "name": "P",
+              "props": {
+                "className": "text-xs text-yellow-600 dark:text-yellow-300"
+              },
+              "text": "$t:mypage.profile.withdrawn_at: {{user.data?.withdrawn_at}}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "comment": "섹션 헤더 - 내 정보 + 수정하기 버튼 (카드 외부)",
+      "type": "basic",
+      "name": "Div",
+      "props": {
+        "className": "flex items-center justify-between"
+      },
+      "children": [
+        {
+          "type": "basic",
+          "name": "H2",
+          "props": {
+            "className": "text-xl font-semibold text-gray-900 dark:text-white"
+          },
+          "responsive": {
+            "portable": {
+              "props": {
+                "className": "text-lg font-semibold text-gray-900 dark:text-white"
+              }
+            }
+          },
+          "text": "$t:mypage.profile.view_title"
+        },
+        {
+          "comment": "버튼 그룹 - 수정하기 + 비밀번호 변경",
+          "type": "basic",
+          "name": "Div",
+          "props": {
+            "className": "flex items-center gap-2"
+          },
+          "children": [
+            {
+              "comment": "비밀번호 변경 버튼",
+              "type": "basic",
+              "name": "Button",
+              "props": {
+                "type": "button",
+                "className": "inline-flex items-center gap-2 px-4 py-2 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-lg text-sm font-medium hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+              },
+              "children": [
+                {
+                  "type": "basic",
+                  "name": "Icon",
+                  "props": {
+                    "name": "lock",
+                    "size": "sm"
+                  }
+                },
+                {
+                  "type": "basic",
+                  "name": "Span",
+                  "text": "$t:mypage.profile.change_password_button"
+                }
+              ],
+              "actions": [
+                {
+                  "type": "click",
+                  "handler": "navigate",
+                  "params": {
+                    "path": "/mypage/change-password"
+                  }
+                }
+              ]
+            },
+            {
+              "comment": "수정하기 버튼 - 편집 페이지로 이동",
+              "type": "basic",
+              "name": "Button",
+              "props": {
+                "type": "button",
+                "className": "inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-lg text-sm font-medium hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+              },
+              "children": [
+                {
+                  "type": "basic",
+                  "name": "Icon",
+                  "props": {
+                    "name": "pen-to-square",
+                    "size": "sm"
+                  }
+                },
+                {
+                  "type": "basic",
+                  "name": "Span",
+                  "text": "$t:mypage.profile.edit_button"
+                }
+              ],
+              "actions": [
+                {
+                  "type": "click",
+                  "handler": "navigate",
+                  "params": {
+                    "path": "/mypage/profile/edit"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "comment": "프로필 카드 - 아바타 + 이름 + 이메일 + 가입일/마지막 로그인",
+      "type": "basic",
+      "name": "Div",
+      "props": {
+        "className": "bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6"
+      },
+      "responsive": {
+        "portable": {
+          "props": {
+            "className": "bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-4"
+          }
+        }
+      },
+      "children": [
+        {
+          "comment": "데스크탑: 가로 배치 (아바타 + 정보)",
+          "type": "basic",
+          "name": "Div",
+          "props": {
+            "className": "flex gap-4 items-start"
+          },
+          "responsive": {
+            "portable": {
+              "props": {
+                "className": "flex flex-col items-center gap-4"
+              }
+            }
+          },
+          "children": [
+            {
+              "comment": "프로필 아바타 - AvatarUploader 컴포넌트 (xl = 96px)",
+              "type": "composite",
+              "name": "AvatarUploader",
+              "props": {
+                "src": "{{user.data?.avatar}}",
+                "fallbackText": "{{user.data?.name?.charAt(0) ?? 'U'}}",
+                "size": "xl",
+                "showDeleteButton": true,
+                "confirmDelete": true,
+                "uploadSuccessActions": [
+                  { "handler": "refetchDataSource", "params": { "dataSourceId": "user" } },
+                  { "handler": "refetchDataSource", "params": { "dataSourceId": "current_user" } }
+                ],
+                "deleteSuccessActions": [
+                  { "handler": "refetchDataSource", "params": { "dataSourceId": "user" } },
+                  { "handler": "refetchDataSource", "params": { "dataSourceId": "current_user" } }
+                ]
+              },
+              "responsive": {
+                "portable": {
+                  "props": {
+                    "size": "lg"
+                  }
+                }
+              }
+            },
+            {
+              "comment": "기본 정보 - 데스크탑: 좌측 정렬, 모바일: 중앙 정렬",
+              "type": "basic",
+              "name": "Div",
+              "props": {
+                "className": "flex-1 space-y-3 py-2"
+              },
+              "responsive": {
+                "portable": {
+                  "props": {
+                    "className": "w-full space-y-3 text-center"
+                  }
+                }
+              },
+              "children": [
+                {
+                  "comment": "이름 + 닉네임 (하단 정렬)",
+                  "type": "basic",
+                  "name": "Div",
+                  "props": {
+                    "className": "flex items-end gap-2"
+                  },
+                  "responsive": {
+                    "portable": {
+                      "props": {
+                        "className": "flex items-end justify-center gap-2"
+                      }
+                    }
+                  },
+                  "children": [
+                    {
+                      "type": "basic",
+                      "name": "Span",
+                      "props": {
+                        "className": "text-2xl font-semibold text-gray-900 dark:text-white leading-none"
+                      },
+                      "responsive": {
+                        "portable": {
+                          "props": {
+                            "className": "text-xl font-semibold text-gray-900 dark:text-white leading-none"
+                          }
+                        }
+                      },
+                      "text": "{{user.data?.name ?? '-'}}"
+                    },
+                    {
+                      "comment": "닉네임 (있는 경우만 표시)",
+                      "if": "{{user.data?.nickname}}",
+                      "type": "basic",
+                      "name": "Span",
+                      "props": {
+                        "className": "text-base text-gray-500 dark:text-gray-400 leading-none"
+                      },
+                      "text": "({{user.data?.nickname}})"
+                    },
+                    {
+                      "comment": "상태 배지 (Active가 아닌 경우만 표시)",
+                      "if": "{{user.data?.status && user.data?.status !== 'active'}}",
+                      "type": "basic",
+                      "name": "Span",
+                      "props": {
+                        "className": "{{user.data?.status_variant === 'secondary' ? 'inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-300' : user.data?.status_variant === 'danger' ? 'inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-700 dark:bg-red-900 dark:text-red-300' : 'inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-700 dark:bg-yellow-900 dark:text-yellow-300'}}"
+                      },
+                      "text": "{{user.data?.status_label}}"
+                    }
+                  ]
+                },
+                {
+                  "comment": "이메일",
+                  "type": "basic",
+                  "name": "Div",
+                  "props": {
+                    "className": "text-base text-gray-600 dark:text-gray-300"
+                  },
+                  "responsive": {
+                    "portable": {
+                      "props": {
+                        "className": "text-sm text-gray-600 dark:text-gray-300"
+                      }
+                    }
+                  },
+                  "text": "{{user.data?.email ?? '-'}}"
+                },
+                {
+                  "comment": "구분선",
+                  "type": "basic",
+                  "name": "Hr",
+                  "props": {
+                    "className": "border-gray-200 dark:border-gray-700 my-2"
+                  }
+                },
+                {
+                  "comment": "가입일 / 마지막 로그인",
+                  "type": "basic",
+                  "name": "Div",
+                  "props": {
+                    "className": "flex flex-wrap gap-x-6 gap-y-1 text-sm text-gray-500 dark:text-gray-400"
+                  },
+                  "responsive": {
+                    "portable": {
+                      "props": {
+                        "className": "flex flex-col gap-1 text-sm text-gray-500 dark:text-gray-400"
+                      }
+                    }
+                  },
+                  "children": [
+                    {
+                      "type": "basic",
+                      "name": "Div",
+                      "children": [
+                        {
+                          "type": "basic",
+                          "name": "Span",
+                          "props": {
+                            "className": "text-gray-500 dark:text-gray-400"
+                          },
+                          "text": "$t:mypage.profile.joined_at"
+                        },
+                        {
+                          "type": "basic",
+                          "name": "Span",
+                          "props": {
+                            "className": "ml-2 text-purple-600 dark:text-purple-400 font-mono"
+                          },
+                          "text": "{{user.data?.created_at ?? '-'}}"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "basic",
+                      "name": "Div",
+                      "children": [
+                        {
+                          "type": "basic",
+                          "name": "Span",
+                          "props": {
+                            "className": "text-gray-500 dark:text-gray-400"
+                          },
+                          "text": "$t:mypage.profile.last_login"
+                        },
+                        {
+                          "type": "basic",
+                          "name": "Span",
+                          "props": {
+                            "className": "ml-2 text-purple-600 dark:text-purple-400",
+                            "title": "{{user.data?.last_login_at ?? ''}}"
+                          },
+                          "text": "{{user.data?.last_login_human ?? '-'}}"
+                        }
+                      ]
+                    },
+                    {
+                      "comment": "탈퇴 일시 (탈퇴 상태인 경우만 표시)",
+                      "if": "{{user.data?.status === 'withdrawn' && user.data?.withdrawn_at}}",
+                      "type": "basic",
+                      "name": "Div",
+                      "children": [
+                        {
+                          "type": "basic",
+                          "name": "Span",
+                          "props": {
+                            "className": "text-gray-500 dark:text-gray-400"
+                          },
+                          "text": "$t:mypage.profile.withdrawn_at"
+                        },
+                        {
+                          "type": "basic",
+                          "name": "Span",
+                          "props": {
+                            "className": "ml-2 text-red-600 dark:text-red-400 font-mono"
+                          },
+                          "text": "{{user.data?.withdrawn_at}}"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "profile_view_portfolio_card",
+      "comment": "내 포트폴리오 요약 (sirsoft-jobfit 포트폴리오 API). 정리·삭제는 자기상태표에서 한다 — 여기는 읽기 전용 요약",
+      "type": "basic",
+      "name": "Div",
+      "props": {
+        "className": "bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6",
+        "data-testid": "mypage-portfolio-card"
+      },
+      "responsive": {
+        "portable": {
+          "props": {
+            "className": "bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-4"
+          }
+        }
+      },
+      "children": [
+        {
+          "type": "basic",
+          "name": "Div",
+          "props": {
+            "className": "flex items-center justify-between gap-3 mb-4 pb-3 border-b border-gray-200 dark:border-gray-700"
+          },
+          "children": [
+            {
+              "type": "basic",
+              "name": "H3",
+              "props": {
+                "className": "text-base font-semibold text-gray-900 dark:text-white"
+              },
+              "text": "$t:didimdol.portfolio.title"
+            },
+            {
+              "type": "basic",
+              "name": "Button",
+              "if": "{{!!portfolio?.data?.portfolio}}",
+              "props": {
+                "type": "button",
+                "className": "inline-flex items-center gap-1.5 rounded-lg border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:text-gray-200 dark:hover:bg-gray-700 cursor-pointer",
+                "data-testid": "mypage-portfolio-manage"
+              },
+              "actions": [
+                {
+                  "type": "click",
+                  "handler": "navigate",
+                  "params": {
+                    "path": "/jobfit/profile"
+                  }
+                }
+              ],
+              "text": "$t:didimdol.portfolio.manage"
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "name": "Div",
+          "if": "{{!!portfolio?.data?.portfolio}}",
+          "props": {
+            "className": "space-y-4",
+            "data-testid": "mypage-portfolio-summary"
+          },
+          "children": [
+            {
+              "type": "basic",
+              "name": "Div",
+              "props": {
+                "className": "space-y-1.5"
+              },
+              "children": [
+                {
+                  "type": "basic",
+                  "name": "P",
+                  "props": {
+                    "className": "text-base font-semibold text-gray-900 dark:text-white break-keep"
+                  },
+                  "text": "{{portfolio?.data?.portfolio?.summary?.headline ?? ''}}"
+                },
+                {
+                  "type": "basic",
+                  "name": "P",
+                  "props": {
+                    "className": "text-sm leading-relaxed text-gray-700 dark:text-gray-300 break-keep"
+                  },
+                  "text": "{{portfolio?.data?.portfolio?.summary?.summary ?? ''}}"
+                }
+              ]
+            },
+            {
+              "type": "basic",
+              "name": "Div",
+              "props": {
+                "className": "flex flex-wrap gap-1.5"
+              },
+              "children": [
+                {
+                  "type": "basic",
+                  "name": "Span",
+                  "if": "{{(portfolio?.data?.portfolio?.summary?.fields ?? []).includes('mech')}}",
+                  "props": {
+                    "className": "rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300"
+                  },
+                  "text": "$t:didimdol.fields.mech"
+                },
+                {
+                  "type": "basic",
+                  "name": "Span",
+                  "if": "{{(portfolio?.data?.portfolio?.summary?.fields ?? []).includes('elec')}}",
+                  "props": {
+                    "className": "rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300"
+                  },
+                  "text": "$t:didimdol.fields.elec"
+                },
+                {
+                  "type": "basic",
+                  "name": "Span",
+                  "if": "{{(portfolio?.data?.portfolio?.summary?.fields ?? []).includes('chem')}}",
+                  "props": {
+                    "className": "rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300"
+                  },
+                  "text": "$t:didimdol.fields.chem"
+                },
+                {
+                  "type": "basic",
+                  "name": "Span",
+                  "if": "{{(portfolio?.data?.portfolio?.summary?.fields ?? []).includes('it')}}",
+                  "props": {
+                    "className": "rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300"
+                  },
+                  "text": "$t:didimdol.fields.it"
+                },
+                {
+                  "type": "basic",
+                  "name": "Span",
+                  "if": "{{(portfolio?.data?.portfolio?.summary?.fields ?? []).includes('ai')}}",
+                  "props": {
+                    "className": "rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300"
+                  },
+                  "text": "$t:didimdol.fields.ai"
+                },
+                {
+                  "type": "basic",
+                  "name": "Span",
+                  "if": "{{(portfolio?.data?.portfolio?.summary?.fields ?? []).includes('material')}}",
+                  "props": {
+                    "className": "rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300"
+                  },
+                  "text": "$t:didimdol.fields.material"
+                },
+                {
+                  "type": "basic",
+                  "name": "Span",
+                  "if": "{{(portfolio?.data?.portfolio?.summary?.fields ?? []).includes('energy')}}",
+                  "props": {
+                    "className": "rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300"
+                  },
+                  "text": "$t:didimdol.fields.energy"
+                },
+                {
+                  "type": "basic",
+                  "name": "Span",
+                  "if": "{{(portfolio?.data?.portfolio?.summary?.fields ?? []).includes('infra')}}",
+                  "props": {
+                    "className": "rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300"
+                  },
+                  "text": "$t:didimdol.fields.infra"
+                },
+                {
+                  "type": "basic",
+                  "name": "Span",
+                  "iteration": {
+                    "source": "{{(portfolio?.data?.portfolio?.summary?.skills ?? []).slice(0, 10)}}",
+                    "item_var": "skill",
+                    "index_var": "skillIndex"
+                  },
+                  "props": {
+                    "className": "rounded-full border border-gray-200 px-2.5 py-0.5 text-xs text-gray-700 dark:border-gray-600 dark:text-gray-300"
+                  },
+                  "text": "{{skill?.name ?? ''}}"
+                }
+              ]
+            },
+            {
+              "type": "basic",
+              "name": "Div",
+              "if": "{{(portfolio?.data?.portfolio?.summary?.strengths ?? []).length > 0}}",
+              "props": {
+                "className": "space-y-1.5"
+              },
+              "children": [
+                {
+                  "type": "basic",
+                  "name": "Span",
+                  "props": {
+                    "className": "block text-sm font-medium text-gray-600 dark:text-gray-400"
+                  },
+                  "text": "$t:didimdol.portfolio.strengths"
+                },
+                {
+                  "type": "basic",
+                  "name": "P",
+                  "props": {
+                    "className": "text-sm text-gray-800 dark:text-gray-200"
+                  },
+                  "text": "{{(portfolio?.data?.portfolio?.summary?.strengths ?? []).join(' · ')}}"
+                }
+              ]
+            },
+            {
+              "type": "basic",
+              "name": "Div",
+              "if": "{{(portfolio?.data?.recommendations ?? []).length > 0}}",
+              "props": {
+                "className": "space-y-2",
+                "data-testid": "mypage-portfolio-recs"
+              },
+              "children": [
+                {
+                  "type": "basic",
+                  "name": "Span",
+                  "props": {
+                    "className": "block text-sm font-medium text-gray-600 dark:text-gray-400"
+                  },
+                  "text": "$t:didimdol.portfolio.recs_title"
+                },
+                {
+                  "type": "basic",
+                  "name": "Button",
+                  "iteration": {
+                    "source": "{{(portfolio?.data?.recommendations ?? []).slice(0, 3)}}",
+                    "item_var": "rec",
+                    "index_var": "recIndex"
+                  },
+                  "props": {
+                    "type": "button",
+                    "className": "flex w-full items-center justify-between gap-3 rounded-lg border border-gray-200 px-3 py-2 text-left hover:border-emerald-500 dark:border-gray-700 cursor-pointer",
+                    "data-testid": "mypage-portfolio-rec"
+                  },
+                  "actions": [
+                    {
+                      "type": "click",
+                      "handler": "navigate",
+                      "params": {
+                        "path": "/jobs/{{rec?.internship?.id}}"
+                      }
+                    }
+                  ],
+                  "children": [
+                    {
+                      "type": "basic",
+                      "name": "Div",
+                      "props": {
+                        "className": "min-w-0"
+                      },
+                      "children": [
+                        {
+                          "type": "basic",
+                          "name": "Span",
+                          "props": {
+                            "className": "block text-xs font-medium text-emerald-700 dark:text-emerald-300"
+                          },
+                          "text": "{{rec?.internship?.institute?.name ?? ''}}"
+                        },
+                        {
+                          "type": "basic",
+                          "name": "Span",
+                          "props": {
+                            "className": "block truncate text-sm text-gray-900 dark:text-white"
+                          },
+                          "text": "{{rec?.internship?.title ?? ''}}"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "basic",
+                      "name": "Span",
+                      "if": "{{rec?.internship?.d_day !== null && rec?.internship?.d_day !== undefined}}",
+                      "props": {
+                        "className": "shrink-0 text-xs font-semibold text-gray-700 dark:text-gray-300"
+                      },
+                      "text": "{{rec?.internship?.d_day === 0 ? 'D-DAY' : 'D-' + (rec?.internship?.d_day ?? '')}}"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "basic",
+              "name": "P",
+              "props": {
+                "className": "text-xs text-gray-500 dark:text-gray-400"
+              },
+              "text": "$t:didimdol.portfolio.analyzed_at|date={{(portfolio?.data?.portfolio?.analyzed_at ?? '').slice(0, 10)}}"
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "name": "Div",
+          "if": "{{portfolio?.data !== undefined && !portfolio?.data?.portfolio}}",
+          "props": {
+            "className": "flex flex-col items-start gap-3",
+            "data-testid": "mypage-portfolio-empty"
+          },
+          "children": [
+            {
+              "type": "basic",
+              "name": "P",
+              "props": {
+                "className": "text-sm text-gray-600 dark:text-gray-400 break-keep"
+              },
+              "text": "$t:didimdol.portfolio.mypage_empty"
+            },
+            {
+              "type": "basic",
+              "name": "Button",
+              "props": {
+                "type": "button",
+                "className": "inline-flex items-center rounded-lg bg-gray-900 px-4 py-2 text-sm font-medium text-white hover:bg-gray-800 dark:bg-white dark:text-gray-900 dark:hover:bg-gray-100 cursor-pointer",
+                "data-testid": "mypage-portfolio-go"
+              },
+              "actions": [
+                {
+                  "type": "click",
+                  "handler": "navigate",
+                  "params": {
+                    "path": "/jobfit/profile"
+                  }
+                }
+              ],
+              "text": "$t:didimdol.portfolio.go_analyze"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "comment": "배송국가 표시 (MP08 후속 — 이커머스 설치 + 해외배송 활성 시에만. 읽기 전용. 변경은 회원정보 수정에서 함께 저장).",
+      "if": "{{user.data?.ecommerce_preferred_shipping_country !== undefined && _global.modules?.['sirsoft-ecommerce']?.shipping?.international_shipping_enabled === true}}",
+      "type": "basic",
+      "name": "Div",
+      "props": {
+        "className": "bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6"
+      },
+      "responsive": {
+        "portable": {
+          "props": {
+            "className": "bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-4"
+          }
+        }
+      },
+      "children": [
+        {
+          "type": "basic",
+          "name": "Div",
+          "props": {
+            "className": "flex items-center gap-2 mb-4 pb-3 border-b border-gray-200 dark:border-gray-700"
+          },
+          "children": [
+            {
+              "type": "basic",
+              "name": "Icon",
+              "props": {
+                "name": "earth-asia",
+                "size": "md",
+                "className": "text-gray-600 dark:text-gray-400"
+              }
+            },
+            {
+              "type": "basic",
+              "name": "H3",
+              "props": {
+                "className": "text-base font-semibold text-gray-900 dark:text-white"
+              },
+              "text": "$t:mypage.shipping_country_settings.title"
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "name": "P",
+          "props": {
+            "className": "text-base text-gray-900 dark:text-white font-medium"
+          },
+          "text": "{{(_global.modules?.['sirsoft-ecommerce']?.shipping?.available_countries ?? []).find(c => c.code === (user.data?.ecommerce_preferred_shipping_country ?? _global.modules?.['sirsoft-ecommerce']?.shipping?.default_country ?? 'KR'))?.name?.[_global.locale] ?? user.data?.ecommerce_preferred_shipping_country ?? _global.modules?.['sirsoft-ecommerce']?.shipping?.default_country ?? 'KR'}}"
+        },
+        {
+          "type": "basic",
+          "name": "P",
+          "props": {
+            "className": "text-xs text-gray-500 dark:text-gray-400 mt-2"
+          },
+          "text": "$t:mypage.shipping_country_settings.edit_hint"
+        }
+      ]
+    }
+  ]
+}

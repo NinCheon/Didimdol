@@ -1,0 +1,1682 @@
+{
+    "version": "1.0.0",
+    "layout_name": "didimdol/jobs",
+    "extends": "_user_base",
+    "permissions": [],
+    "data_sources": [
+        {
+            "id": "internships",
+            "type": "api",
+            "endpoint": "/api/modules/sirsoft-jobfit/internships",
+            "method": "GET",
+            "auto_fetch": true,
+            "params": {
+                "field": "{{query.field ?? ''}}",
+                "target": "{{query.target ?? ''}}",
+                "q": "{{query.q ?? ''}}",
+                "sort": "{{query.sort === 'desc' ? 'latest' : 'deadline'}}",
+                "per_page": 20,
+                "include_closed": 1,
+                "page": "{{query.page ?? 1}}"
+            },
+            "fallback": {
+                "data": {
+                    "data": [],
+                    "meta": {
+                        "total": 0
+                    }
+                }
+            }
+        }
+    ],
+    "slots": {
+        "content": [
+            {
+                "type": "basic",
+                "name": "Div",
+                "props": {
+                    "className": "mx-auto flex w-full max-w-[1200px] flex-col gap-4 px-1 pb-6 pt-3 lg:gap-[26px] lg:px-0 lg:pb-16 lg:pt-9",
+                    "data-testid": "didimdol-jobs"
+                },
+                "children": [
+                    {
+                        "type": "basic",
+                        "name": "Div",
+                        "props": {
+                            "className": "hidden lg:block"
+                        },
+                        "children": [
+                            {
+                                "type": "basic",
+                                "name": "Div",
+                                "props": {
+                                    "className": "flex flex-wrap items-center gap-2 text-[12px] leading-[1.65] tracking-[-0.4px] text-didim-muted dark:text-gray-400"
+                                },
+                                "children": [
+                                    {
+                                        "type": "basic",
+                                        "name": "Button",
+                                        "props": {
+                                            "className": "hover:text-didim-green cursor-pointer",
+                                            "type": "button"
+                                        },
+                                        "actions": [
+                                            {
+                                                "type": "click",
+                                                "handler": "navigate",
+                                                "params": {
+                                                    "path": "/"
+                                                }
+                                            }
+                                        ],
+                                        "text": "$t:didimdol.nav.home"
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Span",
+                                        "props": {
+                                            "className": "text-didim-line"
+                                        },
+                                        "text": "/"
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Button",
+                                        "props": {
+                                            "className": "hover:text-didim-green cursor-pointer",
+                                            "type": "button"
+                                        },
+                                        "actions": [
+                                            {
+                                                "type": "click",
+                                                "handler": "navigate",
+                                                "params": {
+                                                    "path": "/jobfit"
+                                                }
+                                            }
+                                        ],
+                                        "text": "$t:didimdol.nav.explore"
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Span",
+                                        "props": {
+                                            "className": "text-didim-line"
+                                        },
+                                        "text": "/"
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Span",
+                                        "text": "$t:didimdol.jobs.crumb"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "type": "basic",
+                        "name": "Div",
+                        "props": {
+                            "className": "flex w-full flex-col gap-1 lg:gap-[9px]"
+                        },
+                        "children": [
+                            {
+                                "type": "basic",
+                                "name": "H1",
+                                "props": {
+                                    "className": "text-[24px] font-bold leading-[1.5] tracking-[-0.8px] text-didim-ink dark:text-white lg:text-[36px] lg:leading-[1.65] lg:tracking-[-0.4px]"
+                                },
+                                "text": "$t:didimdol.jobs.title"
+                            },
+                            {
+                                "type": "basic",
+                                "name": "P",
+                                "props": {
+                                    "className": "text-[13px] text-didim-muted dark:text-gray-400 lg:text-[16px] leading-[1.65] tracking-[-0.4px]"
+                                },
+                                "text": "$t:didimdol.jobs.subtitle"
+                            }
+                        ]
+                    },
+                    {
+                        "type": "composite",
+                        "name": "SlidingNav",
+                        "props": {
+                            "currentPath": "{{route.path}}",
+                            "navKey": "didimdol-explore-tabs",
+                            "ariaLabel": "$t:didimdol.nav.explore",
+                            "className": "hidden w-full gap-8 border-b border-didim-line lg:flex dark:border-gray-700",
+                            "itemClassName": "px-1 py-3.5 text-[17px] leading-[1.65] tracking-[-0.4px] transition-colors cursor-pointer",
+                            "activeItemClassName": "font-bold text-didim-green dark:text-emerald-400",
+                            "inactiveItemClassName": "font-normal text-didim-muted dark:text-gray-400 hover:text-didim-green",
+                            "indicatorClassName": "-mb-px h-[3px] bg-didim-green dark:bg-emerald-400",
+                            "items": [
+                                {
+                                    "key": "explore",
+                                    "label": "$t:didimdol.nav.explore",
+                                    "path": "/jobfit",
+                                    "exact": true,
+                                    "testId": "didimdol-tab-explore-page"
+                                },
+                                {
+                                    "key": "jobs",
+                                    "label": "$t:didimdol.jobs.tab",
+                                    "path": "/jobs",
+                                    "testId": "didimdol-tab-jobs-page"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "type": "basic",
+                        "name": "Div",
+                        "props": {
+                            "className": "flex w-full gap-2.5 rounded-[14px] bg-didim-mint p-3 lg:rounded-[12px] lg:bg-didim-mist lg:p-4 dark:bg-gray-800"
+                        },
+                        "children": [
+                            {
+                                "type": "basic",
+                                "name": "Img",
+                                "props": {
+                                    "className": "mt-0.5 size-[18px] shrink-0",
+                                    "src": "/api/templates/assets/sirsoft-basic?file=images/didimdol/icon-info.svg",
+                                    "alt": ""
+                                }
+                            },
+                            {
+                                "type": "basic",
+                                "name": "P",
+                                "props": {
+                                    "className": "flex-1 text-[13px] leading-[1.65] tracking-[-0.4px] text-didim-muted dark:text-gray-400"
+                                },
+                                "text": "$t:didimdol.jobs.notice"
+                            }
+                        ]
+                    },
+                    {
+                        "type": "basic",
+                        "name": "Div",
+                        "props": {
+                            "className": "flex h-[46px] w-full items-center gap-2.5 rounded-[14px] border border-didim-line bg-white px-3.5 lg:min-h-[54px] lg:gap-3 lg:rounded-[10px] lg:px-[18px] lg:py-3 dark:border-gray-700 dark:bg-gray-900"
+                        },
+                        "children": [
+                            {
+                                "type": "basic",
+                                "name": "Img",
+                                "props": {
+                                    "className": "size-5 shrink-0",
+                                    "src": "/api/templates/assets/sirsoft-basic?file=images/didimdol/icon-search.svg",
+                                    "alt": ""
+                                }
+                            },
+                            {
+                                "type": "basic",
+                                "name": "Input",
+                                "props": {
+                                    "className": "min-w-0 flex-1 bg-transparent text-[13px] text-didim-ink dark:text-white placeholder:text-didim-muted focus:outline-none lg:text-[15px]",
+                                    "type": "search",
+                                    "name": "keyword",
+                                    "placeholder": "$t:didimdol.jobs.search_placeholder",
+                                    "aria-label": "$t:didimdol.jobs.search_placeholder",
+                                    "value": "{{_local.keyword ?? query.q ?? ''}}",
+                                    "data-testid": "didimdol-jobs-search"
+                                },
+                                "actions": [
+                                    {
+                                        "type": "change",
+                                        "handler": "setState",
+                                        "params": {
+                                            "target": "local",
+                                            "keyword": "{{$event.target.value}}"
+                                        }
+                                    },
+                                    {
+                                        "type": "keydown",
+                                        "handler": "navigate",
+                                        "params": {
+                                            "path": "/jobs",
+                                            "mergeQuery": true,
+                                            "query": {
+                                                "q": "{{_local.keyword ?? query.q ?? ''}}",
+                                                "page": ""
+                                            }
+                                        },
+                                        "key": "Enter"
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "basic",
+                                "name": "Button",
+                                "props": {
+                                    "className": "hidden min-h-[46px] items-center justify-center rounded-[10px] border border-didim-green bg-didim-green px-5 py-2.5 text-[15px] font-bold leading-[1.65] tracking-[-0.4px] text-white hover:bg-[#006b4e] lg:flex cursor-pointer",
+                                    "type": "button"
+                                },
+                                "actions": [
+                                    {
+                                        "type": "click",
+                                        "handler": "navigate",
+                                        "params": {
+                                            "path": "/jobs",
+                                            "mergeQuery": true,
+                                            "query": {
+                                                "q": "{{_local.keyword ?? query.q ?? ''}}",
+                                                "page": ""
+                                            }
+                                        }
+                                    }
+                                ],
+                                "text": "$t:didimdol.jobs.search"
+                            }
+                        ]
+                    },
+                    {
+                        "type": "basic",
+                        "name": "Div",
+                        "props": {
+                            "className": "flex w-full flex-col gap-4 lg:gap-5 lg:rounded-[16px] lg:border lg:border-didim-line lg:bg-white lg:p-6 dark:lg:border-gray-700 dark:lg:bg-gray-900"
+                        },
+                        "children": [
+                            {
+                                "type": "basic",
+                                "name": "Div",
+                                "props": {
+                                    "className": "flex w-full flex-col gap-2 lg:flex-row lg:items-center lg:gap-6"
+                                },
+                                "children": [
+                                    {
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "props": {
+                                            "className": "flex w-full items-center justify-between lg:w-[90px] lg:shrink-0"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "props": {
+                                                    "className": "text-[12px] font-bold leading-[1.5] tracking-[-0.3px] text-didim-ink dark:text-white lg:text-[14px]"
+                                                },
+                                                "text": "$t:didimdol.jobs.filter_field"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "if": "{{!query.field}}",
+                                                "props": {
+                                                    "className": "text-[11px] leading-[1.5] tracking-[-0.3px] text-didim-green dark:text-emerald-400 lg:hidden"
+                                                },
+                                                "text": "$t:didimdol.jobs.all_fields"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "props": {
+                                            "className": "flex flex-1 flex-wrap gap-1.5 lg:gap-2"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "Button",
+                                                "props": {
+                                                    "className": "{{!query.field ? 'border-didim-green bg-didim-green font-bold text-white' : 'border-didim-line bg-white font-normal text-didim-green hover:bg-didim-mist dark:border-gray-700 dark:bg-gray-900 dark:text-emerald-400'}} rounded-full border px-[11px] py-1.5 text-[11px] leading-[1.5] tracking-[-0.3px] whitespace-nowrap lg:px-4 lg:py-2 lg:text-[13px] lg:leading-[1.65] lg:tracking-[-0.4px] cursor-pointer",
+                                                    "type": "button",
+                                                    "aria-pressed": "{{!query.field}}"
+                                                },
+                                                "actions": [
+                                                    {
+                                                        "type": "click",
+                                                        "handler": "navigate",
+                                                        "params": {
+                                                            "path": "/jobs",
+                                                            "mergeQuery": true,
+                                                            "query": {
+                                                                "field": "",
+                                                                "page": ""
+                                                            }
+                                                        }
+                                                    }
+                                                ],
+                                                "text": "$t:didimdol.jobs.all"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Button",
+                                                "props": {
+                                                    "className": "{{query.field === 'mech' ? 'border-didim-green bg-didim-green font-bold text-white' : 'border-didim-line bg-white font-normal text-didim-green hover:bg-didim-mist dark:border-gray-700 dark:bg-gray-900 dark:text-emerald-400'}} rounded-full border px-[11px] py-1.5 text-[11px] leading-[1.5] tracking-[-0.3px] whitespace-nowrap lg:px-4 lg:py-2 lg:text-[13px] lg:leading-[1.65] lg:tracking-[-0.4px] cursor-pointer",
+                                                    "type": "button",
+                                                    "aria-pressed": "{{query.field === 'mech'}}"
+                                                },
+                                                "actions": [
+                                                    {
+                                                        "type": "click",
+                                                        "handler": "navigate",
+                                                        "params": {
+                                                            "path": "/jobs",
+                                                            "mergeQuery": true,
+                                                            "query": {
+                                                                "field": "mech",
+                                                                "page": ""
+                                                            }
+                                                        }
+                                                    }
+                                                ],
+                                                "text": "$t:didimdol.fields.mech"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Button",
+                                                "props": {
+                                                    "className": "{{query.field === 'elec' ? 'border-didim-green bg-didim-green font-bold text-white' : 'border-didim-line bg-white font-normal text-didim-green hover:bg-didim-mist dark:border-gray-700 dark:bg-gray-900 dark:text-emerald-400'}} rounded-full border px-[11px] py-1.5 text-[11px] leading-[1.5] tracking-[-0.3px] whitespace-nowrap lg:px-4 lg:py-2 lg:text-[13px] lg:leading-[1.65] lg:tracking-[-0.4px] cursor-pointer",
+                                                    "type": "button",
+                                                    "aria-pressed": "{{query.field === 'elec'}}"
+                                                },
+                                                "actions": [
+                                                    {
+                                                        "type": "click",
+                                                        "handler": "navigate",
+                                                        "params": {
+                                                            "path": "/jobs",
+                                                            "mergeQuery": true,
+                                                            "query": {
+                                                                "field": "elec",
+                                                                "page": ""
+                                                            }
+                                                        }
+                                                    }
+                                                ],
+                                                "text": "$t:didimdol.fields.elec"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Button",
+                                                "props": {
+                                                    "className": "{{query.field === 'chem' ? 'border-didim-green bg-didim-green font-bold text-white' : 'border-didim-line bg-white font-normal text-didim-green hover:bg-didim-mist dark:border-gray-700 dark:bg-gray-900 dark:text-emerald-400'}} rounded-full border px-[11px] py-1.5 text-[11px] leading-[1.5] tracking-[-0.3px] whitespace-nowrap lg:px-4 lg:py-2 lg:text-[13px] lg:leading-[1.65] lg:tracking-[-0.4px] cursor-pointer",
+                                                    "type": "button",
+                                                    "aria-pressed": "{{query.field === 'chem'}}"
+                                                },
+                                                "actions": [
+                                                    {
+                                                        "type": "click",
+                                                        "handler": "navigate",
+                                                        "params": {
+                                                            "path": "/jobs",
+                                                            "mergeQuery": true,
+                                                            "query": {
+                                                                "field": "chem",
+                                                                "page": ""
+                                                            }
+                                                        }
+                                                    }
+                                                ],
+                                                "text": "$t:didimdol.fields.chem"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Button",
+                                                "props": {
+                                                    "className": "{{query.field === 'it' ? 'border-didim-green bg-didim-green font-bold text-white' : 'border-didim-line bg-white font-normal text-didim-green hover:bg-didim-mist dark:border-gray-700 dark:bg-gray-900 dark:text-emerald-400'}} rounded-full border px-[11px] py-1.5 text-[11px] leading-[1.5] tracking-[-0.3px] whitespace-nowrap lg:px-4 lg:py-2 lg:text-[13px] lg:leading-[1.65] lg:tracking-[-0.4px] cursor-pointer",
+                                                    "type": "button",
+                                                    "aria-pressed": "{{query.field === 'it'}}"
+                                                },
+                                                "actions": [
+                                                    {
+                                                        "type": "click",
+                                                        "handler": "navigate",
+                                                        "params": {
+                                                            "path": "/jobs",
+                                                            "mergeQuery": true,
+                                                            "query": {
+                                                                "field": "it",
+                                                                "page": ""
+                                                            }
+                                                        }
+                                                    }
+                                                ],
+                                                "text": "$t:didimdol.fields.it"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Button",
+                                                "props": {
+                                                    "className": "{{query.field === 'ai' ? 'border-didim-green bg-didim-green font-bold text-white' : 'border-didim-line bg-white font-normal text-didim-green hover:bg-didim-mist dark:border-gray-700 dark:bg-gray-900 dark:text-emerald-400'}} rounded-full border px-[11px] py-1.5 text-[11px] leading-[1.5] tracking-[-0.3px] whitespace-nowrap lg:px-4 lg:py-2 lg:text-[13px] lg:leading-[1.65] lg:tracking-[-0.4px] cursor-pointer",
+                                                    "type": "button",
+                                                    "aria-pressed": "{{query.field === 'ai'}}"
+                                                },
+                                                "actions": [
+                                                    {
+                                                        "type": "click",
+                                                        "handler": "navigate",
+                                                        "params": {
+                                                            "path": "/jobs",
+                                                            "mergeQuery": true,
+                                                            "query": {
+                                                                "field": "ai",
+                                                                "page": ""
+                                                            }
+                                                        }
+                                                    }
+                                                ],
+                                                "text": "$t:didimdol.fields.ai"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Button",
+                                                "props": {
+                                                    "className": "{{query.field === 'material' ? 'border-didim-green bg-didim-green font-bold text-white' : 'border-didim-line bg-white font-normal text-didim-green hover:bg-didim-mist dark:border-gray-700 dark:bg-gray-900 dark:text-emerald-400'}} rounded-full border px-[11px] py-1.5 text-[11px] leading-[1.5] tracking-[-0.3px] whitespace-nowrap lg:px-4 lg:py-2 lg:text-[13px] lg:leading-[1.65] lg:tracking-[-0.4px] cursor-pointer",
+                                                    "type": "button",
+                                                    "aria-pressed": "{{query.field === 'material'}}"
+                                                },
+                                                "actions": [
+                                                    {
+                                                        "type": "click",
+                                                        "handler": "navigate",
+                                                        "params": {
+                                                            "path": "/jobs",
+                                                            "mergeQuery": true,
+                                                            "query": {
+                                                                "field": "material",
+                                                                "page": ""
+                                                            }
+                                                        }
+                                                    }
+                                                ],
+                                                "text": "$t:didimdol.fields.material"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Button",
+                                                "props": {
+                                                    "className": "{{query.field === 'energy' ? 'border-didim-green bg-didim-green font-bold text-white' : 'border-didim-line bg-white font-normal text-didim-green hover:bg-didim-mist dark:border-gray-700 dark:bg-gray-900 dark:text-emerald-400'}} rounded-full border px-[11px] py-1.5 text-[11px] leading-[1.5] tracking-[-0.3px] whitespace-nowrap lg:px-4 lg:py-2 lg:text-[13px] lg:leading-[1.65] lg:tracking-[-0.4px] cursor-pointer",
+                                                    "type": "button",
+                                                    "aria-pressed": "{{query.field === 'energy'}}"
+                                                },
+                                                "actions": [
+                                                    {
+                                                        "type": "click",
+                                                        "handler": "navigate",
+                                                        "params": {
+                                                            "path": "/jobs",
+                                                            "mergeQuery": true,
+                                                            "query": {
+                                                                "field": "energy",
+                                                                "page": ""
+                                                            }
+                                                        }
+                                                    }
+                                                ],
+                                                "text": "$t:didimdol.fields.energy"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Button",
+                                                "props": {
+                                                    "className": "{{query.field === 'infra' ? 'border-didim-green bg-didim-green font-bold text-white' : 'border-didim-line bg-white font-normal text-didim-green hover:bg-didim-mist dark:border-gray-700 dark:bg-gray-900 dark:text-emerald-400'}} rounded-full border px-[11px] py-1.5 text-[11px] leading-[1.5] tracking-[-0.3px] whitespace-nowrap lg:px-4 lg:py-2 lg:text-[13px] lg:leading-[1.65] lg:tracking-[-0.4px] cursor-pointer",
+                                                    "type": "button",
+                                                    "aria-pressed": "{{query.field === 'infra'}}"
+                                                },
+                                                "actions": [
+                                                    {
+                                                        "type": "click",
+                                                        "handler": "navigate",
+                                                        "params": {
+                                                            "path": "/jobs",
+                                                            "mergeQuery": true,
+                                                            "query": {
+                                                                "field": "infra",
+                                                                "page": ""
+                                                            }
+                                                        }
+                                                    }
+                                                ],
+                                                "text": "$t:didimdol.fields.infra"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "basic",
+                                "name": "Div",
+                                "props": {
+                                    "className": "hidden h-px w-full bg-didim-line lg:block dark:bg-gray-700"
+                                }
+                            },
+                            {
+                                "type": "basic",
+                                "name": "Div",
+                                "props": {
+                                    "className": "flex w-full flex-col gap-2 lg:flex-row lg:items-center lg:gap-6"
+                                },
+                                "children": [
+                                    {
+                                        "type": "basic",
+                                        "name": "Span",
+                                        "props": {
+                                            "className": "text-[12px] font-bold leading-[1.5] tracking-[-0.3px] text-didim-ink dark:text-white lg:w-[90px] lg:shrink-0 lg:text-[14px]"
+                                        },
+                                        "text": "$t:didimdol.jobs.filter_target"
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "props": {
+                                            "className": "flex flex-wrap gap-1.5 lg:gap-2"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "Button",
+                                                "props": {
+                                                    "className": "{{!query.target ? 'border-didim-green bg-didim-green font-bold text-white' : 'border-didim-line bg-white font-normal text-didim-green hover:bg-didim-mist dark:border-gray-700 dark:bg-gray-900 dark:text-emerald-400'}} rounded-full border px-[11px] py-1.5 text-[11px] leading-[1.5] tracking-[-0.3px] whitespace-nowrap lg:px-4 lg:py-2 lg:text-[13px] lg:leading-[1.65] lg:tracking-[-0.4px] cursor-pointer",
+                                                    "type": "button",
+                                                    "aria-pressed": "{{!query.target}}"
+                                                },
+                                                "actions": [
+                                                    {
+                                                        "type": "click",
+                                                        "handler": "navigate",
+                                                        "params": {
+                                                            "path": "/jobs",
+                                                            "mergeQuery": true,
+                                                            "query": {
+                                                                "target": "",
+                                                                "page": ""
+                                                            }
+                                                        }
+                                                    }
+                                                ],
+                                                "text": "$t:didimdol.jobs.all"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Button",
+                                                "props": {
+                                                    "className": "{{query.target === 'enrolled' ? 'border-didim-green bg-didim-green font-bold text-white' : 'border-didim-line bg-white font-normal text-didim-green hover:bg-didim-mist dark:border-gray-700 dark:bg-gray-900 dark:text-emerald-400'}} rounded-full border px-[11px] py-1.5 text-[11px] leading-[1.5] tracking-[-0.3px] whitespace-nowrap lg:px-4 lg:py-2 lg:text-[13px] lg:leading-[1.65] lg:tracking-[-0.4px] cursor-pointer",
+                                                    "type": "button",
+                                                    "aria-pressed": "{{query.target === 'enrolled'}}"
+                                                },
+                                                "actions": [
+                                                    {
+                                                        "type": "click",
+                                                        "handler": "navigate",
+                                                        "params": {
+                                                            "path": "/jobs",
+                                                            "mergeQuery": true,
+                                                            "query": {
+                                                                "target": "enrolled",
+                                                                "page": ""
+                                                            }
+                                                        }
+                                                    }
+                                                ],
+                                                "text": "$t:didimdol.jobs.target_enrolled"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Button",
+                                                "props": {
+                                                    "className": "{{query.target === 'expected' ? 'border-didim-green bg-didim-green font-bold text-white' : 'border-didim-line bg-white font-normal text-didim-green hover:bg-didim-mist dark:border-gray-700 dark:bg-gray-900 dark:text-emerald-400'}} rounded-full border px-[11px] py-1.5 text-[11px] leading-[1.5] tracking-[-0.3px] whitespace-nowrap lg:px-4 lg:py-2 lg:text-[13px] lg:leading-[1.65] lg:tracking-[-0.4px] cursor-pointer",
+                                                    "type": "button",
+                                                    "aria-pressed": "{{query.target === 'expected'}}"
+                                                },
+                                                "actions": [
+                                                    {
+                                                        "type": "click",
+                                                        "handler": "navigate",
+                                                        "params": {
+                                                            "path": "/jobs",
+                                                            "mergeQuery": true,
+                                                            "query": {
+                                                                "target": "expected",
+                                                                "page": ""
+                                                            }
+                                                        }
+                                                    }
+                                                ],
+                                                "text": "$t:didimdol.jobs.target_expected"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Button",
+                                                "props": {
+                                                    "className": "{{query.target === 'graduate' ? 'border-didim-green bg-didim-green font-bold text-white' : 'border-didim-line bg-white font-normal text-didim-green hover:bg-didim-mist dark:border-gray-700 dark:bg-gray-900 dark:text-emerald-400'}} rounded-full border px-[11px] py-1.5 text-[11px] leading-[1.5] tracking-[-0.3px] whitespace-nowrap lg:px-4 lg:py-2 lg:text-[13px] lg:leading-[1.65] lg:tracking-[-0.4px] cursor-pointer",
+                                                    "type": "button",
+                                                    "aria-pressed": "{{query.target === 'graduate'}}"
+                                                },
+                                                "actions": [
+                                                    {
+                                                        "type": "click",
+                                                        "handler": "navigate",
+                                                        "params": {
+                                                            "path": "/jobs",
+                                                            "mergeQuery": true,
+                                                            "query": {
+                                                                "target": "graduate",
+                                                                "page": ""
+                                                            }
+                                                        }
+                                                    }
+                                                ],
+                                                "text": "$t:didimdol.jobs.target_graduate"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Span",
+                                        "props": {
+                                            "className": "hidden flex-1 text-[12px] leading-[1.65] tracking-[-0.4px] text-didim-muted dark:text-gray-400 lg:inline"
+                                        },
+                                        "text": "$t:didimdol.jobs.target_hint"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "type": "basic",
+                        "name": "Div",
+                        "props": {
+                            "className": "flex w-full items-center justify-between"
+                        },
+                        "children": [
+                            {
+                                "type": "basic",
+                                "name": "Span",
+                                "props": {
+                                    "className": "text-[12px] leading-[1.5] tracking-[-0.3px] text-didim-muted dark:text-gray-400 lg:text-[14px] lg:font-bold lg:text-didim-ink dark:lg:text-white"
+                                },
+                                "text": "$t:didimdol.jobs.count|count={{internships?.data?.meta?.total ?? 0}}"
+                            },
+                            {
+                                "type": "basic",
+                                "name": "Button",
+                                "props": {
+                                    "className": "flex items-center gap-1 cursor-pointer",
+                                    "type": "button",
+                                    "data-testid": "didimdol-jobs-sort"
+                                },
+                                "actions": [
+                                    {
+                                        "type": "click",
+                                        "handler": "navigate",
+                                        "params": {
+                                            "path": "/jobs",
+                                            "mergeQuery": true,
+                                            "query": {
+                                                "sort": "{{query.sort === 'desc' ? '' : 'desc'}}",
+                                                "page": ""
+                                            }
+                                        }
+                                    }
+                                ],
+                                "children": [
+                                    {
+                                        "type": "basic",
+                                        "name": "Span",
+                                        "if": "{{query.sort !== 'desc'}}",
+                                        "props": {
+                                            "className": "text-[12px] font-medium leading-[1.5] tracking-[-0.3px] text-didim-green dark:text-emerald-400 lg:text-[13px] lg:font-normal"
+                                        },
+                                        "text": "$t:didimdol.jobs.sort_early"
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Span",
+                                        "if": "{{query.sort === 'desc'}}",
+                                        "props": {
+                                            "className": "text-[12px] font-medium leading-[1.5] tracking-[-0.3px] text-didim-green dark:text-emerald-400 lg:text-[13px] lg:font-normal"
+                                        },
+                                        "text": "$t:didimdol.jobs.sort_late"
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Img",
+                                        "props": {
+                                            "className": "size-3.5",
+                                            "src": "/api/templates/assets/sirsoft-basic?file=images/didimdol/icon-chevron-down.svg",
+                                            "alt": ""
+                                        }
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "type": "basic",
+                        "name": "Div",
+                        "if": "{{(internships?.data?.data ?? []).length === 0}}",
+                        "props": {
+                            "className": "flex w-full flex-col items-center gap-3 rounded-[16px] border border-dashed border-didim-line bg-white px-6 py-12 text-center dark:border-gray-700 dark:bg-gray-900",
+                            "data-testid": "didimdol-jobs-empty"
+                        },
+                        "children": [
+                            {
+                                "type": "basic",
+                                "name": "Span",
+                                "props": {
+                                    "className": "text-[15px] font-bold leading-[1.65] tracking-[-0.4px] text-didim-ink dark:text-white"
+                                },
+                                "text": "$t:didimdol.jobs.empty"
+                            },
+                            {
+                                "type": "basic",
+                                "name": "Button",
+                                "props": {
+                                    "className": "rounded-[10px] border border-didim-line bg-white px-5 py-2.5 text-[14px] font-bold text-didim-green dark:text-emerald-400 hover:bg-didim-mist dark:bg-gray-800 cursor-pointer",
+                                    "type": "button"
+                                },
+                                "actions": [
+                                    {
+                                        "type": "click",
+                                        "handler": "navigate",
+                                        "params": {
+                                            "path": "/jobs"
+                                        },
+                                        "comment": "audit:allow layout-list-context-navigate-merge-query 필터 초기화 — 검색어·분야·대상을 모두 비운다"
+                                    }
+                                ],
+                                "text": "$t:didimdol.jobs.reset"
+                            }
+                        ]
+                    },
+                    {
+                        "type": "basic",
+                        "name": "Div",
+                        "if": "{{(internships?.data?.data ?? []).length > 0}}",
+                        "props": {
+                            "className": "hidden w-full flex-col overflow-hidden rounded-[16px] border border-didim-line bg-white lg:flex dark:border-gray-700 dark:bg-gray-900",
+                            "data-testid": "didimdol-jobs-table"
+                        },
+                        "children": [
+                            {
+                                "type": "basic",
+                                "name": "Div",
+                                "props": {
+                                    "className": "flex w-full gap-6 bg-didim-mist px-6 py-4 text-[12px] leading-[1.65] tracking-[-0.4px] text-didim-muted dark:text-gray-400 dark:bg-gray-800"
+                                },
+                                "children": [
+                                    {
+                                        "type": "basic",
+                                        "name": "Span",
+                                        "props": {
+                                            "className": "flex-1"
+                                        },
+                                        "text": "$t:didimdol.jobs.col_org"
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Span",
+                                        "props": {
+                                            "className": "w-[176px] shrink-0"
+                                        },
+                                        "text": "$t:didimdol.jobs.col_target"
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Span",
+                                        "props": {
+                                            "className": "w-[90px] shrink-0"
+                                        },
+                                        "text": "$t:didimdol.jobs.col_region"
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Span",
+                                        "props": {
+                                            "className": "w-[115px] shrink-0"
+                                        },
+                                        "text": "$t:didimdol.jobs.col_deadline"
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Span",
+                                        "props": {
+                                            "className": "w-8 shrink-0"
+                                        },
+                                        "text": "$t:didimdol.jobs.col_save"
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "basic",
+                                "name": "Button",
+                                "iteration": {
+                                    "source": "{{internships?.data?.data ?? []}}",
+                                    "item_var": "job",
+                                    "index_var": "jobIndex"
+                                },
+                                "props": {
+                                    "className": "flex w-full items-center gap-6 border-b border-didim-line p-6 text-left last:border-b-0 hover:bg-didim-mist/60 dark:border-gray-700 dark:hover:bg-gray-800 cursor-pointer",
+                                    "type": "button",
+                                    "data-testid": "didimdol-job-row"
+                                },
+                                "actions": [
+                                    {
+                                        "type": "click",
+                                        "handler": "navigate",
+                                        "params": {
+                                            "path": "/jobs/{{job.id}}",
+                                            "mergeQuery": true,
+                                            "query": {}
+                                        }
+                                    }
+                                ],
+                                "children": [
+                                    {
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "props": {
+                                            "className": "flex min-w-0 flex-1 flex-col gap-2 leading-[1.65] tracking-[-0.4px]"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "props": {
+                                                    "className": "text-[13px] font-bold text-didim-green dark:text-emerald-400"
+                                                },
+                                                "text": "{{job.institute?.name ?? ''}}"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "props": {
+                                                    "className": "text-[20px] font-bold text-didim-ink dark:text-white"
+                                                },
+                                                "text": "{{job.title ?? ''}}"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Div",
+                                                "props": {
+                                                    "className": "flex flex-wrap items-center gap-1 text-[12px] text-didim-muted dark:text-gray-400"
+                                                },
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "if": "{{job?.category === 'research'}}",
+                                                        "text": "$t:didimdol.jobs.category_research"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "if": "{{job?.category === 'experience'}}",
+                                                        "text": "$t:didimdol.jobs.category_experience"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "if": "{{job?.category === 'admin'}}",
+                                                        "text": "$t:didimdol.jobs.category_admin"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "if": "{{job?.category === 'job'}}",
+                                                        "text": "$t:didimdol.jobs.category_job"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "if": "{{(job?.fields ?? []).includes('mech')}}",
+                                                        "text": "·"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "if": "{{(job?.fields ?? []).includes('mech')}}",
+                                                        "text": "$t:didimdol.fields.mech"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "if": "{{(job?.fields ?? []).includes('elec')}}",
+                                                        "text": "·"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "if": "{{(job?.fields ?? []).includes('elec')}}",
+                                                        "text": "$t:didimdol.fields.elec"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "if": "{{(job?.fields ?? []).includes('chem')}}",
+                                                        "text": "·"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "if": "{{(job?.fields ?? []).includes('chem')}}",
+                                                        "text": "$t:didimdol.fields.chem"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "if": "{{(job?.fields ?? []).includes('it')}}",
+                                                        "text": "·"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "if": "{{(job?.fields ?? []).includes('it')}}",
+                                                        "text": "$t:didimdol.fields.it"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "if": "{{(job?.fields ?? []).includes('ai')}}",
+                                                        "text": "·"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "if": "{{(job?.fields ?? []).includes('ai')}}",
+                                                        "text": "$t:didimdol.fields.ai"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "if": "{{(job?.fields ?? []).includes('material')}}",
+                                                        "text": "·"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "if": "{{(job?.fields ?? []).includes('material')}}",
+                                                        "text": "$t:didimdol.fields.material"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "if": "{{(job?.fields ?? []).includes('energy')}}",
+                                                        "text": "·"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "if": "{{(job?.fields ?? []).includes('energy')}}",
+                                                        "text": "$t:didimdol.fields.energy"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "if": "{{(job?.fields ?? []).includes('infra')}}",
+                                                        "text": "·"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "if": "{{(job?.fields ?? []).includes('infra')}}",
+                                                        "text": "$t:didimdol.fields.infra"
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "props": {
+                                            "className": "flex flex-wrap items-center gap-1 w-[176px] shrink-0 text-[14px] leading-[1.65] tracking-[-0.4px] text-didim-ink dark:text-white"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "if": "{{(job?.targets ?? []).includes('enrolled')}}",
+                                                "text": "$t:didimdol.jobs.target_enrolled"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "if": "{{(job?.targets ?? []).includes('expected') && ((job?.targets ?? []).includes('enrolled'))}}",
+                                                "text": "/"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "if": "{{(job?.targets ?? []).includes('expected')}}",
+                                                "text": "$t:didimdol.jobs.target_expected"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "if": "{{(job?.targets ?? []).includes('graduate') && ((job?.targets ?? []).includes('enrolled') || (job?.targets ?? []).includes('expected'))}}",
+                                                "text": "/"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "if": "{{(job?.targets ?? []).includes('graduate')}}",
+                                                "text": "$t:didimdol.jobs.target_graduate"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "if": "{{(job?.targets ?? []).length === 0}}",
+                                                "text": "$t:didimdol.jobs.target_unknown"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Span",
+                                        "props": {
+                                            "className": "w-[90px] shrink-0 text-[14px] leading-[1.65] tracking-[-0.4px] text-didim-ink dark:text-white"
+                                        },
+                                        "text": "{{job.region ?? '-'}}"
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "props": {
+                                            "className": "flex flex-wrap items-center gap-1.5 w-[115px] shrink-0 text-[13px] leading-[1.65] tracking-[-0.4px] text-didim-muted dark:text-gray-400"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "if": "{{!!job?.apply_end_on}}",
+                                                "text": "{{(job?.apply_end_on ?? '').split('-').join('.')}}"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "if": "{{!!!job?.apply_end_on}}",
+                                                "text": "$t:didimdol.jobs.deadline_unknown"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "if": "{{!!job?.apply_end_on && job?.d_day > 0}}",
+                                                "props": {
+                                                    "className": "rounded-full bg-white px-2 py-0.5 text-[11px] font-bold text-didim-green dark:bg-gray-900 dark:text-emerald-400"
+                                                },
+                                                "text": "D-{{job?.d_day}}"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "if": "{{!!job?.apply_end_on && job?.d_day === 0}}",
+                                                "props": {
+                                                    "className": "rounded-full bg-white px-2 py-0.5 text-[11px] font-bold text-didim-green dark:bg-gray-900 dark:text-emerald-400"
+                                                },
+                                                "text": "$t:didimdol.jobs.d_today"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "if": "{{!!job?.is_closed}}",
+                                                "props": {
+                                                    "className": "rounded-full bg-didim-line px-2 py-0.5 text-[11px] font-bold text-didim-muted dark:bg-gray-700 dark:text-gray-300"
+                                                },
+                                                "text": "$t:didimdol.jobs.closed"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "props": {
+                                            "className": "flex w-8 shrink-0 justify-center"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "Button",
+                                                "props": {
+                                                    "className": "{{(_global.didimdolSavedJobs ?? []).includes(job.id) ? 'bg-white dark:bg-gray-900' : ''}} flex size-8 shrink-0 items-center justify-center rounded-full cursor-pointer",
+                                                    "type": "button",
+                                                    "aria-label": "$t:didimdol.jobs.save",
+                                                    "aria-pressed": "{{(_global.didimdolSavedJobs ?? []).includes(job.id)}}",
+                                                    "data-testid": "didimdol-job-save"
+                                                },
+                                                "actions": [
+                                                    {
+                                                        "type": "click",
+                                                        "handler": "setState",
+                                                        "params": {
+                                                            "target": "global",
+                                                            "didimdolSavedJobs": "{{(_global.didimdolSavedJobs ?? []).includes(job.id) ? (_global.didimdolSavedJobs ?? []).filter(x => x !== job.id) : (_global.didimdolSavedJobs ?? []).concat([job.id])}}"
+                                                        }
+                                                    }
+                                                ],
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Img",
+                                                        "props": {
+                                                            "className": "size-[19px]",
+                                                            "src": "/api/templates/assets/sirsoft-basic?file=images/didimdol/icon-bookmark.svg",
+                                                            "alt": ""
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "type": "basic",
+                        "name": "Div",
+                        "props": {
+                            "className": "flex w-full flex-col gap-3 lg:hidden",
+                            "data-testid": "didimdol-jobs-cards"
+                        },
+                        "children": [
+                            {
+                                "type": "basic",
+                                "name": "Button",
+                                "iteration": {
+                                    "source": "{{internships?.data?.data ?? []}}",
+                                    "item_var": "job",
+                                    "index_var": "jobIndex"
+                                },
+                                "props": {
+                                    "className": "flex w-full flex-col items-start gap-[9px] rounded-[22px] bg-didim-mint p-4 text-left leading-[1.5] tracking-[-0.3px] dark:bg-gray-800 cursor-pointer",
+                                    "type": "button",
+                                    "data-testid": "didimdol-job-card"
+                                },
+                                "actions": [
+                                    {
+                                        "type": "click",
+                                        "handler": "navigate",
+                                        "params": {
+                                            "path": "/jobs/{{job.id}}",
+                                            "mergeQuery": true,
+                                            "query": {}
+                                        }
+                                    }
+                                ],
+                                "children": [
+                                    {
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "props": {
+                                            "className": "flex w-full items-center justify-between"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "props": {
+                                                    "className": "text-[12px] font-bold text-didim-green dark:text-emerald-400"
+                                                },
+                                                "text": "{{job.institute?.name ?? ''}}"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Button",
+                                                "props": {
+                                                    "className": "{{(_global.didimdolSavedJobs ?? []).includes(job.id) ? 'bg-white dark:bg-gray-900' : ''}} flex size-8 shrink-0 items-center justify-center rounded-full cursor-pointer",
+                                                    "type": "button",
+                                                    "aria-label": "$t:didimdol.jobs.save",
+                                                    "aria-pressed": "{{(_global.didimdolSavedJobs ?? []).includes(job.id)}}",
+                                                    "data-testid": "didimdol-job-save"
+                                                },
+                                                "actions": [
+                                                    {
+                                                        "type": "click",
+                                                        "handler": "setState",
+                                                        "params": {
+                                                            "target": "global",
+                                                            "didimdolSavedJobs": "{{(_global.didimdolSavedJobs ?? []).includes(job.id) ? (_global.didimdolSavedJobs ?? []).filter(x => x !== job.id) : (_global.didimdolSavedJobs ?? []).concat([job.id])}}"
+                                                        }
+                                                    }
+                                                ],
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Img",
+                                                        "props": {
+                                                            "className": "size-[19px]",
+                                                            "src": "/api/templates/assets/sirsoft-basic?file=images/didimdol/icon-bookmark.svg",
+                                                            "alt": ""
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Span",
+                                        "props": {
+                                            "className": "text-[16px] font-bold text-didim-ink dark:text-white"
+                                        },
+                                        "text": "{{job.title ?? ''}}"
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "props": {
+                                            "className": "flex flex-wrap items-center gap-1 text-[11px] text-didim-green dark:text-emerald-400"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "if": "{{job?.category === 'research'}}",
+                                                "text": "$t:didimdol.jobs.category_research"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "if": "{{job?.category === 'experience'}}",
+                                                "text": "$t:didimdol.jobs.category_experience"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "if": "{{job?.category === 'admin'}}",
+                                                "text": "$t:didimdol.jobs.category_admin"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "if": "{{job?.category === 'job'}}",
+                                                "text": "$t:didimdol.jobs.category_job"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "if": "{{(job?.fields ?? []).includes('mech')}}",
+                                                "text": "·"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "if": "{{(job?.fields ?? []).includes('mech')}}",
+                                                "text": "$t:didimdol.fields.mech"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "if": "{{(job?.fields ?? []).includes('elec')}}",
+                                                "text": "·"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "if": "{{(job?.fields ?? []).includes('elec')}}",
+                                                "text": "$t:didimdol.fields.elec"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "if": "{{(job?.fields ?? []).includes('chem')}}",
+                                                "text": "·"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "if": "{{(job?.fields ?? []).includes('chem')}}",
+                                                "text": "$t:didimdol.fields.chem"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "if": "{{(job?.fields ?? []).includes('it')}}",
+                                                "text": "·"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "if": "{{(job?.fields ?? []).includes('it')}}",
+                                                "text": "$t:didimdol.fields.it"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "if": "{{(job?.fields ?? []).includes('ai')}}",
+                                                "text": "·"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "if": "{{(job?.fields ?? []).includes('ai')}}",
+                                                "text": "$t:didimdol.fields.ai"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "if": "{{(job?.fields ?? []).includes('material')}}",
+                                                "text": "·"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "if": "{{(job?.fields ?? []).includes('material')}}",
+                                                "text": "$t:didimdol.fields.material"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "if": "{{(job?.fields ?? []).includes('energy')}}",
+                                                "text": "·"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "if": "{{(job?.fields ?? []).includes('energy')}}",
+                                                "text": "$t:didimdol.fields.energy"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "if": "{{(job?.fields ?? []).includes('infra')}}",
+                                                "text": "·"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "if": "{{(job?.fields ?? []).includes('infra')}}",
+                                                "text": "$t:didimdol.fields.infra"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "props": {
+                                            "className": "flex w-full items-center gap-2"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "props": {
+                                                    "className": "text-[11px] text-didim-muted dark:text-gray-400"
+                                                },
+                                                "text": "$t:didimdol.jobs.col_target"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Div",
+                                                "props": {
+                                                    "className": "flex flex-wrap items-center gap-1 text-[12px] font-medium text-didim-ink dark:text-white"
+                                                },
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "if": "{{(job?.targets ?? []).includes('enrolled')}}",
+                                                        "text": "$t:didimdol.jobs.target_enrolled"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "if": "{{(job?.targets ?? []).includes('expected') && ((job?.targets ?? []).includes('enrolled'))}}",
+                                                        "text": "/"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "if": "{{(job?.targets ?? []).includes('expected')}}",
+                                                        "text": "$t:didimdol.jobs.target_expected"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "if": "{{(job?.targets ?? []).includes('graduate') && ((job?.targets ?? []).includes('enrolled') || (job?.targets ?? []).includes('expected'))}}",
+                                                        "text": "/"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "if": "{{(job?.targets ?? []).includes('graduate')}}",
+                                                        "text": "$t:didimdol.jobs.target_graduate"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "if": "{{(job?.targets ?? []).length === 0}}",
+                                                        "text": "$t:didimdol.jobs.target_unknown"
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "props": {
+                                            "className": "h-px w-full bg-didim-line dark:bg-gray-700"
+                                        }
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "props": {
+                                            "className": "flex w-full items-center justify-between"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "Div",
+                                                "props": {
+                                                    "className": "flex items-center gap-1"
+                                                },
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Img",
+                                                        "props": {
+                                                            "className": "size-[13px]",
+                                                            "src": "/api/templates/assets/sirsoft-basic?file=images/didimdol/icon-map-pin.svg",
+                                                            "alt": ""
+                                                        }
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "props": {
+                                                            "className": "text-[11px] text-didim-ink dark:text-white"
+                                                        },
+                                                        "text": "{{job.region ?? '-'}}"
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Div",
+                                                "props": {
+                                                    "className": "flex items-center gap-1 text-[11px] text-didim-muted dark:text-gray-400"
+                                                },
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "text": "$t:didimdol.jobs.deadline_label"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Div",
+                                                        "props": {
+                                                            "className": "flex flex-wrap items-center gap-1.5 "
+                                                        },
+                                                        "children": [
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "if": "{{!!job?.apply_end_on}}",
+                                                                "text": "{{(job?.apply_end_on ?? '').split('-').join('.')}}"
+                                                            },
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "if": "{{!!!job?.apply_end_on}}",
+                                                                "text": "$t:didimdol.jobs.deadline_unknown"
+                                                            },
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "if": "{{!!job?.apply_end_on && job?.d_day > 0}}",
+                                                                "props": {
+                                                                    "className": "rounded-full bg-white px-2 py-0.5 text-[11px] font-bold text-didim-green dark:bg-gray-900 dark:text-emerald-400"
+                                                                },
+                                                                "text": "D-{{job?.d_day}}"
+                                                            },
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "if": "{{!!job?.apply_end_on && job?.d_day === 0}}",
+                                                                "props": {
+                                                                    "className": "rounded-full bg-white px-2 py-0.5 text-[11px] font-bold text-didim-green dark:bg-gray-900 dark:text-emerald-400"
+                                                                },
+                                                                "text": "$t:didimdol.jobs.d_today"
+                                                            },
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "if": "{{!!job?.is_closed}}",
+                                                                "props": {
+                                                                    "className": "rounded-full bg-didim-line px-2 py-0.5 text-[11px] font-bold text-didim-muted dark:bg-gray-700 dark:text-gray-300"
+                                                                },
+                                                                "text": "$t:didimdol.jobs.closed"
+                                                            }
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "type": "basic",
+                        "name": "Div",
+                        "if": "{{(internships?.data?.meta?.last_page ?? 1) > 1}}",
+                        "props": {
+                            "className": "flex w-full items-center justify-center gap-3",
+                            "data-testid": "didimdol-jobs-pager"
+                        },
+                        "children": [
+                            {
+                                "type": "basic",
+                                "name": "Button",
+                                "props": {
+                                    "className": "rounded-[10px] border border-didim-line bg-white px-4 py-2 text-[13px] font-bold text-didim-green dark:text-emerald-400 disabled:opacity-40 dark:border-gray-700 dark:bg-gray-900 cursor-pointer",
+                                    "type": "button",
+                                    "disabled": "{{(internships?.data?.meta?.current_page ?? 1) <= 1}}",
+                                    "data-testid": "didimdol-jobs-prev"
+                                },
+                                "actions": [
+                                    {
+                                        "type": "click",
+                                        "handler": "navigate",
+                                        "params": {
+                                            "path": "/jobs",
+                                            "mergeQuery": true,
+                                            "query": {
+                                                "page": "{{Math.max((internships?.data?.meta?.current_page ?? 1) - 1, 1)}}"
+                                            }
+                                        }
+                                    }
+                                ],
+                                "text": "$t:didimdol.notice.prev_page"
+                            },
+                            {
+                                "type": "basic",
+                                "name": "Span",
+                                "props": {
+                                    "className": "text-[13px] text-didim-muted dark:text-gray-400"
+                                },
+                                "text": "{{(internships?.data?.meta?.current_page ?? 1) + ' / ' + (internships?.data?.meta?.last_page ?? 1)}}"
+                            },
+                            {
+                                "type": "basic",
+                                "name": "Button",
+                                "props": {
+                                    "className": "rounded-[10px] border border-didim-line bg-white px-4 py-2 text-[13px] font-bold text-didim-green dark:text-emerald-400 disabled:opacity-40 dark:border-gray-700 dark:bg-gray-900 cursor-pointer",
+                                    "type": "button",
+                                    "disabled": "{{(internships?.data?.meta?.current_page ?? 1) >= (internships?.data?.meta?.last_page ?? 1)}}",
+                                    "data-testid": "didimdol-jobs-next"
+                                },
+                                "actions": [
+                                    {
+                                        "type": "click",
+                                        "handler": "navigate",
+                                        "params": {
+                                            "path": "/jobs",
+                                            "mergeQuery": true,
+                                            "query": {
+                                                "page": "{{(internships?.data?.meta?.current_page ?? 1) + 1}}"
+                                            }
+                                        }
+                                    }
+                                ],
+                                "text": "$t:didimdol.notice.next_page"
+                            }
+                        ]
+                    },
+                    {
+                        "type": "basic",
+                        "name": "P",
+                        "if": "{{(internships?.data?.data ?? []).length > 0}}",
+                        "props": {
+                            "className": "text-center text-[11px] leading-[1.5] tracking-[-0.3px] text-didim-muted dark:text-gray-400 lg:text-left lg:text-[12px] lg:leading-[1.65]"
+                        },
+                        "text": "$t:didimdol.jobs.end"
+                    },
+                    {
+                        "type": "basic",
+                        "name": "Div",
+                        "props": {
+                            "className": "hidden w-full gap-[18px] rounded-[16px] bg-didim-mint p-6 lg:flex dark:bg-gray-800"
+                        },
+                        "children": [
+                            {
+                                "type": "basic",
+                                "name": "Img",
+                                "props": {
+                                    "className": "size-[26px] shrink-0",
+                                    "src": "/api/templates/assets/sirsoft-basic?file=images/didimdol/icon-graduation-cap.svg",
+                                    "alt": ""
+                                }
+                            },
+                            {
+                                "type": "basic",
+                                "name": "Div",
+                                "props": {
+                                    "className": "flex flex-1 flex-col gap-[7px] leading-[1.65] tracking-[-0.4px]"
+                                },
+                                "children": [
+                                    {
+                                        "type": "basic",
+                                        "name": "Span",
+                                        "props": {
+                                            "className": "text-[15px] font-bold text-didim-ink dark:text-white"
+                                        },
+                                        "text": "$t:didimdol.jobs.edu_title"
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Span",
+                                        "props": {
+                                            "className": "text-[13px] text-didim-muted dark:text-gray-400"
+                                        },
+                                        "text": "$t:didimdol.jobs.edu_desc"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+}

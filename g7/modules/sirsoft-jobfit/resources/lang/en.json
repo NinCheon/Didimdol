@@ -1,0 +1,92 @@
+{
+  "editor": {
+    "data_source": {
+      "internships": "Research internship postings"
+    }
+  },
+  "admin": {
+    "internship": {
+      "title": "Research Internships",
+      "description": "Review internship postings collected daily from research institute job boards and manage visibility and deadlines.",
+      "refresh": "Refresh",
+      "collect_now": "Collect now",
+      "collecting": "Collecting…",
+      "settings": {
+        "auto_publish": "Publish new postings immediately",
+        "auto_publish_desc": "When off, new postings arrive as Pending review and appear to visitors only after you publish them. Postings from boards without dates (KITECH) always arrive as Pending review.",
+        "expire_days": "Visibility for postings without a deadline",
+        "expire_days_desc": "Postings whose deadline couldn't be found in the original notice are shown to visitors only for this long after posting.",
+        "days_14": "14 days",
+        "days_30": "30 days",
+        "days_60": "60 days"
+      },
+      "coverage": {
+        "title": "Coverage",
+        "collected": "Collecting from 17 institutes: KIST, NIGT, KBSI, KRIBB, KIOM, KITECH, ETRI, KICT, KRRI, KRISS, KFRI, WiKim, KIGAM, KIMM, KIMS, KFE, KAERI",
+        "robots": "Excluded 2 (the site disallows automated collection in robots.txt): KRICT, KIT",
+        "unreachable": "Excluded 4 (the site can't be reached from this server): KISTI, NSR, KERI, KIER",
+        "schedule": "Checks the first page of each institute job board once a day, identifying itself and checking robots.txt every time."
+      },
+      "filters": {
+        "status_all": "All statuses",
+        "deadline_all": "All deadlines",
+        "deadline_missing": "Deadline unknown",
+        "search_placeholder": "Search institute or title",
+        "search": "Search"
+      },
+      "total": "{count} total",
+      "columns": {
+        "title": "Institute · Posting",
+        "period": "Application period",
+        "posted": "Posted",
+        "status": "Status"
+      },
+      "category": {
+        "research": "Research intern",
+        "experience": "Experience intern",
+        "admin": "Admin intern",
+        "job": "Job posting"
+      },
+      "status": {
+        "pending": "Pending review",
+        "published": "Published",
+        "hidden": "Hidden"
+      },
+      "origin": {
+        "list": "From board list",
+        "page": "From original notice",
+        "title": "From title",
+        "manual": "Entered by admin",
+        "ai": "From AI summary"
+      },
+      "deadline_missing": "Deadline unknown",
+      "actions": {
+        "publish": "Publish",
+        "hide": "Hide",
+        "pending": "Back to pending",
+        "deadline": "Set application period",
+        "delete": "Delete"
+      },
+      "empty": "No postings match your filters.",
+      "modals": {
+        "deadline_title": "Set application period",
+        "start": "Start date",
+        "end": "Deadline",
+        "deadline_help": "A deadline you enter won't be changed by later collections. Clear it to check the original notice again.",
+        "delete_title": "Delete posting",
+        "delete_confirm": "Delete this posting? If it's still on the institute board, the next collection will add it again. Use Hide to keep it from showing."
+      },
+      "messages": {
+        "published": "Posting published.",
+        "hidden": "Posting hidden.",
+        "pending": "Posting moved back to pending.",
+        "deadline_saved": "Application period saved.",
+        "deleted": "Posting deleted.",
+        "settings_saved": "Collection settings saved."
+      },
+      "errors": {
+        "request_failed": "Couldn't process the request. Please try again later."
+      }
+    }
+  }
+}

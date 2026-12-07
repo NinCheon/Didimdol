@@ -1,0 +1,13 @@
+{
+    "version": "1.0.0",
+    "routes": [
+        {
+            "path": "*/admin/internships",
+            "layout": "admin_internship_list",
+            "auth_required": true,
+            "meta": {
+                "title": "$t:sirsoft-jobfit.admin.internship.title"
+            }
+        }
+    ]
+}

@@ -1,0 +1,101 @@
+{
+    "target_layout": "auth/register",
+    "injections": [
+        {
+            "target_id": "register_social_area",
+            "position": "append",
+            "components": [
+                {
+                    "type": "basic",
+                    "name": "Div",
+                    "id": "social_register_buttons",
+                    "props": {
+                        "className": "flex flex-col gap-3"
+                    },
+                    "children": [
+                        {
+                            "type": "basic",
+                            "name": "Button",
+                            "if": "{{_global.plugins?.['sirsoft-social_login']?.kakao_enabled !== false}}",
+                            "props": {
+                                "className": "flex w-full items-center justify-center gap-2 rounded-lg py-3 text-sm font-semibold cursor-pointer disabled:opacity-50 bg-[#FEE500] text-[#191919] hover:bg-[#F5DC00]",
+                                "type": "button",
+                                "data-testid": "social-kakao"
+                            },
+                            "actions": [
+                                {
+                                    "type": "click",
+                                    "handler": "openWindow",
+                                    "target": "/plugins/sirsoft-social_login/kakao/redirect",
+                                    "params": {
+                                        "target": "_self",
+                                        "query": {
+                                            "return": "/",
+                                            "member_type": "{{_local.memberType ?? 'user'}}"
+                                        }
+                                    }
+                                }
+                            ],
+                            "children": [
+                                {
+                                    "type": "basic",
+                                    "name": "Img",
+                                    "props": {
+                                        "className": "h-5 w-5",
+                                        "src": "/api/plugins/assets/sirsoft-social_login?file=dist/images/kakao.svg",
+                                        "alt": ""
+                                    }
+                                },
+                                {
+                                    "type": "basic",
+                                    "name": "Span",
+                                    "text": "$t:sirsoft-social_login.buttons.kakao_signup"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "basic",
+                            "name": "Button",
+                            "if": "{{_global.plugins?.['sirsoft-social_login']?.google_enabled !== false}}",
+                            "props": {
+                                "className": "flex w-full items-center justify-center gap-2 rounded-lg py-3 text-sm font-semibold cursor-pointer disabled:opacity-50 border border-[#DADCE0] bg-white text-[#3C4043] hover:bg-gray-50 dark:border-gray-600",
+                                "type": "button",
+                                "data-testid": "social-google"
+                            },
+                            "actions": [
+                                {
+                                    "type": "click",
+                                    "handler": "openWindow",
+                                    "target": "/plugins/sirsoft-social_login/google/redirect",
+                                    "params": {
+                                        "target": "_self",
+                                        "query": {
+                                            "return": "/",
+                                            "member_type": "{{_local.memberType ?? 'user'}}"
+                                        }
+                                    }
+                                }
+                            ],
+                            "children": [
+                                {
+                                    "type": "basic",
+                                    "name": "Img",
+                                    "props": {
+                                        "className": "h-5 w-5",
+                                        "src": "/api/plugins/assets/sirsoft-social_login?file=dist/images/google.svg",
+                                        "alt": ""
+                                    }
+                                },
+                                {
+                                    "type": "basic",
+                                    "name": "Span",
+                                    "text": "$t:sirsoft-social_login.buttons.google_signup"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

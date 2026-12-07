@@ -1,0 +1,21 @@
+{
+    "identifier": "sirsoft-jobfit",
+    "vendor": "sirsoft",
+    "name": {
+        "ko": "맞는자리",
+        "en": "Job Fit"
+    },
+    "version": "0.11.0",
+    "license": "MIT",
+    "description": {
+        "ko": "대구·경북 취준생을 위한 직무 적합도 분석과 지역 멘토링 모듈",
+        "en": "Regional job-fit analysis and mentoring module"
+    },
+    "g7_version": ">=7.0.0",
+    "dependencies": {
+        "modules": {
+            "sirsoft-board": ">=1.1.0"
+        },
+        "plugins": {}
+    }
+}

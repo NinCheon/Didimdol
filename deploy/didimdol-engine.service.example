@@ -1,0 +1,20 @@
+# /etc/systemd/system/didimdol.service — 디딤돌 AI 엔진 (engine/)
+# 엔진은 같은 서버의 G7 만 부르도록 127.0.0.1 에서만 듣는다.
+[Unit]
+Description=Didimdol AI engine
+After=network.target
+
+[Service]
+User=didimdol
+Group=didimdol
+WorkingDirectory=/opt/didimdol/app
+ExecStart=/opt/didimdol/venv/bin/uvicorn didimdol_ai.api:app --host 127.0.0.1 --port 8000 --workers 2
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/didimdol/app/collector_data
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

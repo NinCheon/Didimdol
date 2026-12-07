@@ -1,0 +1,19 @@
+{
+    "identifier": "sirsoft-social_login",
+    "vendor": "sirsoft",
+    "name": {
+        "ko": "간편 로그인",
+        "en": "Social Login"
+    },
+    "version": "0.2.0",
+    "license": "MIT",
+    "description": {
+        "ko": "카카오·구글 계정으로 로그인하고 가입하며, 마이페이지에서 기존 계정에 연결합니다.",
+        "en": "Sign in and sign up with Kakao or Google accounts, and link them to an existing account from My Page."
+    },
+    "g7_version": ">=7.0.0",
+    "dependencies": {
+        "modules": {},
+        "plugins": {}
+    }
+}

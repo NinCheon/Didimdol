@@ -1,0 +1,389 @@
+{
+  "version": "1.0.0",
+  "layout_name": "jobfit/profile",
+  "extends": "_user_base",
+  "permissions": [],
+  "data_sources": [
+    {
+      "id": "jobfitProfile",
+      "label_key": "$t:jobfit.profile",
+      "type": "api",
+      "endpoint": "/api/modules/sirsoft-jobfit/me/jobfit/profile",
+      "method": "GET",
+      "auto_fetch": true,
+      "auth_required": true,
+      "loading_strategy": "progressive",
+      "initLocal": "jobfitProfileForm"
+    }
+  ],
+  "init_actions": [
+    {
+      "handler": "setState",
+      "params": {
+        "target": "local",
+        "jobfitProfileForm": {
+          "region": "daegu-gyeongbuk",
+          "target_roles": [],
+          "prepared_requirement_keys": [],
+          "preferred_work_tags": [],
+          "avoid_work_tags": [],
+          "experience_summary": ""
+        }
+      }
+    }
+  ],
+  "slots": {
+    "content": [
+      {
+        "type": "basic",
+        "name": "Div",
+        "props": {
+          "className": "min-h-screen bg-gray-50 dark:bg-gray-900"
+        },
+        "children": [
+          {
+            "type": "layout",
+            "name": "Container",
+            "props": {
+              "className": "py-8 max-w-3xl"
+            },
+            "children": [
+              {
+                "type": "basic",
+                "name": "Div",
+                "props": {
+                  "className": "mb-8"
+                },
+                "children": [
+                  {
+                    "type": "basic",
+                    "name": "H1",
+                    "props": {
+                      "className": "text-2xl font-bold text-gray-900 dark:text-white mb-2"
+                    },
+                    "text": "$t:jobfit.profile"
+                  },
+                  {
+                    "type": "basic",
+                    "name": "P",
+                    "props": {
+                      "className": "text-sm text-gray-600 dark:text-gray-300"
+                    },
+                    "text": "$t:jobfit.profile_description"
+                  }
+                ]
+              },
+              {
+                "type": "basic",
+                "name": "Form",
+                "dataKey": "jobfitProfileForm",
+                "props": {
+                  "id": "jobfitProfileForm",
+                  "className": "space-y-6"
+                },
+                "actions": [
+                  {
+                    "type": "submit",
+                    "handler": "apiCall",
+                    "auth_required": true,
+                    "target": "/api/modules/sirsoft-jobfit/me/jobfit/profile",
+                    "params": {
+                      "method": "PUT",
+                      "body": "{{ { region: _local.jobfitProfileForm?.region ?? 'daegu-gyeongbuk', target_roles: _local.jobfitProfileForm?.target_roles ?? [], prepared_requirement_keys: _local.jobfitProfileForm?.prepared_requirement_keys ?? [], preferred_work_tags: _local.jobfitProfileForm?.preferred_work_tags ?? [], avoid_work_tags: _local.jobfitProfileForm?.avoid_work_tags ?? [], experience_summary: _local.jobfitProfileForm?.experience_summary ?? '' } }}"
+                    },
+                    "onSuccess": [
+                      {
+                        "handler": "toast",
+                        "params": {
+                          "type": "success",
+                          "message": "$t:jobfit.profile_saved"
+                        }
+                      },
+                      {
+                        "handler": "navigate",
+                        "params": {
+                          "path": "/jobfit"
+                        }
+                      }
+                    ],
+                    "onError": [
+                      {
+                        "handler": "toast",
+                        "params": {
+                          "type": "error",
+                          "message": "{{error.message}}"
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "children": [
+                  {
+                    "type": "basic",
+                    "name": "Div",
+                    "props": {
+                      "className": "bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-5 space-y-5"
+                    },
+                    "children": [
+                      {
+                        "type": "basic",
+                        "name": "H2",
+                        "props": {
+                          "className": "text-base font-semibold text-gray-900 dark:text-white"
+                        },
+                        "text": "$t:jobfit.requirement_axis"
+                      },
+                      {
+                        "type": "basic",
+                        "name": "Label",
+                        "props": {
+                          "className": "block text-sm font-medium text-gray-900 dark:text-white"
+                        },
+                        "text": "$t:jobfit.region"
+                      },
+                      {
+                        "type": "basic",
+                        "name": "Select",
+                        "props": {
+                          "value": "{{_local.jobfitProfileForm?.region ?? 'daegu-gyeongbuk'}}",
+                          "className": "w-full",
+                          "options": [
+                            { "value": "daegu-gyeongbuk", "label": "대구·경북 모두" },
+                            { "value": "daegu", "label": "대구" },
+                            { "value": "gyeongbuk", "label": "경북" }
+                          ]
+                        },
+                        "actions": [
+                          {
+                            "type": "change",
+                            "handler": "setState",
+                            "params": {
+                              "target": "local",
+                              "jobfitProfileForm.region": "{{$event.target.value}}"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "type": "basic",
+                        "name": "Label",
+                        "props": {
+                          "className": "block text-sm font-medium text-gray-900 dark:text-white"
+                        },
+                        "text": "$t:jobfit.target_roles"
+                      },
+                      {
+                        "type": "basic",
+                        "name": "Select",
+                        "props": {
+                          "value": "{{_local.jobfitProfileForm?.target_roles?.[0] ?? ''}}",
+                          "className": "w-full",
+                          "options": [
+                            { "value": "", "label": "관심 직무를 선택하세요" },
+                            { "value": "manufacturing_quality", "label": "제조 품질관리" },
+                            { "value": "public_health_admin", "label": "공공·보건 행정" },
+                            { "value": "software_development", "label": "SW 개발" },
+                            { "value": "data_analysis", "label": "데이터 분석" },
+                            { "value": "machine_learning", "label": "머신러닝" }
+                          ]
+                        },
+                        "actions": [
+                          {
+                            "type": "change",
+                            "handler": "setState",
+                            "params": {
+                              "target": "local",
+                              "jobfitProfileForm.target_roles": "{{$event.target.value ? [$event.target.value] : []}}"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "type": "basic",
+                        "name": "Label",
+                        "props": {
+                          "className": "block text-sm font-medium text-gray-900 dark:text-white"
+                        },
+                        "text": "$t:jobfit.prepared_requirements"
+                      },
+                      {
+                        "type": "basic",
+                        "name": "Select",
+                        "props": {
+                          "value": "{{_local.jobfitProfileForm?.prepared_requirement_keys?.[0] ?? ''}}",
+                          "className": "w-full",
+                          "options": [
+                            { "value": "", "label": "현재 준비한 한 가지를 선택하세요" },
+                            { "value": "spreadsheet", "label": "스프레드시트 활용" },
+                            { "value": "process_documentation", "label": "업무 기록과 문서화" },
+                            { "value": "quality_basics", "label": "품질관리 기초" },
+                            { "value": "document_writing", "label": "문서 작성" },
+                            { "value": "public_service", "label": "공공·보건 서비스 이해" },
+                            { "value": "schedule_management", "label": "일정 관리" },
+                            { "value": "programming_basics", "label": "프로그래밍 기초" },
+                            { "value": "team_project", "label": "팀 프로젝트 경험" },
+                            { "value": "portfolio", "label": "포트폴리오" }
+                          ]
+                        },
+                        "actions": [
+                          {
+                            "type": "change",
+                            "handler": "setState",
+                            "params": {
+                              "target": "local",
+                              "jobfitProfileForm.prepared_requirement_keys": "{{$event.target.value ? [$event.target.value] : []}}"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "basic",
+                    "name": "Div",
+                    "props": {
+                      "className": "bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-5 space-y-5"
+                    },
+                    "children": [
+                      {
+                        "type": "basic",
+                        "name": "H2",
+                        "props": {
+                          "className": "text-base font-semibold text-gray-900 dark:text-white"
+                        },
+                        "text": "$t:jobfit.fit_axis"
+                      },
+                      {
+                        "type": "basic",
+                        "name": "Label",
+                        "props": {
+                          "className": "block text-sm font-medium text-gray-900 dark:text-white"
+                        },
+                        "text": "$t:jobfit.preferred_work"
+                      },
+                      {
+                        "type": "basic",
+                        "name": "Select",
+                        "props": {
+                          "value": "{{_local.jobfitProfileForm?.preferred_work_tags?.[0] ?? ''}}",
+                          "className": "w-full",
+                          "options": [
+                            { "value": "", "label": "에너지가 나는 방식을 선택하세요" },
+                            { "value": "structured_process", "label": "정해진 절차가 있는 일" },
+                            { "value": "data_focus", "label": "데이터와 기록을 다루는 일" },
+                            { "value": "people_interaction", "label": "사람을 직접 만나는 일" },
+                            { "value": "problem_solving", "label": "문제를 깊게 해결하는 일" },
+                            { "value": "deep_focus", "label": "혼자 오래 집중하는 일" },
+                            { "value": "collaboration", "label": "팀과 자주 맞추는 일" }
+                          ]
+                        },
+                        "actions": [
+                          {
+                            "type": "change",
+                            "handler": "setState",
+                            "params": {
+                              "target": "local",
+                              "jobfitProfileForm.preferred_work_tags": "{{$event.target.value ? [$event.target.value] : []}}"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "type": "basic",
+                        "name": "Label",
+                        "props": {
+                          "className": "block text-sm font-medium text-gray-900 dark:text-white"
+                        },
+                        "text": "$t:jobfit.avoid_work"
+                      },
+                      {
+                        "type": "basic",
+                        "name": "Select",
+                        "props": {
+                          "value": "{{_local.jobfitProfileForm?.avoid_work_tags?.[0] ?? ''}}",
+                          "className": "w-full",
+                          "options": [
+                            { "value": "", "label": "미리 확인하고 싶은 방식을 선택하세요" },
+                            { "value": "structured_process", "label": "정해진 절차가 있는 일" },
+                            { "value": "data_focus", "label": "데이터와 기록을 다루는 일" },
+                            { "value": "people_interaction", "label": "사람을 직접 만나는 일" },
+                            { "value": "deadline_pressure", "label": "마감이 촘촘한 일" },
+                            { "value": "deep_focus", "label": "혼자 오래 집중하는 일" }
+                          ]
+                        },
+                        "actions": [
+                          {
+                            "type": "change",
+                            "handler": "setState",
+                            "params": {
+                              "target": "local",
+                              "jobfitProfileForm.avoid_work_tags": "{{$event.target.value ? [$event.target.value] : []}}"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "type": "basic",
+                        "name": "Label",
+                        "props": {
+                          "className": "block text-sm font-medium text-gray-900 dark:text-white"
+                        },
+                        "text": "$t:jobfit.experience_summary"
+                      },
+                      {
+                        "type": "basic",
+                        "name": "Textarea",
+                        "props": {
+                          "name": "experience_summary",
+                          "rows": 6,
+                          "placeholder": "$t:jobfit.experience_placeholder",
+                          "className": "w-full border border-gray-300 dark:border-gray-600 rounded-lg p-3 bg-white dark:bg-gray-900 text-gray-900 dark:text-white"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "basic",
+                    "name": "Div",
+                    "props": {
+                      "className": "flex justify-end gap-2"
+                    },
+                    "children": [
+                      {
+                        "type": "basic",
+                        "name": "Button",
+                        "props": {
+                          "type": "button",
+                          "className": "px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+                        },
+                        "text": "$t:common.cancel",
+                        "actions": [
+                          {
+                            "type": "click",
+                            "handler": "navigate",
+                            "params": {
+                              "path": "/jobfit"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "type": "basic",
+                        "name": "Button",
+                        "props": {
+                          "type": "submit",
+                          "className": "inline-flex items-center gap-2 px-4 py-2 bg-emerald-700 text-white rounded-lg text-sm font-medium hover:bg-emerald-800"
+                        },
+                        "text": "$t:jobfit.save_and_view"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

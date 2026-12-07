@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "is_partial": true,
+    "description": "맞는자리 직무 탐색 카드"
+  },
+  "type": "basic",
+  "name": "Button",
+  "props": {
+    "className": "block w-full text-left bg-gradient-to-br from-violet-600 to-indigo-700 rounded-xl p-5 text-white hover:shadow-lg transition-shadow cursor-pointer"
+  },
+  "actions": [{ "type": "click", "handler": "navigate", "params": { "path": "/jobfit" } }],
+  "children": [
+    {
+      "type": "basic",
+      "name": "Div",
+      "props": { "className": "flex items-center gap-2 mb-2" },
+      "children": [
+        { "type": "basic", "name": "Icon", "props": { "name": "compass", "className": "text-xl" } },
+        { "type": "basic", "name": "Span", "props": { "className": "font-semibold" }, "text": "$t:jobfit.title" }
+      ]
+    },
+    { "type": "basic", "name": "P", "props": { "className": "text-sm opacity-90" }, "text": "$t:jobfit.subtitle" }
+  ]
+}

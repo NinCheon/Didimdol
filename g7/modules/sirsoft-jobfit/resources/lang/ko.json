@@ -1,0 +1,92 @@
+{
+  "editor": {
+    "data_source": {
+      "internships": "정부출연연구기관 인턴 공고 목록"
+    }
+  },
+  "admin": {
+    "internship": {
+      "title": "정부출연연구기관 인턴 공고",
+      "description": "정부출연연구기관 채용 게시판에서 매일 모은 인턴 공고를 확인하고 공개 여부와 마감일을 관리합니다.",
+      "refresh": "새로고침",
+      "collect_now": "지금 수집",
+      "collecting": "수집 중…",
+      "settings": {
+        "auto_publish": "새 공고 바로 공개",
+        "auto_publish_desc": "끄면 새로 모은 공고가 「확인 대기」로 들어오고, 공개해야 사용자 화면에 보입니다. 목록에 날짜가 없는 게시판(생산기술연)의 공고는 이 설정과 관계없이 확인 대기로 들어옵니다.",
+        "expire_days": "마감일을 모르는 공고 노출 기간",
+        "expire_days_desc": "원문에서 마감일을 찾지 못한 공고는 게시일부터 이 기간 동안만 사용자 화면에 보입니다.",
+        "days_14": "14일",
+        "days_30": "30일",
+        "days_60": "60일"
+      },
+      "coverage": {
+        "title": "수집 범위",
+        "collected": "수집 중 17곳: 과학기술연·녹색기술연·기초지원연·생명연·한의학연·생산기술연·전자통신연·건설연·철도연·표준연·식품연·김치연구소·지질연·기계연·재료연·핵융합연·원자력연",
+        "robots": "제외 2곳 (사이트가 robots.txt 로 자동 수집을 금지): 화학연·독성연",
+        "unreachable": "제외 4곳 (서버에서 사이트에 접속할 수 없음): 과학기술정보연·국가보안기술연·전기연·에너지기술연",
+        "schedule": "매일 한 번 각 기관 채용 게시판의 첫 쪽을 확인합니다. 수집기 이름을 밝히고, robots.txt 를 매번 확인합니다."
+      },
+      "filters": {
+        "status_all": "전체 상태",
+        "deadline_all": "마감일 전체",
+        "deadline_missing": "마감일 미확인",
+        "search_placeholder": "기관명·공고 제목 검색",
+        "search": "검색"
+      },
+      "total": "전체 {count}건",
+      "columns": {
+        "title": "기관 · 공고",
+        "period": "접수 기간",
+        "posted": "게시일",
+        "status": "상태"
+      },
+      "category": {
+        "research": "연구 인턴",
+        "experience": "체험형 인턴",
+        "admin": "행정 인턴",
+        "job": "일반 채용"
+      },
+      "status": {
+        "pending": "확인 대기",
+        "published": "공개",
+        "hidden": "숨김"
+      },
+      "origin": {
+        "list": "게시판 목록에서 확인",
+        "page": "원문에서 확인",
+        "title": "제목에서 확인",
+        "manual": "관리자 입력",
+        "ai": "AI 정리에서 확인"
+      },
+      "deadline_missing": "마감일 미확인",
+      "actions": {
+        "publish": "공개",
+        "hide": "숨기기",
+        "pending": "확인 대기로",
+        "deadline": "접수 기간 입력",
+        "delete": "삭제"
+      },
+      "empty": "조건에 맞는 공고가 없습니다.",
+      "modals": {
+        "deadline_title": "접수 기간 입력",
+        "start": "시작일",
+        "end": "마감일",
+        "deadline_help": "직접 입력한 마감일은 다음 수집에서 바뀌지 않습니다. 마감일을 비우면 원문을 다시 확인합니다.",
+        "delete_title": "공고 삭제",
+        "delete_confirm": "이 공고를 삭제할까요? 기관 게시판에 공고가 남아 있으면 다음 수집 때 다시 들어옵니다. 다시 보이지 않게 하려면 「숨기기」를 쓰세요."
+      },
+      "messages": {
+        "published": "공고를 공개했습니다.",
+        "hidden": "공고를 숨겼습니다.",
+        "pending": "공고를 확인 대기로 바꿨습니다.",
+        "deadline_saved": "접수 기간을 저장했습니다.",
+        "deleted": "공고를 삭제했습니다.",
+        "settings_saved": "수집 설정을 저장했습니다."
+      },
+      "errors": {
+        "request_failed": "요청을 처리하지 못했습니다. 잠시 후 다시 시도해 주세요."
+      }
+    }
+  }
+}

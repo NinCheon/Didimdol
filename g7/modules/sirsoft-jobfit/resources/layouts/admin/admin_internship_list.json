@@ -1,0 +1,1299 @@
+{
+    "version": "1.0.0",
+    "layout_name": "admin_internship_list",
+    "permissions": [
+        "sirsoft-jobfit.internships.read"
+    ],
+    "extends": "_admin_base",
+    "meta": {
+        "title": "$t:sirsoft-jobfit.admin.internship.title",
+        "description": "$t:sirsoft-jobfit.admin.internship.description"
+    },
+    "transition_overlay": {
+        "wait_for": [
+            "internships"
+        ]
+    },
+    "init_actions": [
+        {
+            "handler": "setState",
+            "params": {
+                "target": "global",
+                "isCollectingInterns": false,
+                "_local": {
+                    "searchQuery": "{{query.q ?? ''}}"
+                }
+            }
+        }
+    ],
+    "data_sources": [
+        {
+            "id": "internships",
+            "type": "api",
+            "endpoint": "/api/modules/sirsoft-jobfit/admin/internships",
+            "method": "GET",
+            "auto_fetch": true,
+            "auth_required": true,
+            "params": {
+                "status": "{{query.status ?? ''}}",
+                "deadline": "{{query.deadline ?? ''}}",
+                "q": "{{query.q ?? ''}}",
+                "page": "{{query.page ?? ''}}"
+            },
+            "errorHandling": {
+                "403": {
+                    "handler": "showErrorPage",
+                    "params": {
+                        "target": "content"
+                    }
+                }
+            },
+            "fallback": {
+                "data": {
+                    "data": [],
+                    "meta": {
+                        "current_page": 1,
+                        "last_page": 1,
+                        "per_page": 30,
+                        "total": 0
+                    },
+                    "settings": {
+                        "auto_publish": true,
+                        "expire_days": 30
+                    }
+                }
+            }
+        }
+    ],
+    "slots": {
+        "content": [
+            {
+                "type": "basic",
+                "name": "Div",
+                "id": "internship_list_content",
+                "props": {
+                    "className": "admin-page-content-fluid"
+                },
+                "responsive": {
+                    "portable": {
+                        "props": {
+                            "className": "admin-page-content-fluid-compact"
+                        }
+                    }
+                },
+                "children": [
+                    {
+                        "type": "composite",
+                        "name": "PageHeader",
+                        "id": "page_header",
+                        "props": {
+                            "title": "$t:sirsoft-jobfit.admin.internship.title",
+                            "description": "$t:sirsoft-jobfit.admin.internship.description"
+                        },
+                        "children": [
+                            {
+                                "type": "basic",
+                                "name": "Button",
+                                "id": "refresh_button",
+                                "props": {
+                                    "className": "btn-icon",
+                                    "type": "button",
+                                    "aria-label": "$t:sirsoft-jobfit.admin.internship.refresh"
+                                },
+                                "actions": [
+                                    {
+                                        "type": "click",
+                                        "handler": "navigate",
+                                        "params": {
+                                            "path": "/admin/internships",
+                                            "mergeQuery": true,
+                                            "query": {}
+                                        }
+                                    }
+                                ],
+                                "children": [
+                                    {
+                                        "type": "basic",
+                                        "name": "Icon",
+                                        "props": {
+                                            "name": "refresh",
+                                            "size": "sm"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "basic",
+                                "name": "Button",
+                                "id": "collect_button",
+                                "props": {
+                                    "className": "btn btn-primary",
+                                    "type": "button",
+                                    "disabled": "{{_global.isCollectingInterns || internships?.data?.abilities?.can_update !== true}}"
+                                },
+                                "actions": [
+                                    {
+                                        "type": "click",
+                                        "handler": "sequence",
+                                        "actions": [
+                                            {
+                                                "handler": "setState",
+                                                "params": {
+                                                    "target": "global",
+                                                    "isCollectingInterns": true
+                                                }
+                                            },
+                                            {
+                                                "handler": "apiCall",
+                                                "auth_required": true,
+                                                "target": "/api/modules/sirsoft-jobfit/admin/internships/collect",
+                                                "params": {
+                                                    "method": "POST"
+                                                },
+                                                "onSuccess": [
+                                                    {
+                                                        "handler": "setState",
+                                                        "params": {
+                                                            "target": "global",
+                                                            "isCollectingInterns": false
+                                                        }
+                                                    },
+                                                    {
+                                                        "handler": "refetchDataSource",
+                                                        "params": {
+                                                            "dataSourceId": "internships",
+                                                            "sync": true
+                                                        }
+                                                    },
+                                                    {
+                                                        "handler": "toast",
+                                                        "params": {
+                                                            "type": "success",
+                                                            "message": "{{response.message}}"
+                                                        }
+                                                    }
+                                                ],
+                                                "onError": [
+                                                    {
+                                                        "handler": "setState",
+                                                        "params": {
+                                                            "target": "global",
+                                                            "isCollectingInterns": false
+                                                        }
+                                                    },
+                                                    {
+                                                        "handler": "toast",
+                                                        "params": {
+                                                            "type": "error",
+                                                            "message": "{{error.message ?? '$t:sirsoft-jobfit.admin.internship.errors.request_failed'}}"
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "children": [
+                                    {
+                                        "type": "basic",
+                                        "name": "Icon",
+                                        "if": "{{_global.isCollectingInterns}}",
+                                        "props": {
+                                            "name": "spinner",
+                                            "className": "spinner-sm"
+                                        }
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Icon",
+                                        "if": "{{!_global.isCollectingInterns}}",
+                                        "props": {
+                                            "name": "refresh",
+                                            "size": "sm"
+                                        }
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Span",
+                                        "text": "{{_global.isCollectingInterns ? '$t:sirsoft-jobfit.admin.internship.collecting' : '$t:sirsoft-jobfit.admin.internship.collect_now'}}"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "type": "basic",
+                        "name": "Div",
+                        "id": "settings_card",
+                        "props": {
+                            "className": "admin-card"
+                        },
+                        "children": [
+                            {
+                                "type": "basic",
+                                "name": "Div",
+                                "props": {
+                                    "className": "flex flex-col gap-4 md:flex-row md:items-start md:justify-between"
+                                },
+                                "children": [
+                                    {
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "props": {
+                                            "className": "flex flex-1 flex-col gap-1"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "props": {
+                                                    "className": "font-semibold text-gray-900 dark:text-white"
+                                                },
+                                                "text": "$t:sirsoft-jobfit.admin.internship.settings.auto_publish"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "props": {
+                                                    "className": "text-sm text-gray-600 dark:text-gray-400"
+                                                },
+                                                "text": "$t:sirsoft-jobfit.admin.internship.settings.auto_publish_desc"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "composite",
+                                        "name": "Toggle",
+                                        "id": "auto_publish_toggle",
+                                        "props": {
+                                            "checked": "{{internships?.data?.settings?.auto_publish ?? true}}",
+                                            "name": "auto_publish",
+                                            "size": "sm",
+                                            "disabled": "{{internships?.data?.abilities?.can_update !== true}}"
+                                        },
+                                        "actions": [
+                                            {
+                                                "type": "change",
+                                                "handler": "sequence",
+                                                "actions": [
+                                                    {
+                                                        "handler": "apiCall",
+                                                        "auth_required": true,
+                                                        "target": "/api/modules/sirsoft-jobfit/admin/internships/settings",
+                                                        "params": {
+                                                            "method": "PUT",
+                                                            "body": {
+                                                                "auto_publish": "{{!(internships?.data?.settings?.auto_publish ?? true)}}"
+                                                            }
+                                                        },
+                                                        "onSuccess": [
+                                                            {
+                                                                "handler": "refetchDataSource",
+                                                                "params": {
+                                                                    "dataSourceId": "internships",
+                                                                    "sync": true
+                                                                }
+                                                            },
+                                                            {
+                                                                "handler": "toast",
+                                                                "params": {
+                                                                    "type": "success",
+                                                                    "message": "$t:sirsoft-jobfit.admin.internship.messages.settings_saved"
+                                                                }
+                                                            }
+                                                        ],
+                                                        "onError": [
+                                                            {
+                                                                "handler": "toast",
+                                                                "params": {
+                                                                    "type": "error",
+                                                                    "message": "{{error.message ?? '$t:sirsoft-jobfit.admin.internship.errors.request_failed'}}"
+                                                                }
+                                                            }
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "basic",
+                                "name": "Hr",
+                                "props": {
+                                    "className": "my-4 border-gray-200 dark:border-gray-700"
+                                }
+                            },
+                            {
+                                "type": "basic",
+                                "name": "Div",
+                                "props": {
+                                    "className": "flex flex-col gap-3 md:flex-row md:items-center md:justify-between"
+                                },
+                                "children": [
+                                    {
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "props": {
+                                            "className": "flex flex-1 flex-col gap-1"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "props": {
+                                                    "className": "font-semibold text-gray-900 dark:text-white"
+                                                },
+                                                "text": "$t:sirsoft-jobfit.admin.internship.settings.expire_days"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "props": {
+                                                    "className": "text-sm text-gray-600 dark:text-gray-400"
+                                                },
+                                                "text": "$t:sirsoft-jobfit.admin.internship.settings.expire_days_desc"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "composite",
+                                        "name": "Select",
+                                        "id": "expire_days_select",
+                                        "props": {
+                                            "className": "w-32 px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white",
+                                            "value": "{{String(internships?.data?.settings?.expire_days ?? 30)}}",
+                                            "options": [
+                                                {
+                                                    "value": "14",
+                                                    "label": "$t:sirsoft-jobfit.admin.internship.settings.days_14"
+                                                },
+                                                {
+                                                    "value": "30",
+                                                    "label": "$t:sirsoft-jobfit.admin.internship.settings.days_30"
+                                                },
+                                                {
+                                                    "value": "60",
+                                                    "label": "$t:sirsoft-jobfit.admin.internship.settings.days_60"
+                                                }
+                                            ],
+                                            "disabled": "{{internships?.data?.abilities?.can_update !== true}}"
+                                        },
+                                        "actions": [
+                                            {
+                                                "type": "change",
+                                                "handler": "sequence",
+                                                "actions": [
+                                                    {
+                                                        "handler": "apiCall",
+                                                        "auth_required": true,
+                                                        "target": "/api/modules/sirsoft-jobfit/admin/internships/settings",
+                                                        "params": {
+                                                            "method": "PUT",
+                                                            "body": {
+                                                                "expire_days": "{{Number($event.target.value)}}"
+                                                            }
+                                                        },
+                                                        "onSuccess": [
+                                                            {
+                                                                "handler": "refetchDataSource",
+                                                                "params": {
+                                                                    "dataSourceId": "internships",
+                                                                    "sync": true
+                                                                }
+                                                            },
+                                                            {
+                                                                "handler": "toast",
+                                                                "params": {
+                                                                    "type": "success",
+                                                                    "message": "$t:sirsoft-jobfit.admin.internship.messages.settings_saved"
+                                                                }
+                                                            }
+                                                        ],
+                                                        "onError": [
+                                                            {
+                                                                "handler": "toast",
+                                                                "params": {
+                                                                    "type": "error",
+                                                                    "message": "{{error.message ?? '$t:sirsoft-jobfit.admin.internship.errors.request_failed'}}"
+                                                                }
+                                                            }
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "basic",
+                                "name": "Hr",
+                                "props": {
+                                    "className": "my-4 border-gray-200 dark:border-gray-700"
+                                }
+                            },
+                            {
+                                "type": "basic",
+                                "name": "Div",
+                                "props": {
+                                    "className": "flex flex-col gap-1 text-sm text-gray-600 dark:text-gray-400"
+                                },
+                                "children": [
+                                    {
+                                        "type": "basic",
+                                        "name": "Span",
+                                        "props": {
+                                            "className": "font-semibold text-gray-900 dark:text-white"
+                                        },
+                                        "text": "$t:sirsoft-jobfit.admin.internship.coverage.title"
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Span",
+                                        "text": "$t:sirsoft-jobfit.admin.internship.coverage.collected"
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Span",
+                                        "text": "$t:sirsoft-jobfit.admin.internship.coverage.robots"
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Span",
+                                        "text": "$t:sirsoft-jobfit.admin.internship.coverage.unreachable"
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Span",
+                                        "text": "$t:sirsoft-jobfit.admin.internship.coverage.schedule"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "type": "basic",
+                        "name": "Div",
+                        "id": "filter_area",
+                        "props": {
+                            "className": "admin-card"
+                        },
+                        "children": [
+                            {
+                                "type": "basic",
+                                "name": "Div",
+                                "props": {
+                                    "className": "flex flex-col gap-3 md:flex-row md:items-center"
+                                },
+                                "children": [
+                                    {
+                                        "type": "composite",
+                                        "name": "Select",
+                                        "id": "status_filter",
+                                        "props": {
+                                            "className": "w-36 px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white",
+                                            "value": "{{query.status ?? ''}}",
+                                            "options": [
+                                                {
+                                                    "value": "",
+                                                    "label": "$t:sirsoft-jobfit.admin.internship.filters.status_all"
+                                                },
+                                                {
+                                                    "value": "pending",
+                                                    "label": "$t:sirsoft-jobfit.admin.internship.status.pending"
+                                                },
+                                                {
+                                                    "value": "published",
+                                                    "label": "$t:sirsoft-jobfit.admin.internship.status.published"
+                                                },
+                                                {
+                                                    "value": "hidden",
+                                                    "label": "$t:sirsoft-jobfit.admin.internship.status.hidden"
+                                                }
+                                            ]
+                                        },
+                                        "actions": [
+                                            {
+                                                "type": "change",
+                                                "handler": "navigate",
+                                                "params": {
+                                                    "path": "/admin/internships",
+                                                    "mergeQuery": true,
+                                                    "query": {
+                                                        "status": "{{$event.target.value}}",
+                                                        "page": ""
+                                                    }
+                                                }
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "composite",
+                                        "name": "Select",
+                                        "id": "deadline_filter",
+                                        "props": {
+                                            "className": "w-36 px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white",
+                                            "value": "{{query.deadline ?? ''}}",
+                                            "options": [
+                                                {
+                                                    "value": "",
+                                                    "label": "$t:sirsoft-jobfit.admin.internship.filters.deadline_all"
+                                                },
+                                                {
+                                                    "value": "missing",
+                                                    "label": "$t:sirsoft-jobfit.admin.internship.filters.deadline_missing"
+                                                }
+                                            ]
+                                        },
+                                        "actions": [
+                                            {
+                                                "type": "change",
+                                                "handler": "navigate",
+                                                "params": {
+                                                    "path": "/admin/internships",
+                                                    "mergeQuery": true,
+                                                    "query": {
+                                                        "deadline": "{{$event.target.value}}",
+                                                        "page": ""
+                                                    }
+                                                }
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Input",
+                                        "id": "search_input",
+                                        "props": {
+                                            "className": "flex-1 min-w-0 px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white",
+                                            "type": "text",
+                                            "placeholder": "$t:sirsoft-jobfit.admin.internship.filters.search_placeholder",
+                                            "value": "{{_local.searchQuery ?? ''}}"
+                                        },
+                                        "actions": [
+                                            {
+                                                "type": "change",
+                                                "handler": "setState",
+                                                "params": {
+                                                    "target": "local",
+                                                    "searchQuery": "{{$event.target.value}}"
+                                                }
+                                            },
+                                            {
+                                                "type": "keydown",
+                                                "handler": "navigate",
+                                                "params": {
+                                                    "path": "/admin/internships",
+                                                    "mergeQuery": true,
+                                                    "query": {
+                                                        "q": "{{_local.searchQuery ?? ''}}",
+                                                        "page": ""
+                                                    }
+                                                },
+                                                "key": "Enter"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Button",
+                                        "id": "search_button",
+                                        "props": {
+                                            "className": "btn btn-primary",
+                                            "type": "button"
+                                        },
+                                        "actions": [
+                                            {
+                                                "type": "click",
+                                                "handler": "navigate",
+                                                "params": {
+                                                    "path": "/admin/internships",
+                                                    "mergeQuery": true,
+                                                    "query": {
+                                                        "q": "{{_local.searchQuery ?? ''}}",
+                                                        "page": ""
+                                                    }
+                                                }
+                                            }
+                                        ],
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "text": "$t:sirsoft-jobfit.admin.internship.filters.search"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "type": "basic",
+                        "name": "Div",
+                        "props": {
+                            "className": "flex-between mb-4"
+                        },
+                        "children": [
+                            {
+                                "type": "basic",
+                                "name": "Span",
+                                "props": {
+                                    "className": "text-secondary text-sm"
+                                },
+                                "text": "$t:sirsoft-jobfit.admin.internship.total|count={{internships?.data?.meta?.total ?? 0}}"
+                            }
+                        ]
+                    },
+                    {
+                        "type": "composite",
+                        "name": "DataGrid",
+                        "id": "internships_data_grid",
+                        "props": {
+                            "columns": [
+                                {
+                                    "field": "title",
+                                    "header": "$t:sirsoft-jobfit.admin.internship.columns.title",
+                                    "sortable": false,
+                                    "required": true,
+                                    "cellChildren": [
+                                        {
+                                            "type": "basic",
+                                            "name": "Div",
+                                            "props": {
+                                                "className": "stack-flush gap-0.5"
+                                            },
+                                            "children": [
+                                                {
+                                                    "type": "basic",
+                                                    "name": "Span",
+                                                    "props": {
+                                                        "className": "text-xs font-semibold text-green-700 dark:text-green-400"
+                                                    },
+                                                    "text": "{{row.institute?.name ?? ''}}"
+                                                },
+                                                {
+                                                    "type": "basic",
+                                                    "name": "A",
+                                                    "props": {
+                                                        "className": "font-medium text-gray-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 hover:underline",
+                                                        "href": "{{row.official_url ?? '#'}}",
+                                                        "target": "_blank",
+                                                        "rel": "noopener noreferrer"
+                                                    },
+                                                    "text": "{{row.title ?? ''}}"
+                                                },
+                                                {
+                                                    "type": "basic",
+                                                    "name": "Span",
+                                                    "props": {
+                                                        "className": "text-xs text-gray-500 dark:text-gray-400"
+                                                    },
+                                                    "text": "{{row.category === 'research' ? '$t:sirsoft-jobfit.admin.internship.category.research' : (row.category === 'admin' ? '$t:sirsoft-jobfit.admin.internship.category.admin' : (row.category === 'job' ? '$t:sirsoft-jobfit.admin.internship.category.job' : '$t:sirsoft-jobfit.admin.internship.category.experience'))}}"
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "field": "apply_end_on",
+                                    "header": "$t:sirsoft-jobfit.admin.internship.columns.period",
+                                    "sortable": false,
+                                    "cellChildren": [
+                                        {
+                                            "type": "basic",
+                                            "name": "Div",
+                                            "props": {
+                                                "className": "stack-flush gap-0.5"
+                                            },
+                                            "children": [
+                                                {
+                                                    "type": "basic",
+                                                    "name": "Span",
+                                                    "if": "{{!!row.apply_end_on}}",
+                                                    "props": {
+                                                        "className": "text-sm text-gray-900 dark:text-white"
+                                                    },
+                                                    "text": "{{row.apply_start_on ?? '?'}} ~ {{row.apply_end_on}}"
+                                                },
+                                                {
+                                                    "type": "basic",
+                                                    "name": "Span",
+                                                    "if": "{{!row.apply_end_on}}",
+                                                    "props": {
+                                                        "className": "badge badge-yellow"
+                                                    },
+                                                    "text": "$t:sirsoft-jobfit.admin.internship.deadline_missing"
+                                                },
+                                                {
+                                                    "type": "basic",
+                                                    "name": "Span",
+                                                    "if": "{{!!row.deadline_origin}}",
+                                                    "props": {
+                                                        "className": "text-xs text-gray-500 dark:text-gray-400"
+                                                    },
+                                                    "text": "{{row.deadline_origin === 'manual' ? '$t:sirsoft-jobfit.admin.internship.origin.manual' : (row.deadline_origin === 'list' ? '$t:sirsoft-jobfit.admin.internship.origin.list' : (row.deadline_origin === 'page' ? '$t:sirsoft-jobfit.admin.internship.origin.page' : (row.deadline_origin === 'ai' ? '$t:sirsoft-jobfit.admin.internship.origin.ai' : '$t:sirsoft-jobfit.admin.internship.origin.title')))}}"
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "field": "posted_on",
+                                    "header": "$t:sirsoft-jobfit.admin.internship.columns.posted",
+                                    "sortable": false,
+                                    "cellChildren": [
+                                        {
+                                            "type": "basic",
+                                            "name": "Span",
+                                            "props": {
+                                                "className": "text-sm text-gray-600 dark:text-gray-400"
+                                            },
+                                            "text": "{{row.posted_on ?? ''}}"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "field": "status",
+                                    "header": "$t:sirsoft-jobfit.admin.internship.columns.status",
+                                    "sortable": false,
+                                    "cellChildren": [
+                                        {
+                                            "type": "basic",
+                                            "name": "Span",
+                                            "props": {
+                                                "className": "{{row.status === 'published' ? 'badge badge-green' : (row.status === 'hidden' ? 'badge badge-gray' : 'badge badge-yellow')}}"
+                                            },
+                                            "text": "{{row.status === 'published' ? '$t:sirsoft-jobfit.admin.internship.status.published' : (row.status === 'hidden' ? '$t:sirsoft-jobfit.admin.internship.status.hidden' : '$t:sirsoft-jobfit.admin.internship.status.pending')}}"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "data": "{{internships?.data?.data ?? []}}",
+                            "pagination": true,
+                            "alwaysShowPagination": true,
+                            "pageSize": 30,
+                            "serverSidePagination": true,
+                            "serverCurrentPage": "{{internships?.data?.meta?.current_page ?? 1}}",
+                            "serverTotalPages": "{{internships?.data?.meta?.last_page ?? null}}",
+                            "idField": "id",
+                            "responsiveBreakpoint": 768,
+                            "rowActions": [
+                                {
+                                    "id": "publish",
+                                    "label": "$t:sirsoft-jobfit.admin.internship.actions.publish",
+                                    "iconName": "eye"
+                                },
+                                {
+                                    "id": "hide",
+                                    "label": "$t:sirsoft-jobfit.admin.internship.actions.hide",
+                                    "iconName": "eye-slash"
+                                },
+                                {
+                                    "id": "pending",
+                                    "label": "$t:sirsoft-jobfit.admin.internship.actions.pending",
+                                    "iconName": "clock"
+                                },
+                                {
+                                    "id": "deadline",
+                                    "label": "$t:sirsoft-jobfit.admin.internship.actions.deadline",
+                                    "iconName": "calendar"
+                                },
+                                {
+                                    "id": "delete",
+                                    "label": "$t:sirsoft-jobfit.admin.internship.actions.delete",
+                                    "iconName": "trash",
+                                    "variant": "danger"
+                                }
+                            ],
+                            "actionsColumnHeader": "$t:common.actions",
+                            "emptyMessage": "$t:sirsoft-jobfit.admin.internship.empty"
+                        },
+                        "blur_until_loaded": true,
+                        "actions": [
+                            {
+                                "event": "onPageChange",
+                                "type": "change",
+                                "handler": "navigate",
+                                "params": {
+                                    "path": "/admin/internships",
+                                    "mergeQuery": true,
+                                    "query": {
+                                        "page": "{{$args[0]}}"
+                                    },
+                                    "replace": true,
+                                    "transition_overlay_target": "internships_data_grid__body"
+                                }
+                            },
+                            {
+                                "event": "onRowAction",
+                                "type": "action",
+                                "handler": "switch",
+                                "cases": {
+                                    "publish": {
+                                        "handler": "apiCall",
+                                        "auth_required": true,
+                                        "target": "/api/modules/sirsoft-jobfit/admin/internships/{{$args[1].id}}",
+                                        "params": {
+                                            "method": "PATCH",
+                                            "body": {
+                                                "status": "published"
+                                            }
+                                        },
+                                        "onSuccess": [
+                                            {
+                                                "handler": "refetchDataSource",
+                                                "params": {
+                                                    "dataSourceId": "internships",
+                                                    "sync": true
+                                                }
+                                            },
+                                            {
+                                                "handler": "toast",
+                                                "params": {
+                                                    "type": "success",
+                                                    "message": "$t:sirsoft-jobfit.admin.internship.messages.published"
+                                                }
+                                            }
+                                        ],
+                                        "onError": [
+                                            {
+                                                "handler": "toast",
+                                                "params": {
+                                                    "type": "error",
+                                                    "message": "{{error.message ?? '$t:sirsoft-jobfit.admin.internship.errors.request_failed'}}"
+                                                }
+                                            }
+                                        ]
+                                    },
+                                    "hide": {
+                                        "handler": "apiCall",
+                                        "auth_required": true,
+                                        "target": "/api/modules/sirsoft-jobfit/admin/internships/{{$args[1].id}}",
+                                        "params": {
+                                            "method": "PATCH",
+                                            "body": {
+                                                "status": "hidden"
+                                            }
+                                        },
+                                        "onSuccess": [
+                                            {
+                                                "handler": "refetchDataSource",
+                                                "params": {
+                                                    "dataSourceId": "internships",
+                                                    "sync": true
+                                                }
+                                            },
+                                            {
+                                                "handler": "toast",
+                                                "params": {
+                                                    "type": "success",
+                                                    "message": "$t:sirsoft-jobfit.admin.internship.messages.hidden"
+                                                }
+                                            }
+                                        ],
+                                        "onError": [
+                                            {
+                                                "handler": "toast",
+                                                "params": {
+                                                    "type": "error",
+                                                    "message": "{{error.message ?? '$t:sirsoft-jobfit.admin.internship.errors.request_failed'}}"
+                                                }
+                                            }
+                                        ]
+                                    },
+                                    "pending": {
+                                        "handler": "apiCall",
+                                        "auth_required": true,
+                                        "target": "/api/modules/sirsoft-jobfit/admin/internships/{{$args[1].id}}",
+                                        "params": {
+                                            "method": "PATCH",
+                                            "body": {
+                                                "status": "pending"
+                                            }
+                                        },
+                                        "onSuccess": [
+                                            {
+                                                "handler": "refetchDataSource",
+                                                "params": {
+                                                    "dataSourceId": "internships",
+                                                    "sync": true
+                                                }
+                                            },
+                                            {
+                                                "handler": "toast",
+                                                "params": {
+                                                    "type": "success",
+                                                    "message": "$t:sirsoft-jobfit.admin.internship.messages.pending"
+                                                }
+                                            }
+                                        ],
+                                        "onError": [
+                                            {
+                                                "handler": "toast",
+                                                "params": {
+                                                    "type": "error",
+                                                    "message": "{{error.message ?? '$t:sirsoft-jobfit.admin.internship.errors.request_failed'}}"
+                                                }
+                                            }
+                                        ]
+                                    },
+                                    "deadline": {
+                                        "handler": "sequence",
+                                        "actions": [
+                                            {
+                                                "handler": "setState",
+                                                "params": {
+                                                    "target": "global",
+                                                    "editInternship": {
+                                                        "id": "{{$args[1].id}}",
+                                                        "title": "{{$args[1].title}}",
+                                                        "apply_start_on": "{{$args[1].apply_start_on ?? ''}}",
+                                                        "apply_end_on": "{{$args[1].apply_end_on ?? ''}}"
+                                                    }
+                                                }
+                                            },
+                                            {
+                                                "handler": "openModal",
+                                                "target": "deadline_modal"
+                                            }
+                                        ]
+                                    },
+                                    "delete": {
+                                        "handler": "sequence",
+                                        "actions": [
+                                            {
+                                                "handler": "setState",
+                                                "params": {
+                                                    "target": "global",
+                                                    "deleteInternshipId": "{{$args[1].id}}"
+                                                }
+                                            },
+                                            {
+                                                "handler": "openModal",
+                                                "target": "delete_modal"
+                                            }
+                                        ]
+                                    }
+                                }
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    "modals": [
+        {
+            "type": "composite",
+            "name": "Modal",
+            "id": "deadline_modal",
+            "props": {
+                "title": "$t:sirsoft-jobfit.admin.internship.modals.deadline_title",
+                "size": "sm"
+            },
+            "children": [
+                {
+                    "type": "basic",
+                    "name": "Div",
+                    "props": {
+                        "className": "flex flex-col gap-4 py-2"
+                    },
+                    "children": [
+                        {
+                            "type": "basic",
+                            "name": "P",
+                            "props": {
+                                "className": "text-sm text-gray-700 dark:text-gray-300"
+                            },
+                            "text": "{{_global.editInternship?.title ?? ''}}"
+                        },
+                        {
+                            "type": "basic",
+                            "name": "Label",
+                            "props": {
+                                "className": "flex flex-col gap-1 text-sm text-gray-700 dark:text-gray-300"
+                            },
+                            "children": [
+                                {
+                                    "type": "basic",
+                                    "name": "Span",
+                                    "text": "$t:sirsoft-jobfit.admin.internship.modals.start"
+                                },
+                                {
+                                    "type": "basic",
+                                    "name": "Input",
+                                    "props": {
+                                        "className": "w-full px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white",
+                                        "type": "date",
+                                        "value": "{{_global.editInternship?.apply_start_on ?? ''}}"
+                                    },
+                                    "actions": [
+                                        {
+                                            "type": "change",
+                                            "handler": "setState",
+                                            "params": {
+                                                "target": "global",
+                                                "editInternship.apply_start_on": "{{$event.target.value}}"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "type": "basic",
+                            "name": "Label",
+                            "props": {
+                                "className": "flex flex-col gap-1 text-sm text-gray-700 dark:text-gray-300"
+                            },
+                            "children": [
+                                {
+                                    "type": "basic",
+                                    "name": "Span",
+                                    "text": "$t:sirsoft-jobfit.admin.internship.modals.end"
+                                },
+                                {
+                                    "type": "basic",
+                                    "name": "Input",
+                                    "props": {
+                                        "className": "w-full px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white",
+                                        "type": "date",
+                                        "value": "{{_global.editInternship?.apply_end_on ?? ''}}"
+                                    },
+                                    "actions": [
+                                        {
+                                            "type": "change",
+                                            "handler": "setState",
+                                            "params": {
+                                                "target": "global",
+                                                "editInternship.apply_end_on": "{{$event.target.value}}"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "type": "basic",
+                            "name": "P",
+                            "props": {
+                                "className": "text-xs text-gray-500 dark:text-gray-400"
+                            },
+                            "text": "$t:sirsoft-jobfit.admin.internship.modals.deadline_help"
+                        }
+                    ]
+                },
+                {
+                    "type": "basic",
+                    "name": "Div",
+                    "props": {
+                        "className": "modal-footer-buttons"
+                    },
+                    "children": [
+                        {
+                            "type": "basic",
+                            "name": "Button",
+                            "props": {
+                                "className": "btn btn-secondary",
+                                "type": "button"
+                            },
+                            "actions": [
+                                {
+                                    "type": "click",
+                                    "handler": "closeModal"
+                                }
+                            ],
+                            "children": [
+                                {
+                                    "type": "basic",
+                                    "name": "Span",
+                                    "text": "$t:common.cancel"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "basic",
+                            "name": "Button",
+                            "props": {
+                                "className": "btn btn-primary",
+                                "type": "button"
+                            },
+                            "actions": [
+                                {
+                                    "type": "click",
+                                    "handler": "apiCall",
+                                    "auth_required": true,
+                                    "target": "/api/modules/sirsoft-jobfit/admin/internships/{{_global.editInternship?.id}}",
+                                    "params": {
+                                        "method": "PATCH",
+                                        "body": {
+                                            "apply_start_on": "{{_global.editInternship?.apply_start_on ?? ''}}",
+                                            "apply_end_on": "{{_global.editInternship?.apply_end_on ?? ''}}"
+                                        }
+                                    },
+                                    "onSuccess": [
+                                        {
+                                            "handler": "refetchDataSource",
+                                            "params": {
+                                                "dataSourceId": "internships",
+                                                "sync": true
+                                            }
+                                        },
+                                        {
+                                            "handler": "toast",
+                                            "params": {
+                                                "type": "success",
+                                                "message": "$t:sirsoft-jobfit.admin.internship.messages.deadline_saved"
+                                            }
+                                        },
+                                        {
+                                            "handler": "closeModal"
+                                        }
+                                    ],
+                                    "onError": [
+                                        {
+                                            "handler": "toast",
+                                            "params": {
+                                                "type": "error",
+                                                "message": "{{error.message ?? '$t:sirsoft-jobfit.admin.internship.errors.request_failed'}}"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ],
+                            "children": [
+                                {
+                                    "type": "basic",
+                                    "name": "Span",
+                                    "text": "$t:common.save"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "composite",
+            "name": "Modal",
+            "id": "delete_modal",
+            "props": {
+                "title": "$t:sirsoft-jobfit.admin.internship.modals.delete_title",
+                "size": "sm"
+            },
+            "children": [
+                {
+                    "type": "basic",
+                    "name": "Div",
+                    "props": {
+                        "className": "py-2"
+                    },
+                    "children": [
+                        {
+                            "type": "basic",
+                            "name": "P",
+                            "props": {
+                                "className": "text-gray-700 dark:text-gray-300"
+                            },
+                            "text": "$t:sirsoft-jobfit.admin.internship.modals.delete_confirm"
+                        }
+                    ]
+                },
+                {
+                    "type": "basic",
+                    "name": "Div",
+                    "props": {
+                        "className": "modal-footer-buttons"
+                    },
+                    "children": [
+                        {
+                            "type": "basic",
+                            "name": "Button",
+                            "props": {
+                                "className": "btn btn-secondary",
+                                "type": "button"
+                            },
+                            "actions": [
+                                {
+                                    "type": "click",
+                                    "handler": "closeModal"
+                                }
+                            ],
+                            "children": [
+                                {
+                                    "type": "basic",
+                                    "name": "Span",
+                                    "text": "$t:common.cancel"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "basic",
+                            "name": "Button",
+                            "props": {
+                                "className": "btn btn-danger",
+                                "type": "button"
+                            },
+                            "actions": [
+                                {
+                                    "type": "click",
+                                    "handler": "apiCall",
+                                    "auth_required": true,
+                                    "target": "/api/modules/sirsoft-jobfit/admin/internships/{{_global.deleteInternshipId}}",
+                                    "params": {
+                                        "method": "DELETE"
+                                    },
+                                    "onSuccess": [
+                                        {
+                                            "handler": "setState",
+                                            "params": {
+                                                "target": "global",
+                                                "deleteInternshipId": null
+                                            }
+                                        },
+                                        {
+                                            "handler": "refetchDataSource",
+                                            "params": {
+                                                "dataSourceId": "internships",
+                                                "sync": true
+                                            }
+                                        },
+                                        {
+                                            "handler": "toast",
+                                            "params": {
+                                                "type": "success",
+                                                "message": "$t:sirsoft-jobfit.admin.internship.messages.deleted"
+                                            }
+                                        },
+                                        {
+                                            "handler": "closeModal"
+                                        }
+                                    ],
+                                    "onError": [
+                                        {
+                                            "handler": "toast",
+                                            "params": {
+                                                "type": "error",
+                                                "message": "{{error.message ?? '$t:sirsoft-jobfit.admin.internship.errors.request_failed'}}"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ],
+                            "children": [
+                                {
+                                    "type": "basic",
+                                    "name": "Span",
+                                    "text": "$t:common.delete"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

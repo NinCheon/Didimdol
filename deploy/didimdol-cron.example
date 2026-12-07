@@ -1,0 +1,10 @@
+# /etc/cron.d/didimdol — 하루 한 번 (서버 시계가 UTC 일 때 한국 06:10 · 07:30)
+# Laravel schedule:run 을 cron 에 등록하지 않은 서버를 기준으로 한다. schedule:run 을 쓰면 모듈 스케줄이 같은 일을 하므로 아래 줄은 빼세요.
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+# 1) 정부출연연구기관 채용 공고 수집 (기관 채용 게시판 + 잡알리오) — 원문 읽기·AI 정리 포함
+10 21 * * * www-data cd /path/to/g7 && php artisan sirsoft-jobfit:collect-internships >> storage/logs/jobfit-collect.log 2>&1
+
+# 2) 정출연 채용 트렌드 분석 (홈 배너 · 학습 추천) — 수집이 끝난 뒤
+30 22 * * * www-data cd /path/to/g7 && php artisan sirsoft-jobfit:analyze-trends >> storage/logs/jobfit-trends.log 2>&1

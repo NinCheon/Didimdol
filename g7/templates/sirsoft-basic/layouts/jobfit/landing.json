@@ -1,0 +1,188 @@
+{
+  "version": "1.0.0",
+  "layout_name": "jobfit/landing",
+  "extends": "_user_base",
+  "permissions": [],
+  "meta": {
+    "seo": {
+      "enabled": true,
+      "priority": 1.0,
+      "changefreq": "weekly",
+      "og": { "type": "website" },
+      "structured_data": {
+        "@type": "WebSite",
+        "name": "$t:jobfit.brand",
+        "url": "{{_global.site_url ?? ''}}"
+      }
+    }
+  },
+  "slots": {
+    "content": [
+      {
+        "type": "basic",
+        "name": "Div",
+        "props": { "className": "bg-stone-50 dark:bg-gray-950" },
+        "children": [
+          {
+            "type": "layout",
+            "name": "Container",
+            "props": { "className": "py-10 px-4 sm:py-16" },
+            "children": [
+              {
+                "type": "basic",
+                "name": "Div",
+                "props": { "className": "grid grid-cols-1 gap-8 border-b border-emerald-100 pb-12 lg:grid-cols-2 lg:items-end dark:border-emerald-950" },
+                "children": [
+                  {
+                    "type": "basic",
+                    "name": "Div",
+                    "children": [
+                      {
+                        "type": "basic",
+                        "name": "Div",
+                        "props": { "className": "mb-5 inline-flex items-center gap-2 border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-sm font-semibold text-emerald-800 dark:border-emerald-900 dark:bg-emerald-950 dark:text-emerald-200" },
+                        "children": [
+                          { "type": "basic", "name": "Icon", "props": { "name": "map-marker-alt", "className": "text-base" } },
+                          { "type": "basic", "name": "Span", "text": "$t:jobfit.landing.region_label" }
+                        ]
+                      },
+                      { "type": "basic", "name": "H1", "props": { "className": "max-w-3xl text-4xl font-bold leading-tight text-gray-950 dark:text-white sm:text-5xl" }, "text": "$t:jobfit.landing.hero_title" },
+                      { "type": "basic", "name": "P", "props": { "className": "mt-5 max-w-2xl text-lg leading-8 text-gray-700 dark:text-gray-300" }, "text": "$t:jobfit.landing.hero_description" },
+                      {
+                        "type": "basic",
+                        "name": "Div",
+                        "props": { "className": "mt-8 flex flex-col gap-3 sm:flex-row" },
+                        "children": [
+                          {
+                            "type": "basic",
+                            "name": "Button",
+                            "props": { "className": "inline-flex items-center justify-center gap-2 bg-emerald-700 px-5 py-3 text-sm font-semibold text-white hover:bg-emerald-800 cursor-pointer" },
+                            "actions": [{ "type": "click", "handler": "navigate", "params": { "path": "/jobfit/profile" } }],
+                            "children": [
+                              { "type": "basic", "name": "Span", "text": "$t:jobfit.landing.start_profile" },
+                              { "type": "basic", "name": "Icon", "props": { "name": "arrow-right", "className": "text-base" } }
+                            ]
+                          },
+                          {
+                            "type": "basic",
+                            "name": "Button",
+                            "props": { "className": "inline-flex items-center justify-center gap-2 border border-gray-300 bg-white px-5 py-3 text-sm font-semibold text-gray-800 hover:border-emerald-700 hover:text-emerald-800 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 cursor-pointer" },
+                            "actions": [{ "type": "click", "handler": "navigate", "params": { "path": "/jobfit" } }],
+                            "children": [
+                              { "type": "basic", "name": "Icon", "props": { "name": "compass", "className": "text-base" } },
+                              { "type": "basic", "name": "Span", "text": "$t:jobfit.landing.explore_roles" }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "basic",
+                    "name": "Div",
+                    "props": { "className": "border-l-4 border-amber-500 bg-amber-50 p-6 dark:bg-amber-950/30" },
+                    "children": [
+                      { "type": "basic", "name": "Icon", "props": { "name": "quote-left", "className": "mb-4 text-2xl text-amber-600 dark:text-amber-400" } },
+                      { "type": "basic", "name": "P", "props": { "className": "text-xl font-semibold leading-8 text-gray-900 dark:text-white" }, "text": "$t:jobfit.landing.promise" },
+                      { "type": "basic", "name": "P", "props": { "className": "mt-4 text-sm leading-6 text-gray-700 dark:text-gray-300" }, "text": "$t:jobfit.landing.promise_description" }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "basic",
+                "name": "Div",
+                "props": { "className": "py-12 sm:py-16" },
+                "children": [
+                  { "type": "basic", "name": "H2", "props": { "className": "text-2xl font-bold text-gray-950 dark:text-white" }, "text": "$t:jobfit.landing.method_title" },
+                  { "type": "basic", "name": "P", "props": { "className": "mt-3 max-w-2xl text-base leading-7 text-gray-600 dark:text-gray-300" }, "text": "$t:jobfit.landing.method_description" },
+                  {
+                    "type": "basic",
+                    "name": "Div",
+                    "props": { "className": "mt-8 grid grid-cols-1 gap-4 md:grid-cols-3" },
+                    "children": [
+                      {
+                        "type": "basic",
+                        "name": "Div",
+                        "props": { "className": "border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-gray-900" },
+                        "children": [
+                          { "type": "basic", "name": "Icon", "props": { "name": "clipboard-list", "className": "mb-4 text-2xl text-emerald-700 dark:text-emerald-400" } },
+                          { "type": "basic", "name": "H3", "props": { "className": "font-semibold text-gray-950 dark:text-white" }, "text": "$t:jobfit.landing.step_one_title" },
+                          { "type": "basic", "name": "P", "props": { "className": "mt-2 text-sm leading-6 text-gray-600 dark:text-gray-300" }, "text": "$t:jobfit.landing.step_one_description" }
+                        ]
+                      },
+                      {
+                        "type": "basic",
+                        "name": "Div",
+                        "props": { "className": "border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-gray-900" },
+                        "children": [
+                          { "type": "basic", "name": "Icon", "props": { "name": "balance-scale", "className": "mb-4 text-2xl text-amber-600 dark:text-amber-400" } },
+                          { "type": "basic", "name": "H3", "props": { "className": "font-semibold text-gray-950 dark:text-white" }, "text": "$t:jobfit.landing.step_two_title" },
+                          { "type": "basic", "name": "P", "props": { "className": "mt-2 text-sm leading-6 text-gray-600 dark:text-gray-300" }, "text": "$t:jobfit.landing.step_two_description" }
+                        ]
+                      },
+                      {
+                        "type": "basic",
+                        "name": "Div",
+                        "props": { "className": "border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-gray-900" },
+                        "children": [
+                          { "type": "basic", "name": "Icon", "props": { "name": "route", "className": "mb-4 text-2xl text-rose-600 dark:text-rose-400" } },
+                          { "type": "basic", "name": "H3", "props": { "className": "font-semibold text-gray-950 dark:text-white" }, "text": "$t:jobfit.landing.step_three_title" },
+                          { "type": "basic", "name": "P", "props": { "className": "mt-2 text-sm leading-6 text-gray-600 dark:text-gray-300" }, "text": "$t:jobfit.landing.step_three_description" }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "basic",
+                "name": "Div",
+                "props": { "className": "grid grid-cols-1 gap-4 border-y border-gray-200 py-12 md:grid-cols-2 dark:border-gray-800" },
+                "children": [
+                  {
+                    "type": "basic",
+                    "name": "Div",
+                    "props": { "className": "border-l-4 border-emerald-600 bg-white p-6 dark:bg-gray-900" },
+                    "children": [
+                      { "type": "basic", "name": "H2", "props": { "className": "text-lg font-bold text-gray-950 dark:text-white" }, "text": "$t:jobfit.requirement_axis" },
+                      { "type": "basic", "name": "P", "props": { "className": "mt-3 text-sm leading-6 text-gray-600 dark:text-gray-300" }, "text": "$t:jobfit.landing.requirement_detail" }
+                    ]
+                  },
+                  {
+                    "type": "basic",
+                    "name": "Div",
+                    "props": { "className": "border-l-4 border-amber-500 bg-white p-6 dark:bg-gray-900" },
+                    "children": [
+                      { "type": "basic", "name": "H2", "props": { "className": "text-lg font-bold text-gray-950 dark:text-white" }, "text": "$t:jobfit.fit_axis" },
+                      { "type": "basic", "name": "P", "props": { "className": "mt-3 text-sm leading-6 text-gray-600 dark:text-gray-300" }, "text": "$t:jobfit.landing.fit_detail" }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "basic",
+                "name": "Div",
+                "props": { "className": "py-12 text-center sm:py-16" },
+                "children": [
+                  { "type": "basic", "name": "H2", "props": { "className": "text-2xl font-bold text-gray-950 dark:text-white" }, "text": "$t:jobfit.landing.cta_title" },
+                  { "type": "basic", "name": "P", "props": { "className": "mx-auto mt-3 max-w-xl text-base leading-7 text-gray-600 dark:text-gray-300" }, "text": "$t:jobfit.landing.cta_description" },
+                  {
+                    "type": "basic",
+                    "name": "Button",
+                    "props": { "className": "mt-7 inline-flex items-center gap-2 bg-gray-950 px-5 py-3 text-sm font-semibold text-white hover:bg-gray-800 dark:bg-white dark:text-gray-950 cursor-pointer" },
+                    "actions": [{ "type": "click", "handler": "navigate", "params": { "path": "/jobfit/profile" } }],
+                    "children": [
+                      { "type": "basic", "name": "Span", "text": "$t:jobfit.landing.start_profile" },
+                      { "type": "basic", "name": "Icon", "props": { "name": "arrow-right", "className": "text-base" } }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

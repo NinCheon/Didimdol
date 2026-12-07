@@ -1,0 +1,18 @@
+{
+  "comment": "디딤돌은 쇼핑을 쓰지 않아 마이페이지 프로필의 마일리지 카드를 숨긴다 (이커머스 원본 조각을 템플릿 오버라이드로 대체). 쇼핑을 다시 쓰려면 이 파일을 지우고 template:update 를 실행한다.",
+  "target_layout": "mypage/profile",
+  "injections": [
+    {
+      "target_id": "mypage_tab_content",
+      "position": "append_child",
+      "components": [
+        {
+          "id": "ext_my_mileage_card",
+          "type": "basic",
+          "name": "Div",
+          "if": "{{false}}"
+        }
+      ]
+    }
+  ]
+}

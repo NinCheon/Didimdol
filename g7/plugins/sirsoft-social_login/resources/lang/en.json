@@ -1,0 +1,64 @@
+{
+    "editor": {
+        "data_source": {
+            "socialAccounts": "Social login links",
+            "socialStatus": "Social login status"
+        }
+    },
+    "provider": {
+        "kakao": "Kakao",
+        "google": "Google"
+    },
+    "buttons": {
+        "divider_login": "or sign in with",
+        "kakao_login": "Login with Kakao",
+        "google_login": "Continue with Google",
+        "kakao_signup": "Start with Kakao",
+        "google_signup": "Sign up with Google"
+    },
+    "mypage": {
+        "title": "Social login",
+        "description": "Link a Kakao or Google account to sign in with it too.",
+        "linked": "Linked",
+        "not_linked": "Not linked",
+        "link": "Link",
+        "unlink": "Unlink",
+        "unlinked": "Unlinked.",
+        "last_method_note": "Accounts created with social login can't remove the last link until a password is set. Use Forgot Password to set one."
+    },
+    "settings": {
+        "title": "Social Login Settings",
+        "description": "Turn Kakao and Google login on or off and manage keys.",
+        "env_note": "Enter the Client ID and Secret here or put them in the server .env (KAKAO_CLIENT_ID, etc.). Values here take precedence; empty fields fall back to .env.",
+        "section_kakao": "Kakao Login",
+        "section_google": "Google Login",
+        "enabled": "Enabled",
+        "enabled_hint": "When off, the button disappears from the login and sign-up screens.",
+        "client_id": "Client ID",
+        "client_id_hint": "Kakao: REST API key under Platform Keys · Google: OAuth client ID",
+        "client_secret": "Client Secret",
+        "client_secret_hint": "Stored encrypted.",
+        "redirect_uri": "Redirect URI",
+        "redirect_uri_hint": "Register this exact address in the provider console.",
+        "status": "Status",
+        "status_env": "Ready (.env)",
+        "status_settings": "Ready (this page)",
+        "status_missing": "No keys"
+    },
+    "errors": {
+        "disabled": "This social login is not available right now.",
+        "denied": "Social login was cancelled.",
+        "state_invalid": "The login request expired or is invalid. Please start again.",
+        "provider_error": "We couldn't reach the social login provider. Please try again later.",
+        "email_exists": "This email is already registered. Sign in with your existing account, then link social login from My Page.",
+        "already_linked": "This social account is already linked to another member.",
+        "provider_linked": "Another account from this service is already linked. Unlink it first and try again.",
+        "ticket_invalid": "Your login information expired. Please start again.",
+        "account_inactive": "This account can't sign in. Please contact the administrator.",
+        "account_locked": "This account is locked after too many attempts. Please try again later.",
+        "two_factor_required": "This site uses two-factor authentication. Please sign in with your email and password.",
+        "last_login_method": "This is your last way to sign in, so it can't be unlinked. Set a password with Forgot Password first.",
+        "email_verification": "Please verify your email before signing up. Request a code, confirm it, and try again.",
+        "not_linked": "No linked social account."
+    }
+}

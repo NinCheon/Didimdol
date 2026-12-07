@@ -1,0 +1,1572 @@
+{
+    "version": "1.0.0",
+    "layout_name": "didimdol/mentoring_detail",
+    "extends": "_user_base",
+    "permissions": [],
+    "data_sources": [
+        {
+            "id": "mpost",
+            "type": "api",
+            "endpoint": "/api/modules/sirsoft-board/boards/mentoring/posts/{{route.id}}",
+            "method": "GET",
+            "auto_fetch": true,
+            "auth_mode": "optional",
+            "refetchOnMount": true,
+            "errorHandling": {
+                "403": {
+                    "handler": "showErrorPage",
+                    "params": {
+                        "target": "content"
+                    }
+                },
+                "404": {
+                    "handler": "showErrorPage",
+                    "params": {
+                        "target": "content"
+                    }
+                }
+            }
+        },
+        {
+            "id": "mroom",
+            "type": "api",
+            "endpoint": "/api/modules/sirsoft-jobfit/mentoring/posts/{{route.id}}/room",
+            "method": "GET",
+            "auto_fetch": true,
+            "auth_mode": "required",
+            "if": "{{!!_global.currentUser?.uuid}}",
+            "refetchOnMount": true,
+            "errorHandling": {
+                "401": {
+                    "handler": "setState",
+                    "params": {
+                        "target": "local",
+                        "mroomError": ""
+                    }
+                },
+                "default": {
+                    "handler": "setState",
+                    "params": {
+                        "target": "local",
+                        "mroomError": "{{error.message}}"
+                    }
+                }
+            }
+        }
+    ],
+    "slots": {
+        "content": [
+            {
+                "type": "basic",
+                "name": "Div",
+                "props": {
+                    "className": "mx-auto flex w-full max-w-[1200px] flex-col gap-5 px-1 pb-6 pt-3 lg:gap-[30px] lg:px-0 lg:pb-[60px] lg:pt-9 lg:gap-[26px]",
+                    "data-testid": "didimdol-mentoring-detail"
+                },
+                "children": [
+                    {
+                        "type": "basic",
+                        "name": "Div",
+                        "props": {
+                            "className": "hidden flex-wrap items-center gap-2 text-[12px] leading-[1.65] tracking-[-0.4px] text-didim-muted dark:text-gray-400 lg:flex"
+                        },
+                        "children": [
+                            {
+                                "type": "basic",
+                                "name": "Button",
+                                "props": {
+                                    "className": "hover:text-didim-green cursor-pointer",
+                                    "type": "button"
+                                },
+                                "actions": [
+                                    {
+                                        "type": "click",
+                                        "handler": "navigate",
+                                        "params": {
+                                            "path": "/"
+                                        }
+                                    }
+                                ],
+                                "text": "$t:didimdol.nav.home"
+                            },
+                            {
+                                "type": "basic",
+                                "name": "Span",
+                                "props": {
+                                    "className": "text-didim-line"
+                                },
+                                "text": "/"
+                            },
+                            {
+                                "type": "basic",
+                                "name": "Button",
+                                "props": {
+                                    "className": "hover:text-didim-green cursor-pointer",
+                                    "type": "button"
+                                },
+                                "actions": [
+                                    {
+                                        "type": "click",
+                                        "handler": "navigate",
+                                        "params": {
+                                            "path": "/mentoring",
+                                            "mergeQuery": true,
+                                            "query": {}
+                                        }
+                                    }
+                                ],
+                                "text": "$t:didimdol.nav.mentoring"
+                            },
+                            {
+                                "type": "basic",
+                                "name": "Span",
+                                "props": {
+                                    "className": "text-didim-line"
+                                },
+                                "text": "/"
+                            },
+                            {
+                                "type": "basic",
+                                "name": "Span",
+                                "text": "$t:didimdol.mentoring.crumb_detail"
+                            }
+                        ]
+                    },
+                    {
+                        "type": "basic",
+                        "name": "Div",
+                        "props": {
+                            "className": "flex w-full flex-col gap-6 lg:flex-row lg:items-start lg:gap-8"
+                        },
+                        "children": [
+                            {
+                                "type": "basic",
+                                "name": "Div",
+                                "props": {
+                                    "className": "flex min-w-0 flex-1 flex-col gap-[22px] lg:gap-[26px]"
+                                },
+                                "children": [
+                                    {
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "props": {
+                                            "className": "flex w-full flex-col gap-4 rounded-[20px] border border-didim-line bg-white p-5 lg:gap-[18px] lg:p-7 dark:border-gray-700 dark:bg-gray-900",
+                                            "data-testid": "didimdol-mentoring-post"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "Div",
+                                                "props": {
+                                                    "className": "flex w-full items-start justify-between gap-3"
+                                                },
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "if": "{{!!mpost?.data?.category}}",
+                                                        "props": {
+                                                            "className": "rounded-full bg-didim-mint px-[11px] py-1 text-[12px] font-bold leading-[1.65] tracking-[-0.4px] text-didim-green dark:text-emerald-400 dark:bg-gray-800"
+                                                        },
+                                                        "text": "{{mpost?.data?.category ?? ''}}"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "if": "{{(mpost?.data?.comments_total ?? 0) === 0}}",
+                                                        "props": {
+                                                            "className": "rounded-full bg-didim-mint px-[11px] py-1 text-[12px] font-bold leading-[1.65] tracking-[-0.4px] text-didim-green dark:text-emerald-400 dark:bg-gray-800"
+                                                        },
+                                                        "text": "$t:didimdol.mentoring.status_waiting"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "if": "{{(mpost?.data?.comments_total ?? 0) > 0}}",
+                                                        "props": {
+                                                            "className": "rounded-full bg-didim-mint px-[11px] py-1 text-[12px] font-bold leading-[1.65] tracking-[-0.4px] text-didim-green dark:text-emerald-400 dark:bg-gray-800"
+                                                        },
+                                                        "text": "$t:didimdol.mentoring.status_done"
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "H1",
+                                                "props": {
+                                                    "className": "break-keep text-[22px] font-bold leading-[1.5] tracking-[-0.3px] text-didim-ink dark:text-white lg:text-[29px] lg:leading-[1.65] lg:tracking-[-0.4px]"
+                                                },
+                                                "text": "{{mpost?.data?.title ?? ''}}"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Div",
+                                                "props": {
+                                                    "className": "flex gap-3 leading-[1.65] tracking-[-0.4px]"
+                                                },
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "props": {
+                                                            "className": "text-[14px] font-bold text-didim-ink dark:text-white"
+                                                        },
+                                                        "text": "{{mpost?.data?.author?.name ?? ''}}"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "props": {
+                                                            "className": "text-[12px] text-didim-muted dark:text-gray-400"
+                                                        },
+                                                        "text": "{{(mpost?.data?.created_at ?? '').slice(5, 16).replace('-', '.').replace(' ', ' · ')}}"
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Div",
+                                                "props": {
+                                                    "className": "h-px w-full bg-didim-line dark:bg-gray-700"
+                                                }
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Div",
+                                                "if": "{{!!mpost?.data?.is_secret && mpost?.data?.content == null}}",
+                                                "props": {
+                                                    "className": "flex w-full items-start gap-2.5 rounded-[14px] bg-didim-mist p-4 dark:bg-gray-800",
+                                                    "data-testid": "didimdol-mentoring-secret-locked"
+                                                },
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Img",
+                                                        "props": {
+                                                            "className": "mt-0.5 size-[18px] shrink-0",
+                                                            "src": "/api/templates/assets/sirsoft-basic?file=images/didimdol/icon-shield-check.svg",
+                                                            "alt": ""
+                                                        }
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "P",
+                                                        "props": {
+                                                            "className": "flex-1 break-keep text-[14px] leading-[1.65] text-didim-ink dark:text-white"
+                                                        },
+                                                        "text": "$t:didimdol.mentoring.secret_locked"
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "P",
+                                                "if": "{{(mpost?.data?.content_mode ?? 'text') !== 'html'}}",
+                                                "props": {
+                                                    "className": "whitespace-pre-wrap break-words text-[14px] leading-[1.65] tracking-[-0.4px] text-didim-ink dark:text-white lg:text-[15px]"
+                                                },
+                                                "text": "{{mpost?.data?.content ?? ''}}"
+                                            },
+                                            {
+                                                "type": "composite",
+                                                "name": "HtmlContent",
+                                                "if": "{{(mpost?.data?.content_mode ?? 'text') === 'html'}}",
+                                                "props": {
+                                                    "className": "text-[15px] leading-[1.65] tracking-[-0.4px] text-didim-ink dark:text-white [&_p]:mb-3 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5",
+                                                    "content": "{{mpost?.data?.content ?? ''}}",
+                                                    "isHtml": true
+                                                }
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "props": {
+                                            "className": "relative flex w-full flex-col gap-4 overflow-hidden rounded-[22px] bg-gradient-to-br from-[#2f7a59] via-[#24563f] to-[#3b3557] p-6 text-white shadow-md lg:gap-5 lg:p-8",
+                                            "data-testid": "didimdol-room-card"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "Div",
+                                                "props": {
+                                                    "className": "flex flex-wrap items-center gap-3"
+                                                },
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Div",
+                                                        "props": {
+                                                            "className": "flex size-11 items-center justify-center rounded-full bg-white/15 text-[20px]"
+                                                        },
+                                                        "children": [
+                                                            {"type": "basic", "name": "Icon", "props": {"name": "fa-couch", "aria-hidden": "true"}}
+                                                        ]
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Div",
+                                                        "props": {
+                                                            "className": "flex min-w-0 flex-1 flex-col"
+                                                        },
+                                                        "children": [
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "props": {
+                                                                    "className": "text-[12px] font-bold uppercase tracking-[0.08em] text-white/70"
+                                                                },
+                                                                "text": "$t:didimdol.room.eyebrow"
+                                                            },
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "H2",
+                                                                "props": {
+                                                                    "className": "text-[20px] font-bold leading-[1.4] lg:text-[24px]"
+                                                                },
+                                                                "text": "$t:didimdol.room.title"
+                                                            }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Div",
+                                                        "props": {
+                                                            "className": "flex items-center"
+                                                        },
+                                                        "children": [
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "if": "{{mroom?.data?.status === 'confirmed'}}",
+                                                                "props": {
+                                                                    "className": "rounded-full bg-white px-3 py-0.5 text-[12px] font-bold text-[#24563f]",
+                                                                    "data-testid": "didimdol-room-status"
+                                                                },
+                                                                "text": "$t:didimdol.room.status_confirmed"
+                                                            },
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "if": "{{mroom?.data?.status === 'scheduling'}}",
+                                                                "props": {
+                                                                    "className": "rounded-full bg-white/20 px-3 py-0.5 text-[12px] font-bold text-white",
+                                                                    "data-testid": "didimdol-room-status"
+                                                                },
+                                                                "text": "$t:didimdol.room.status_scheduling"
+                                                            }
+                                                        ]
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Div",
+                                                "props": {
+                                                    "className": "flex flex-col",
+                                                    "data-testid": "didimdol-room-desc"
+                                                },
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "P",
+                                                        "if": "{{!_global.currentUser?.uuid}}",
+                                                        "props": {
+                                                            "className": "break-keep text-[14px] leading-[1.65] text-white/90 lg:text-[15px]"
+                                                        },
+                                                        "text": "$t:didimdol.room.desc_guest"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "P",
+                                                        "if": "{{!!_global.currentUser?.uuid && !mroom?.data && !!_local.mroomError}}",
+                                                        "props": {
+                                                            "className": "break-keep text-[14px] leading-[1.65] text-white/90 lg:text-[15px]"
+                                                        },
+                                                        "text": "{{_local.mroomError ?? ''}}"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "P",
+                                                        "if": "{{mroom?.data?.role === 'visitor'}}",
+                                                        "props": {
+                                                            "className": "break-keep text-[14px] leading-[1.65] text-white/90 lg:text-[15px]"
+                                                        },
+                                                        "text": "$t:didimdol.room.desc_visitor"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "P",
+                                                        "if": "{{!!mroom?.data && mroom?.data.role !== 'visitor' && mroom?.data.status === 'scheduling'}}",
+                                                        "props": {
+                                                            "className": "break-keep text-[14px] leading-[1.65] text-white/90 lg:text-[15px]"
+                                                        },
+                                                        "text": "$t:didimdol.room.desc_scheduling"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "P",
+                                                        "if": "{{!!mroom?.data && mroom?.data.role !== 'visitor' && mroom?.data.status === 'confirmed'}}",
+                                                        "props": {
+                                                            "className": "break-keep text-[14px] leading-[1.65] text-white/90 lg:text-[15px]",
+                                                            "data-testid": "didimdol-room-schedule-line"
+                                                        },
+                                                        "text": "$t:didimdol.room.desc_confirmed|time={{mroom?.data?.scheduled_label ?? ''}}|mentor={{mroom?.data?.mentor_name ?? ''}}"
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Div",
+                                                "props": {
+                                                    "className": "flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4"
+                                                },
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Button",
+                                                        "if": "{{!!mroom?.data?.is_participant}}",
+                                                        "props": {
+                                                            "type": "button",
+                                                            "className": "flex min-h-[56px] w-full items-center justify-center gap-2.5 rounded-[14px] bg-white px-6 py-3 text-[17px] font-bold text-[#24563f] shadow-lg transition hover:bg-[#f2fbf6] disabled:cursor-not-allowed disabled:bg-white/40 disabled:text-white disabled:shadow-none cursor-pointer sm:w-auto sm:min-w-[260px] lg:text-[18px]",
+                                                            "disabled": "{{!mroom?.data?.can_enter}}",
+                                                            "data-testid": "didimdol-room-enter"
+                                                        },
+                                                        "children": [
+                                                            {"type": "basic", "name": "Icon", "props": {"name": "fa-door-open", "aria-hidden": "true"}},
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "text": "$t:didimdol.room.enter"
+                                                            }
+                                                        ],
+                                                        "actions": [
+                                                            {
+                                                                "type": "click",
+                                                                "handler": "navigate",
+                                                                "comment": "audit:allow layout-list-context-navigate-merge-query 미팅룸은 목록 클러스터 밖의 별도 화면이라 목록 상태를 싣지 않는다",
+                                                                "params": {
+                                                                    "path": "/mentoring/{{route.id}}/room"
+                                                                }
+                                                            }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Div",
+                                                        "props": {
+                                                            "className": "flex flex-col",
+                                                            "data-testid": "didimdol-room-enter-hint"
+                                                        },
+                                                        "children": [
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "if": "{{mroom?.data?.is_participant && mroom?.data?.window === 'open'}}",
+                                                                "props": {
+                                                                    "className": "break-keep text-[13px] text-white/85"
+                                                                },
+                                                                "text": "$t:didimdol.room.hint_open"
+                                                            },
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "if": "{{mroom?.data?.is_participant && mroom?.data?.window === 'before'}}",
+                                                                "props": {
+                                                                    "className": "break-keep text-[13px] text-white/85"
+                                                                },
+                                                                "text": "$t:didimdol.room.hint_before|time={{mroom?.data?.opens_label ?? ''}}"
+                                                            },
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "if": "{{mroom?.data?.is_participant && mroom?.data?.window === 'ended'}}",
+                                                                "props": {
+                                                                    "className": "break-keep text-[13px] text-white/85"
+                                                                },
+                                                                "text": "$t:didimdol.room.hint_ended"
+                                                            },
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "if": "{{mroom?.data?.is_participant && mroom?.data?.window === 'not_scheduled'}}",
+                                                                "props": {
+                                                                    "className": "break-keep text-[13px] text-white/85"
+                                                                },
+                                                                "text": "$t:didimdol.room.hint_not_scheduled"
+                                                            }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Button",
+                                                        "if": "{{!_global.currentUser?.uuid}}",
+                                                        "props": {
+                                                            "type": "button",
+                                                            "className": "flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[12px] bg-white px-5 py-2.5 text-[15px] font-bold text-[#24563f] hover:bg-[#f2fbf6] cursor-pointer sm:w-auto",
+                                                            "data-testid": "didimdol-room-login"
+                                                        },
+                                                        "text": "$t:didimdol.room.login",
+                                                        "actions": [
+                                                            {
+                                                                "type": "click",
+                                                                "handler": "redirectToLoginWithReturn"
+                                                            }
+                                                        ]
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Button",
+                                                "if": "{{!!mroom?.data?.can_cancel}}",
+                                                "props": {
+                                                    "type": "button",
+                                                    "className": "self-start text-[13px] text-white/80 underline-offset-2 hover:underline cursor-pointer",
+                                                    "data-testid": "didimdol-room-cancel"
+                                                },
+                                                "text": "$t:didimdol.room.cancel",
+                                                "actions": [
+                                                    {
+                                                        "type": "click",
+                                                        "handler": "apiCall",
+                                                        "auth_required": true,
+                                                        "target": "/api/modules/sirsoft-jobfit/mentoring/posts/{{route.id}}/room/cancel",
+                                                        "params": {
+                                                            "method": "POST"
+                                                        },
+                                                        "onSuccess": [
+                                                            {
+                                                                "handler": "refetchDataSource",
+                                                                "params": {
+                                                                    "dataSourceId": "mroom"
+                                                                }
+                                                            },
+                                                            {
+                                                                "handler": "toast",
+                                                                "params": {
+                                                                    "type": "success",
+                                                                    "message": "{{response.message}}"
+                                                                }
+                                                            }
+                                                        ],
+                                                        "onError": [
+                                                            {
+                                                                "handler": "toast",
+                                                                "params": {
+                                                                    "type": "error",
+                                                                    "message": "{{error.message}}"
+                                                                }
+                                                            }
+                                                        ]
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Div",
+                                                "props": {
+                                                    "className": "flex flex-wrap items-center gap-x-4 gap-y-1 text-[12px] text-white/70"
+                                                },
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "children": [
+                                                            {"type": "basic", "name": "Icon", "props": {"name": "fa-lock", "aria-hidden": "true"}},
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "props": {
+                                                                    "className": "ml-1.5"
+                                                                },
+                                                                "text": "$t:didimdol.room.feature_private"
+                                                            }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "children": [
+                                                            {"type": "basic", "name": "Icon", "props": {"name": "fa-comments", "aria-hidden": "true"}},
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "props": {
+                                                                    "className": "ml-1.5"
+                                                                },
+                                                                "text": "$t:didimdol.room.feature_chat"
+                                                            }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "children": [
+                                                            {"type": "basic", "name": "Icon", "props": {"name": "fa-music", "aria-hidden": "true"}},
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "props": {
+                                                                    "className": "ml-1.5"
+                                                                },
+                                                                "text": "$t:didimdol.room.feature_piano"
+                                                            }
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        ],
+                                        "comment": "멘토링 미팅룸 — 질문 글에서 정한 시간에 멘티·멘토가 들어가는 1:1 미팅룸 (sirsoft-jobfit 멘토링 API). 입장 버튼은 참여자에게 늘 보이고, 열린 시간에만 눌린다"
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "if": "{{!!mroom?.data && mroom?.data.role !== 'visitor'}}",
+                                        "props": {
+                                            "className": "flex w-full flex-col gap-3 rounded-[18px] bg-didim-mist p-4 lg:p-5 dark:bg-gray-800",
+                                            "data-testid": "didimdol-room-schedule"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "Div",
+                                                "props": {
+                                                    "className": "flex flex-col gap-0.5"
+                                                },
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "H3",
+                                                        "props": {
+                                                            "className": "text-[17px] font-bold text-didim-ink dark:text-white"
+                                                        },
+                                                        "text": "$t:didimdol.room.schedule_title"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "if": "{{mroom?.data?.role === 'mentor'}}",
+                                                        "props": {
+                                                            "className": "text-[13px] text-didim-muted dark:text-gray-400 break-keep"
+                                                        },
+                                                        "text": "$t:didimdol.room.schedule_desc_mentor"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "if": "{{mroom?.data?.role === 'mentee'}}",
+                                                        "props": {
+                                                            "className": "text-[13px] text-didim-muted dark:text-gray-400 break-keep"
+                                                        },
+                                                        "text": "$t:didimdol.room.schedule_desc_mentee"
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Div",
+                                                "props": {
+                                                    "className": "{{slot.status === 'accepted' ? 'border-didim-green bg-didim-mint dark:bg-emerald-900/30' : (slot.status === 'proposed' ? 'border-didim-line bg-white dark:bg-gray-900' : 'border-didim-line bg-didim-mist opacity-60 dark:bg-gray-800')}} flex w-full flex-col gap-2 rounded-[12px] border p-4 sm:flex-row sm:items-center sm:justify-between dark:border-gray-700",
+                                                    "data-testid": "didimdol-room-slot"
+                                                },
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Div",
+                                                        "props": {
+                                                            "className": "flex min-w-0 flex-col"
+                                                        },
+                                                        "children": [
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "props": {
+                                                                    "className": "text-[15px] font-bold text-didim-ink dark:text-white"
+                                                                },
+                                                                "text": "{{slot.label}}"
+                                                            },
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Div",
+                                                                "props": {
+                                                                    "className": "flex flex-wrap items-center gap-x-1.5 text-[12px] text-didim-muted dark:text-gray-400"
+                                                                },
+                                                                "children": [
+                                                                    {
+                                                                        "type": "basic",
+                                                                        "name": "Span",
+                                                                        "if": "{{slot.proposer_role === 'mentor'}}",
+                                                                        "text": "$t:didimdol.room.by_mentor|name={{slot.proposer_name}}"
+                                                                    },
+                                                                    {
+                                                                        "type": "basic",
+                                                                        "name": "Span",
+                                                                        "if": "{{slot.proposer_role === 'mentee'}}",
+                                                                        "text": "$t:didimdol.room.by_mentee|name={{slot.proposer_name}}"
+                                                                    },
+                                                                    {
+                                                                        "type": "basic",
+                                                                        "name": "Span",
+                                                                        "text": "·"
+                                                                    },
+                                                                    {
+                                                                        "type": "basic",
+                                                                        "name": "Span",
+                                                                        "text": "{{$t('didimdol.room.slot_status.' + slot.status)}}"
+                                                                    },
+                                                                    {
+                                                                        "type": "basic",
+                                                                        "name": "Span",
+                                                                        "if": "{{slot.past && slot.status === 'proposed'}}",
+                                                                        "text": "$t:didimdol.room.slot_past"
+                                                                    }
+                                                                ]
+                                                            }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Div",
+                                                        "props": {
+                                                            "className": "flex flex-wrap items-center gap-2"
+                                                        },
+                                                        "children": [
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Button",
+                                                                "if": "{{!!slot.can_accept}}",
+                                                                "props": {
+                                                                    "type": "button",
+                                                                    "className": "rounded-full bg-didim-green px-3 py-1 text-[12px] font-bold text-white hover:bg-[#006b4e] cursor-pointer",
+                                                                    "data-testid": "didimdol-room-slot-accept"
+                                                                },
+                                                                "text": "$t:didimdol.room.accept",
+                                                                "actions": [
+                                                                    {
+                                                                        "type": "click",
+                                                                        "handler": "apiCall",
+                                                                        "auth_required": true,
+                                                                        "target": "/api/modules/sirsoft-jobfit/mentoring/posts/{{route.id}}/room/slots/{{slot.id}}/accept",
+                                                                        "params": {
+                                                                            "method": "POST"
+                                                                        },
+                                                                        "onSuccess": [
+                                                                            {
+                                                                                "handler": "refetchDataSource",
+                                                                                "params": {
+                                                                                    "dataSourceId": "mroom"
+                                                                                }
+                                                                            },
+                                                                            {
+                                                                                "handler": "toast",
+                                                                                "params": {
+                                                                                    "type": "success",
+                                                                                    "message": "{{response.message}}"
+                                                                                }
+                                                                            }
+                                                                        ],
+                                                                        "onError": [
+                                                                            {
+                                                                                "handler": "toast",
+                                                                                "params": {
+                                                                                    "type": "error",
+                                                                                    "message": "{{error.message}}"
+                                                                                }
+                                                                            }
+                                                                        ]
+                                                                    }
+                                                                ]
+                                                            },
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Button",
+                                                                "if": "{{!!slot.can_decline}}",
+                                                                "props": {
+                                                                    "type": "button",
+                                                                    "className": "rounded-full border border-didim-line px-3 py-1 text-[12px] text-didim-muted hover:text-didim-green cursor-pointer dark:border-gray-600 dark:text-gray-300",
+                                                                    "data-testid": "didimdol-room-slot-decline"
+                                                                },
+                                                                "text": "$t:didimdol.room.decline",
+                                                                "actions": [
+                                                                    {
+                                                                        "type": "click",
+                                                                        "handler": "apiCall",
+                                                                        "auth_required": true,
+                                                                        "target": "/api/modules/sirsoft-jobfit/mentoring/posts/{{route.id}}/room/slots/{{slot.id}}/decline",
+                                                                        "params": {
+                                                                            "method": "POST"
+                                                                        },
+                                                                        "onSuccess": [
+                                                                            {
+                                                                                "handler": "refetchDataSource",
+                                                                                "params": {
+                                                                                    "dataSourceId": "mroom"
+                                                                                }
+                                                                            },
+                                                                            {
+                                                                                "handler": "toast",
+                                                                                "params": {
+                                                                                    "type": "success",
+                                                                                    "message": "{{response.message}}"
+                                                                                }
+                                                                            }
+                                                                        ],
+                                                                        "onError": [
+                                                                            {
+                                                                                "handler": "toast",
+                                                                                "params": {
+                                                                                    "type": "error",
+                                                                                    "message": "{{error.message}}"
+                                                                                }
+                                                                            }
+                                                                        ]
+                                                                    }
+                                                                ]
+                                                            },
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Button",
+                                                                "if": "{{!!slot.can_withdraw}}",
+                                                                "props": {
+                                                                    "type": "button",
+                                                                    "className": "rounded-full border border-didim-line px-3 py-1 text-[12px] text-didim-muted hover:text-didim-green cursor-pointer dark:border-gray-600 dark:text-gray-300",
+                                                                    "data-testid": "didimdol-room-slot-withdraw"
+                                                                },
+                                                                "text": "$t:didimdol.room.withdraw",
+                                                                "actions": [
+                                                                    {
+                                                                        "type": "click",
+                                                                        "handler": "apiCall",
+                                                                        "auth_required": true,
+                                                                        "target": "/api/modules/sirsoft-jobfit/mentoring/posts/{{route.id}}/room/slots/{{slot.id}}/decline",
+                                                                        "params": {
+                                                                            "method": "POST"
+                                                                        },
+                                                                        "onSuccess": [
+                                                                            {
+                                                                                "handler": "refetchDataSource",
+                                                                                "params": {
+                                                                                    "dataSourceId": "mroom"
+                                                                                }
+                                                                            },
+                                                                            {
+                                                                                "handler": "toast",
+                                                                                "params": {
+                                                                                    "type": "success",
+                                                                                    "message": "{{response.message}}"
+                                                                                }
+                                                                            }
+                                                                        ],
+                                                                        "onError": [
+                                                                            {
+                                                                                "handler": "toast",
+                                                                                "params": {
+                                                                                    "type": "error",
+                                                                                    "message": "{{error.message}}"
+                                                                                }
+                                                                            }
+                                                                        ]
+                                                                    }
+                                                                ]
+                                                            }
+                                                        ]
+                                                    }
+                                                ],
+                                                "iteration": {
+                                                    "source": "{{mroom?.data?.slots ?? []}}",
+                                                    "item_var": "slot",
+                                                    "index_var": "slotIndex"
+                                                }
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "P",
+                                                "if": "{{(mroom?.data?.slots ?? []).length === 0}}",
+                                                "props": {
+                                                    "className": "rounded-[12px] bg-white p-4 text-center text-[13px] text-didim-muted dark:bg-gray-900 dark:text-gray-400",
+                                                    "data-testid": "didimdol-room-slots-empty"
+                                                },
+                                                "text": "$t:didimdol.room.slots_empty"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Div",
+                                                "if": "{{!!mroom?.data?.can_propose}}",
+                                                "props": {
+                                                    "className": "flex w-full flex-col gap-2 rounded-[12px] border border-dashed border-didim-line bg-white p-4 dark:border-gray-700 dark:bg-gray-900",
+                                                    "data-testid": "didimdol-room-propose"
+                                                },
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Label",
+                                                        "props": {
+                                                            "className": "text-[13px] font-bold text-didim-ink dark:text-white",
+                                                            "htmlFor": "didimdol-room-time"
+                                                        },
+                                                        "text": "$t:didimdol.room.propose_label"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Div",
+                                                        "props": {
+                                                            "className": "flex w-full flex-col gap-2 sm:flex-row"
+                                                        },
+                                                        "children": [
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Input",
+                                                                "props": {
+                                                                    "id": "didimdol-room-time",
+                                                                    "type": "datetime-local",
+                                                                    "step": 600,
+                                                                    "className": "min-h-[44px] flex-1 rounded-[10px] border border-didim-line bg-white px-3 text-[14px] text-didim-ink focus:border-didim-green focus:outline-none dark:border-gray-600 dark:bg-gray-800 dark:text-white",
+                                                                    "value": "{{_local.slotTime ?? ''}}",
+                                                                    "data-testid": "didimdol-room-time"
+                                                                },
+                                                                "actions": [
+                                                                    {
+                                                                        "type": "change",
+                                                                        "handler": "setState",
+                                                                        "params": {
+                                                                            "target": "local",
+                                                                            "slotTime": "{{$event.target.value}}"
+                                                                        }
+                                                                    }
+                                                                ]
+                                                            },
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Button",
+                                                                "props": {
+                                                                    "type": "button",
+                                                                    "className": "min-h-[44px] rounded-[10px] bg-didim-green px-5 text-[14px] font-bold text-white hover:bg-[#006b4e] disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer",
+                                                                    "disabled": "{{!_local.slotTime}}",
+                                                                    "data-testid": "didimdol-room-propose-submit"
+                                                                },
+                                                                "text": "$t:didimdol.room.propose",
+                                                                "actions": [
+                                                                    {
+                                                                        "type": "click",
+                                                                        "handler": "apiCall",
+                                                                        "auth_required": true,
+                                                                        "target": "/api/modules/sirsoft-jobfit/mentoring/posts/{{route.id}}/room/slots",
+                                                                        "params": {
+                                                                            "method": "POST",
+                                                                            "body": {
+                                                                                "starts_at": "{{_local.slotTime}}"
+                                                                            }
+                                                                        },
+                                                                        "onSuccess": [
+                                                                            {
+                                                                                "handler": "setState",
+                                                                                "params": {
+                                                                                    "target": "local",
+                                                                                    "slotTime": ""
+                                                                                }
+                                                                            },
+                                                                            {
+                                                                                "handler": "refetchDataSource",
+                                                                                "params": {
+                                                                                    "dataSourceId": "mroom"
+                                                                                }
+                                                                            },
+                                                                            {
+                                                                                "handler": "toast",
+                                                                                "params": {
+                                                                                    "type": "success",
+                                                                                    "message": "{{response.message}}"
+                                                                                }
+                                                                            }
+                                                                        ],
+                                                                        "onError": [
+                                                                            {
+                                                                                "handler": "toast",
+                                                                                "params": {
+                                                                                    "type": "error",
+                                                                                    "message": "{{error.errors?.starts_at?.[0] ?? error.message}}"
+                                                                                }
+                                                                            }
+                                                                        ]
+                                                                    }
+                                                                ]
+                                                            }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "props": {
+                                                            "className": "text-[12px] text-didim-muted dark:text-gray-400 break-keep"
+                                                        },
+                                                        "text": "$t:didimdol.room.propose_hint"
+                                                    }
+                                                ]
+                                            }
+                                        ],
+                                        "comment": "일정 조율 — 멘티·멘토가 시간을 제안하고 수락한다. 멘티가 낸 제안은 멘토 누구나 수락할 수 있다"
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "props": {
+                                            "className": "flex w-full items-center justify-between leading-[1.65] tracking-[-0.4px]"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "H2",
+                                                "props": {
+                                                    "className": "text-[19px] font-bold text-didim-ink dark:text-white lg:text-[23px]"
+                                                },
+                                                "text": "$t:didimdol.mentoring.comments_count|count={{mpost?.data?.comments_total ?? 0}}"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "props": {
+                                                    "className": "text-[13px] text-didim-muted dark:text-gray-400"
+                                                },
+                                                "text": "$t:didimdol.mentoring.comments_order"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "if": "{{(mpost?.data?.comments ?? []).length > 0}}",
+                                        "props": {
+                                            "className": "flex w-full flex-col gap-4 rounded-[18px] bg-didim-mist p-3 lg:p-[18px] dark:bg-gray-800",
+                                            "data-testid": "didimdol-comments"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "Div",
+                                                "iteration": {
+                                                    "source": "{{(mpost?.data?.comments ?? [])}}",
+                                                    "item_var": "c",
+                                                    "index_var": "ci"
+                                                },
+                                                "props": {
+                                                    "className": "flex w-full items-start gap-[15px]",
+                                                    "style": {
+                                                        "paddingLeft": "{{Math.min(c.depth ?? 0, 2) * 2}}rem"
+                                                    }
+                                                },
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Img",
+                                                        "props": {
+                                                            "className": "mt-6 size-5 shrink-0",
+                                                            "src": "/api/templates/assets/sirsoft-basic?file=images/didimdol/icon-corner-down-right.svg",
+                                                            "alt": ""
+                                                        },
+                                                        "if": "{{(c.depth ?? 0) > 0}}"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Div",
+                                                        "props": {
+                                                            "className": "flex min-w-0 flex-1 flex-col gap-4 rounded-[14px] border border-didim-line bg-white p-5 lg:p-6 dark:border-gray-700 dark:bg-gray-900"
+                                                        },
+                                                        "children": [
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Div",
+                                                                "props": {
+                                                                    "className": "flex w-full flex-wrap items-center gap-2.5"
+                                                                },
+                                                                "children": [
+                                                                    {
+                                                                        "type": "basic",
+                                                                        "name": "Span",
+                                                                        "props": {
+                                                                            "className": "flex size-9 items-center justify-center rounded-full bg-didim-mint dark:bg-gray-800"
+                                                                        },
+                                                                        "children": [
+                                                                            {
+                                                                                "type": "basic",
+                                                                                "name": "Img",
+                                                                                "props": {
+                                                                                    "className": "size-[18px]",
+                                                                                    "src": "/api/templates/assets/sirsoft-basic?file=images/didimdol/icon-sprout.svg",
+                                                                                    "alt": ""
+                                                                                },
+                                                                                "if": "{{c.author?.uuid === mpost?.data?.author?.uuid}}"
+                                                                            },
+                                                                            {
+                                                                                "type": "basic",
+                                                                                "name": "Img",
+                                                                                "props": {
+                                                                                    "className": "size-[18px]",
+                                                                                    "src": "/api/templates/assets/sirsoft-basic?file=images/didimdol/icon-leaf-xs.svg",
+                                                                                    "alt": ""
+                                                                                },
+                                                                                "if": "{{c.author?.uuid !== mpost?.data?.author?.uuid}}"
+                                                                            }
+                                                                        ]
+                                                                    },
+                                                                    {
+                                                                        "type": "basic",
+                                                                        "name": "Span",
+                                                                        "props": {
+                                                                            "className": "text-[15px] font-bold leading-[1.65] tracking-[-0.4px] text-didim-ink dark:text-white"
+                                                                        },
+                                                                        "text": "{{c.author?.name ?? ''}}"
+                                                                    },
+                                                                    {
+                                                                        "type": "basic",
+                                                                        "name": "Span",
+                                                                        "if": "{{c.author?.uuid === mpost?.data?.author?.uuid}}",
+                                                                        "props": {
+                                                                            "className": "rounded-full bg-didim-mint px-[11px] py-1 text-[12px] font-bold leading-[1.65] tracking-[-0.4px] text-didim-green dark:text-emerald-400 dark:bg-gray-800"
+                                                                        },
+                                                                        "text": "$t:didimdol.mentoring.badge_author"
+                                                                    },
+                                                                    {
+                                                                        "type": "basic",
+                                                                        "name": "Span",
+                                                                        "props": {
+                                                                            "className": "text-[12px] leading-[1.65] tracking-[-0.4px] text-didim-muted dark:text-gray-400"
+                                                                        },
+                                                                        "text": "{{(c.created_at ?? '').slice(5, 16).replace('-', '.').replace(' ', ' · ')}}"
+                                                                    }
+                                                                ]
+                                                            },
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "P",
+                                                                "if": "{{c.status === 'published'}}",
+                                                                "props": {
+                                                                    "className": "whitespace-pre-wrap break-words text-[14px] leading-[1.65] tracking-[-0.4px] text-didim-ink dark:text-white lg:text-[15px]"
+                                                                },
+                                                                "text": "{{c.content ?? ''}}"
+                                                            },
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "P",
+                                                                "if": "{{c.status !== 'published'}}",
+                                                                "props": {
+                                                                    "className": "text-[14px] leading-[1.65] tracking-[-0.4px] text-didim-muted dark:text-gray-400"
+                                                                },
+                                                                "text": "$t:didimdol.mentoring.comment_hidden"
+                                                            },
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Button",
+                                                                "if": "{{mpost?.data?.abilities?.can_write_comments && c.status === 'published'}}",
+                                                                "props": {
+                                                                    "className": "self-start text-[13px] font-bold leading-[1.65] tracking-[-0.4px] text-didim-green dark:text-emerald-400 hover:underline cursor-pointer",
+                                                                    "type": "button"
+                                                                },
+                                                                "actions": [
+                                                                    {
+                                                                        "type": "click",
+                                                                        "handler": "setState",
+                                                                        "params": {
+                                                                            "target": "local",
+                                                                            "replyTo": "{{_local.replyTo === c.id ? null : c.id}}",
+                                                                            "replyContent": ""
+                                                                        }
+                                                                    }
+                                                                ],
+                                                                "text": "$t:didimdol.mentoring.reply"
+                                                            },
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Div",
+                                                                "if": "{{_local.replyTo === c.id}}",
+                                                                "props": {
+                                                                    "className": "flex w-full flex-col gap-2.5"
+                                                                },
+                                                                "children": [
+                                                                    {
+                                                                        "type": "basic",
+                                                                        "name": "Textarea",
+                                                                        "props": {
+                                                                            "className": "w-full resize-none rounded-[10px] border border-didim-line bg-white p-3 text-[14px] leading-[1.65] tracking-[-0.4px] text-didim-ink dark:text-white focus:border-didim-green focus:outline-none dark:border-gray-700 dark:bg-gray-900",
+                                                                            "name": "reply_content",
+                                                                            "rows": 3,
+                                                                            "maxLength": 1000,
+                                                                            "placeholder": "$t:didimdol.mentoring.reply_placeholder",
+                                                                            "value": "{{_local.replyContent ?? ''}}"
+                                                                        },
+                                                                        "actions": [
+                                                                            {
+                                                                                "type": "change",
+                                                                                "handler": "setState",
+                                                                                "params": {
+                                                                                    "target": "local",
+                                                                                    "replyContent": "{{$event.target.value}}"
+                                                                                }
+                                                                            }
+                                                                        ]
+                                                                    },
+                                                                    {
+                                                                        "type": "basic",
+                                                                        "name": "Div",
+                                                                        "props": {
+                                                                            "className": "flex justify-end gap-2"
+                                                                        },
+                                                                        "children": [
+                                                                            {
+                                                                                "type": "basic",
+                                                                                "name": "Button",
+                                                                                "props": {
+                                                                                    "className": "flex min-h-[46px] items-center justify-center rounded-[10px] border border-didim-line bg-white px-5 py-2.5 text-[15px] font-bold leading-[1.65] tracking-[-0.4px] text-didim-green dark:text-emerald-400 hover:bg-didim-mist dark:border-gray-700 dark:bg-gray-900 cursor-pointer",
+                                                                                    "type": "button"
+                                                                                },
+                                                                                "actions": [
+                                                                                    {
+                                                                                        "type": "click",
+                                                                                        "handler": "setState",
+                                                                                        "params": {
+                                                                                            "target": "local",
+                                                                                            "replyTo": null,
+                                                                                            "replyContent": ""
+                                                                                        }
+                                                                                    }
+                                                                                ],
+                                                                                "text": "$t:didimdol.mentoring.cancel"
+                                                                            },
+                                                                            {
+                                                                                "type": "basic",
+                                                                                "name": "Button",
+                                                                                "props": {
+                                                                                    "className": "flex min-h-[46px] items-center justify-center gap-2.5 rounded-[10px] border border-didim-green bg-didim-green px-5 py-2.5 text-[15px] font-bold leading-[1.65] tracking-[-0.4px] text-white hover:bg-[#006b4e] disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer",
+                                                                                    "type": "button",
+                                                                                    "disabled": "{{!(_local.replyContent ?? '').trim()}}"
+                                                                                },
+                                                                                "actions": [
+                                                                                    {
+                                                                                        "type": "click",
+                                                                                        "handler": "apiCall",
+                                                                                        "auth_required": true,
+                                                                                        "target": "/api/modules/sirsoft-board/boards/mentoring/posts/{{route.id}}/comments",
+                                                                                        "params": {
+                                                                                            "method": "POST",
+                                                                                            "body": {
+                                                                                                "content": "{{_local.replyContent}}",
+                                                                                                "parent_id": "{{c.id}}"
+                                                                                            }
+                                                                                        },
+                                                                                        "onSuccess": [
+                                                                                            {
+                                                                                                "handler": "setState",
+                                                                                                "params": {
+                                                                                                    "target": "local",
+                                                                                                    "replyTo": null,
+                                                                                                    "replyContent": ""
+                                                                                                }
+                                                                                            },
+                                                                                            {
+                                                                                                "handler": "refetchDataSource",
+                                                                                                "params": {
+                                                                                                    "dataSourceId": "mpost"
+                                                                                                }
+                                                                                            },
+                                                                                            {
+                                                                                                "handler": "toast",
+                                                                                                "params": {
+                                                                                                    "type": "success",
+                                                                                                    "message": "$t:didimdol.mentoring.comment_added"
+                                                                                                }
+                                                                                            }
+                                                                                        ],
+                                                                                        "onError": [
+                                                                                            {
+                                                                                                "handler": "toast",
+                                                                                                "params": {
+                                                                                                    "type": "error",
+                                                                                                    "message": "{{error.message}}"
+                                                                                                }
+                                                                                            }
+                                                                                        ]
+                                                                                    }
+                                                                                ],
+                                                                                "text": "$t:didimdol.mentoring.submit"
+                                                                            }
+                                                                        ]
+                                                                    }
+                                                                ]
+                                                            }
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "if": "{{!!mpost?.data && (mpost?.data?.comments ?? []).length === 0}}",
+                                        "props": {
+                                            "className": "w-full rounded-[18px] bg-didim-mist p-6 text-center text-[14px] leading-[1.65] tracking-[-0.4px] text-didim-muted dark:text-gray-400 dark:bg-gray-800"
+                                        },
+                                        "text": "$t:didimdol.mentoring.no_comments"
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "props": {
+                                            "className": "flex w-full flex-col gap-3"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "H2",
+                                                "props": {
+                                                    "className": "text-[18px] font-bold leading-[1.65] tracking-[-0.4px] text-didim-ink dark:text-white lg:text-[20px]"
+                                                },
+                                                "text": "$t:didimdol.mentoring.comment_title"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Div",
+                                                "if": "{{mpost?.data?.abilities?.can_write_comments}}",
+                                                "props": {
+                                                    "className": "flex w-full flex-col gap-4 rounded-[12px] border border-didim-line bg-white p-5 dark:border-gray-700 dark:bg-gray-900"
+                                                },
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Textarea",
+                                                        "props": {
+                                                            "className": "w-full resize-none border-0 bg-transparent p-0 text-[15px] leading-[1.65] tracking-[-0.4px] text-didim-ink dark:text-white placeholder:text-didim-muted focus:outline-none",
+                                                            "name": "comment_content",
+                                                            "rows": 3,
+                                                            "maxLength": 1000,
+                                                            "placeholder": "$t:didimdol.mentoring.comment_placeholder",
+                                                            "value": "{{_local.newComment ?? ''}}",
+                                                            "data-testid": "didimdol-comment-input"
+                                                        },
+                                                        "actions": [
+                                                            {
+                                                                "type": "change",
+                                                                "handler": "setState",
+                                                                "params": {
+                                                                    "target": "local",
+                                                                    "newComment": "{{$event.target.value}}"
+                                                                }
+                                                            }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Div",
+                                                        "props": {
+                                                            "className": "flex w-full items-center justify-between"
+                                                        },
+                                                        "children": [
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "props": {
+                                                                    "className": "text-[12px] leading-[1.65] tracking-[-0.4px] text-didim-muted dark:text-gray-400"
+                                                                },
+                                                                "text": "{{(_local.newComment ?? '').length + ' / 1,000'}}"
+                                                            },
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Button",
+                                                                "props": {
+                                                                    "className": "flex min-h-[46px] items-center justify-center gap-2.5 rounded-[10px] border border-didim-green bg-didim-green px-5 py-2.5 text-[15px] font-bold leading-[1.65] tracking-[-0.4px] text-white hover:bg-[#006b4e] disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer",
+                                                                    "type": "button",
+                                                                    "disabled": "{{!(_local.newComment ?? '').trim()}}",
+                                                                    "data-testid": "didimdol-comment-submit"
+                                                                },
+                                                                "actions": [
+                                                                    {
+                                                                        "type": "click",
+                                                                        "handler": "apiCall",
+                                                                        "auth_required": true,
+                                                                        "target": "/api/modules/sirsoft-board/boards/mentoring/posts/{{route.id}}/comments",
+                                                                        "params": {
+                                                                            "method": "POST",
+                                                                            "body": {
+                                                                                "content": "{{_local.newComment}}"
+                                                                            }
+                                                                        },
+                                                                        "onSuccess": [
+                                                                            {
+                                                                                "handler": "setState",
+                                                                                "params": {
+                                                                                    "target": "local",
+                                                                                    "newComment": ""
+                                                                                }
+                                                                            },
+                                                                            {
+                                                                                "handler": "refetchDataSource",
+                                                                                "params": {
+                                                                                    "dataSourceId": "mpost"
+                                                                                }
+                                                                            },
+                                                                            {
+                                                                                "handler": "toast",
+                                                                                "params": {
+                                                                                    "type": "success",
+                                                                                    "message": "$t:didimdol.mentoring.comment_added"
+                                                                                }
+                                                                            }
+                                                                        ],
+                                                                        "onError": [
+                                                                            {
+                                                                                "handler": "toast",
+                                                                                "params": {
+                                                                                    "type": "error",
+                                                                                    "message": "{{error.message}}"
+                                                                                }
+                                                                            }
+                                                                        ]
+                                                                    }
+                                                                ],
+                                                                "text": "$t:didimdol.mentoring.submit"
+                                                            }
+                                                        ]
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Div",
+                                                "if": "{{!!mpost?.data && !mpost?.data?.abilities?.can_write_comments}}",
+                                                "props": {
+                                                    "className": "flex w-full flex-col items-start gap-3 rounded-[12px] border border-dashed border-didim-line bg-white p-5 sm:flex-row sm:items-center sm:justify-between dark:border-gray-700 dark:bg-gray-900"
+                                                },
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "props": {
+                                                            "className": "text-[14px] leading-[1.65] tracking-[-0.4px] text-didim-muted dark:text-gray-400"
+                                                        },
+                                                        "text": "$t:didimdol.mentoring.login_to_comment"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Button",
+                                                        "props": {
+                                                            "className": "flex min-h-[46px] items-center justify-center gap-2.5 rounded-[10px] border border-didim-green bg-didim-green px-5 py-2.5 text-[15px] font-bold leading-[1.65] tracking-[-0.4px] text-white hover:bg-[#006b4e] disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer",
+                                                            "type": "button"
+                                                        },
+                                                        "actions": [
+                                                            {
+                                                                "type": "click",
+                                                                "handler": "redirectToLoginWithReturn"
+                                                            }
+                                                        ],
+                                                        "text": "$t:didimdol.nav.login"
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "basic",
+                                "name": "Div",
+                                "props": {
+                                    "className": "flex w-full flex-col gap-5 lg:w-[278px] lg:shrink-0"
+                                },
+                                "children": [
+                                    {
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "props": {
+                                            "className": "flex w-full flex-col gap-[18px] rounded-[20px] bg-didim-mint p-7 leading-[1.65] tracking-[-0.4px] dark:bg-gray-800"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "Img",
+                                                "props": {
+                                                    "className": "size-7",
+                                                    "src": "/api/templates/assets/sirsoft-basic?file=images/didimdol/icon-messages-lg.svg",
+                                                    "alt": ""
+                                                }
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "props": {
+                                                    "className": "break-keep text-[21px] font-bold text-didim-ink dark:text-white"
+                                                },
+                                                "text": "$t:didimdol.mentoring.aside_title"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "props": {
+                                                    "className": "text-[14px] text-didim-muted dark:text-gray-400"
+                                                },
+                                                "text": "$t:didimdol.mentoring.aside_desc"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Button",
+                                                "props": {
+                                                    "className": "self-start text-[13px] font-bold text-didim-green dark:text-emerald-400 hover:underline cursor-pointer",
+                                                    "type": "button"
+                                                },
+                                                "actions": [
+                                                    {
+                                                        "type": "click",
+                                                        "handler": "navigate",
+                                                        "params": {
+                                                            "path": "/mentoring",
+                                                            "mergeQuery": true,
+                                                            "query": {}
+                                                        }
+                                                    }
+                                                ],
+                                                "text": "$t:didimdol.mentoring.back_to_list"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "props": {
+                                            "className": "flex w-full flex-col gap-[18px] rounded-[20px] border border-didim-line bg-white p-7 leading-[1.65] tracking-[-0.4px] dark:border-gray-700 dark:bg-gray-900"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "props": {
+                                                    "className": "text-[15px] font-bold text-didim-ink dark:text-white"
+                                                },
+                                                "text": "$t:didimdol.mentoring.promise_title"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "props": {
+                                                    "className": "text-[13px] text-didim-muted dark:text-gray-400"
+                                                },
+                                                "text": "$t:didimdol.mentoring.promise1"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "props": {
+                                                    "className": "text-[13px] text-didim-muted dark:text-gray-400"
+                                                },
+                                                "text": "$t:didimdol.mentoring.promise2"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+}

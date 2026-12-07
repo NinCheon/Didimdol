@@ -1,0 +1,2044 @@
+{
+    "version": "1.0.0",
+    "layout_name": "didimdol/profile",
+    "extends": "_user_base",
+    "permissions": [],
+    "data_sources": [
+        {
+            "id": "profile",
+            "type": "api",
+            "endpoint": "/api/modules/sirsoft-jobfit/me/jobfit/profile",
+            "method": "GET",
+            "auto_fetch": true,
+            "auth_required": true,
+            "initLocal": "profileForm",
+            "errorHandling": {
+                "401": {
+                    "handler": "redirectToLoginWithReturn"
+                }
+            }
+        },
+        {
+            "id": "portfolio",
+            "type": "api",
+            "endpoint": "/api/modules/sirsoft-jobfit/me/jobfit/portfolio",
+            "method": "GET",
+            "auto_fetch": true,
+            "auth_required": true,
+            "errorHandling": {
+                "401": {
+                    "handler": "redirectToLoginWithReturn"
+                }
+            }
+        }
+    ],
+    "initLocal": {
+        "saving": false
+    },
+    "slots": {
+        "content": [
+            {
+                "type": "basic",
+                "name": "Div",
+                "props": {
+                    "className": "mx-auto flex w-full max-w-[1200px] flex-col gap-5 px-1 pb-6 pt-3 lg:gap-[30px] lg:px-0 lg:pb-[60px] lg:pt-9 ",
+                    "data-testid": "didimdol-profile"
+                },
+                "children": [
+                    {
+                        "type": "basic",
+                        "name": "Div",
+                        "props": {
+                            "className": "flex w-full flex-col gap-[7px] lg:gap-[9px]"
+                        },
+                        "children": [
+                            {
+                                "type": "basic",
+                                "name": "Div",
+                                "props": {
+                                    "className": "hidden flex-wrap items-center gap-2 text-[12px] leading-[1.65] tracking-[-0.4px] text-didim-muted dark:text-gray-400 lg:flex"
+                                },
+                                "children": [
+                                    {
+                                        "type": "basic",
+                                        "name": "Button",
+                                        "props": {
+                                            "className": "hover:text-didim-green cursor-pointer",
+                                            "type": "button"
+                                        },
+                                        "actions": [
+                                            {
+                                                "type": "click",
+                                                "handler": "navigate",
+                                                "params": {
+                                                    "path": "/"
+                                                }
+                                            }
+                                        ],
+                                        "text": "$t:didimdol.nav.home"
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Span",
+                                        "props": {
+                                            "className": "text-didim-line"
+                                        },
+                                        "text": "/"
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Button",
+                                        "props": {
+                                            "className": "hover:text-didim-green cursor-pointer",
+                                            "type": "button"
+                                        },
+                                        "actions": [
+                                            {
+                                                "type": "click",
+                                                "handler": "navigate",
+                                                "params": {
+                                                    "path": "/jobfit"
+                                                }
+                                            }
+                                        ],
+                                        "text": "$t:didimdol.nav.explore"
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Span",
+                                        "props": {
+                                            "className": "text-didim-line"
+                                        },
+                                        "text": "/"
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Span",
+                                        "text": "$t:didimdol.explore.profile_title"
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "basic",
+                                "name": "H1",
+                                "props": {
+                                    "className": "break-keep text-[24px] font-bold leading-[1.5] tracking-[-0.8px] text-didim-ink dark:text-white lg:text-[36px] lg:leading-[1.65] lg:tracking-[-0.4px]"
+                                },
+                                "text": "$t:didimdol.explore.edit_title"
+                            },
+                            {
+                                "type": "basic",
+                                "name": "P",
+                                "props": {
+                                    "className": "break-keep text-[13px] leading-[1.5] tracking-[-0.3px] text-didim-muted dark:text-gray-400 lg:text-[16px] lg:leading-[1.65] lg:tracking-[-0.4px]"
+                                },
+                                "text": "$t:didimdol.explore.edit_subtitle"
+                            }
+                        ]
+                    },
+                    {
+                        "type": "basic",
+                        "name": "Div",
+                        "comment": "내 포트폴리오 — GitHub·PDF 를 AI 로 정리하고 잘 맞는 정부출연연구기관 인턴 공고를 추천 (sirsoft-jobfit 포트폴리오 API)",
+                        "props": {
+                            "className": "flex w-full flex-col gap-6 rounded-[20px] border border-didim-line bg-white p-5 lg:gap-8 lg:p-8 dark:border-gray-700 dark:bg-gray-900",
+                            "data-testid": "didimdol-portfolio"
+                        },
+                        "children": [
+                            {
+                                "type": "basic",
+                                "name": "Div",
+                                "props": {
+                                    "className": "flex w-full flex-col gap-1.5"
+                                },
+                                "children": [
+                                    {
+                                        "type": "basic",
+                                        "name": "Span",
+                                        "props": {
+                                            "className": "text-[12px] font-bold text-didim-green dark:text-emerald-400"
+                                        },
+                                        "text": "$t:didimdol.engine.step1"
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "H2",
+                                        "props": {
+                                            "className": "text-[20px] font-bold leading-[1.5] tracking-[-0.5px] lg:text-[24px] text-didim-ink dark:text-white"
+                                        },
+                                        "text": "$t:didimdol.portfolio.title"
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "P",
+                                        "props": {
+                                            "className": "break-keep text-[14px] leading-[1.7] text-didim-muted dark:text-gray-400"
+                                        },
+                                        "text": "$t:didimdol.portfolio.desc"
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "basic",
+                                "name": "Div",
+                                "props": {
+                                    "className": "flex w-full flex-col gap-4 rounded-[16px] bg-didim-mist p-4 lg:p-5 dark:bg-gray-800",
+                                    "data-testid": "didimdol-portfolio-upload"
+                                },
+                                "children": [
+                                    {
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "props": {
+                                            "className": "flex w-full flex-col gap-2"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "Label",
+                                                "props": {
+                                                    "className": "text-[15px] font-bold leading-[1.65] tracking-[-0.4px] text-didim-ink dark:text-white",
+                                                    "htmlFor": "portfolio-github"
+                                                },
+                                                "text": "$t:didimdol.portfolio.github_label"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Input",
+                                                "props": {
+                                                    "id": "portfolio-github",
+                                                    "type": "url",
+                                                    "className": "w-full rounded-[12px] border border-didim-line bg-white px-4 py-3 text-[14px] text-didim-ink placeholder:text-didim-muted focus:border-didim-green focus:outline-none dark:border-gray-700 dark:bg-gray-900 dark:text-white",
+                                                    "placeholder": "https://github.com/username",
+                                                    "value": "{{_local.portfolioForm?.github_url ?? ''}}",
+                                                    "disabled": "{{!!_local.portfolioAnalyzing}}",
+                                                    "data-testid": "didimdol-portfolio-github"
+                                                },
+                                                "actions": [
+                                                    {
+                                                        "type": "change",
+                                                        "handler": "setState",
+                                                        "params": {
+                                                            "target": "local",
+                                                            "portfolioForm.github_url": "{{$event.target.value}}"
+                                                        }
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "props": {
+                                                    "className": "text-[12px] leading-[1.6] tracking-[-0.3px] text-didim-muted dark:text-gray-400"
+                                                },
+                                                "text": "$t:didimdol.portfolio.github_hint"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "if": "{{_local.portfolioErrors?.github_url}}",
+                                                "props": {
+                                                    "className": "text-[12px] text-red-500"
+                                                },
+                                                "text": "{{_local.portfolioErrors?.github_url?.[0] ?? ''}}"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "props": {
+                                            "className": "flex w-full flex-col gap-2"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "props": {
+                                                    "className": "text-[15px] font-bold leading-[1.65] tracking-[-0.4px] text-didim-ink dark:text-white"
+                                                },
+                                                "text": "$t:didimdol.portfolio.pdf_label"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "FileInput",
+                                                "props": {
+                                                    "accept": ".pdf,application/pdf",
+                                                    "className": "w-full",
+                                                    "buttonText": "$t:didimdol.portfolio.pdf_button",
+                                                    "placeholder": "$t:didimdol.portfolio.pdf_placeholder",
+                                                    "maxSize": "{{(portfolio?.data?.limits?.pdf_max_kb ?? 2048) / 1024}}",
+                                                    "disabled": "{{!!_local.portfolioAnalyzing}}",
+                                                    "data-testid": "didimdol-portfolio-pdf"
+                                                },
+                                                "actions": [
+                                                    {
+                                                        "type": "change",
+                                                        "handler": "sequence",
+                                                        "actions": [
+                                                            {
+                                                                "handler": "setState",
+                                                                "params": {
+                                                                    "target": "global",
+                                                                    "didimdolPortfolioFile": "{{$event.target.value}}"
+                                                                }
+                                                            },
+                                                            {
+                                                                "handler": "setState",
+                                                                "params": {
+                                                                    "target": "local",
+                                                                    "portfolioErrors": null
+                                                                }
+                                                            }
+                                                        ]
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "props": {
+                                                    "className": "text-[12px] leading-[1.6] tracking-[-0.3px] text-didim-muted dark:text-gray-400"
+                                                },
+                                                "text": "$t:didimdol.portfolio.pdf_hint|mb={{Math.round((portfolio?.data?.limits?.pdf_max_kb ?? 2048) / 102.4) / 10}}"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "if": "{{_local.portfolioErrors?.pdf}}",
+                                                "props": {
+                                                    "className": "text-[12px] text-red-500"
+                                                },
+                                                "text": "{{_local.portfolioErrors?.pdf?.[0] ?? ''}}"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "P",
+                                        "props": {
+                                            "className": "text-[12px] leading-[1.6] tracking-[-0.3px] text-didim-muted dark:text-gray-400 break-keep",
+                                            "data-testid": "didimdol-portfolio-privacy"
+                                        },
+                                        "text": "$t:didimdol.portfolio.privacy_note"
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "props": {
+                                            "className": "flex w-full flex-col gap-2 lg:flex-row lg:items-center lg:gap-4"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "Button",
+                                                "props": {
+                                                    "type": "button",
+                                                    "className": "flex min-h-[48px] items-center justify-center gap-2 rounded-[12px] bg-didim-green px-6 text-[15px] font-bold text-white hover:bg-[#006b4e] disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer",
+                                                    "data-testid": "didimdol-portfolio-analyze",
+                                                    "disabled": "{{!!_local.portfolioAnalyzing || !((_local.portfolioForm?.github_url ?? '').trim() !== '' || !!_global.didimdolPortfolioFile)}}"
+                                                },
+                                                "actions": [
+                                                    {
+                                                        "type": "click",
+                                                        "handler": "sequence",
+                                                        "actions": [
+                                                            {
+                                                                "handler": "setState",
+                                                                "params": {
+                                                                    "target": "local",
+                                                                    "portfolioAnalyzing": true,
+                                                                    "portfolioError": null,
+                                                                    "portfolioErrors": null,
+                                                                    "portfolioErrorStatus": null
+                                                                }
+                                                            },
+                                                            {
+                                                                "handler": "apiCall",
+                                                                "target": "/api/modules/sirsoft-jobfit/me/jobfit/portfolio",
+                                                                "auth_required": true,
+                                                                "params": {
+                                                                    "method": "POST",
+                                                                    "contentType": "multipart/form-data",
+                                                                    "body": {
+                                                                        "github_url": "{{(_local.portfolioForm?.github_url ?? '').trim() || undefined}}",
+                                                                        "pdf": "{{_global.didimdolPortfolioFile ?? undefined}}"
+                                                                    }
+                                                                },
+                                                                "onSuccess": [
+                                                                    {
+                                                                        "handler": "setState",
+                                                                        "params": {
+                                                                            "target": "local",
+                                                                            "portfolioAnalyzing": false
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "_comment": "정리 결과의 분야는 서버가 자기상태표에 더했다 — 화면의 관심 분야 선택도 같이 맞춘다 (방금 이 시퀀스에서 쓴 값이 아니라 안전하다)",
+                                                                        "handler": "setState",
+                                                                        "params": {
+                                                                            "target": "local",
+                                                                            "profileForm.interest_fields": "{{Array.from(new Set((_local.profileForm?.interest_fields ?? []).concat(response.data?.added_fields ?? [])))}}"
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "handler": "setState",
+                                                                        "_comment": "서버가 비어 있던 메모 칸을 포트폴리오 내용으로 채웠다 — 화면에서 이미 적은 칸은 그대로 둔다",
+                                                                        "params": {
+                                                                            "target": "local",
+                                                                            "profileForm.interest_note": "{{(_local.profileForm?.interest_note ?? '').trim() !== '' ? _local.profileForm.interest_note : (response.data?.prefilled?.interest_note ?? '')}}",
+                                                                            "profileForm.experience_note": "{{(_local.profileForm?.experience_note ?? '').trim() !== '' ? _local.profileForm.experience_note : (response.data?.prefilled?.experience_note ?? '')}}",
+                                                                            "profileForm.explore_note": "{{(_local.profileForm?.explore_note ?? '').trim() !== '' ? _local.profileForm.explore_note : (response.data?.prefilled?.explore_note ?? '')}}",
+                                                                            "profileForm.next_step": "{{(_local.profileForm?.next_step ?? '').trim() !== '' ? _local.profileForm.next_step : (response.data?.prefilled?.next_step ?? '')}}"
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "handler": "refetchDataSource",
+                                                                        "params": {
+                                                                            "dataSourceId": "portfolio"
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "handler": "toast",
+                                                                        "params": {
+                                                                            "type": "success",
+                                                                            "message": "$t:didimdol.portfolio.done_toast"
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "handler": "toast",
+                                                                        "if": "{{Object.keys(response.data?.prefilled ?? {}).length > 0}}",
+                                                                        "params": {
+                                                                            "type": "info",
+                                                                            "message": "$t:didimdol.engine.prefilled_toast"
+                                                                        }
+                                                                    }
+                                                                ],
+                                                                "onError": [
+                                                                    {
+                                                                        "handler": "setState",
+                                                                        "params": {
+                                                                            "target": "local",
+                                                                            "portfolioAnalyzing": false,
+                                                                            "portfolioError": "{{error.response?.message ?? error.message ?? ''}}",
+                                                                            "portfolioErrors": "{{error.response?.errors ?? error.errors ?? null}}",
+                                                                            "portfolioErrorStatus": "{{error.status ?? error.response?.status ?? null}}"
+                                                                        }
+                                                                    }
+                                                                ]
+                                                            }
+                                                        ]
+                                                    }
+                                                ],
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "if": "{{!_local.portfolioAnalyzing && !portfolio?.data?.portfolio}}",
+                                                        "text": "$t:didimdol.portfolio.analyze"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "if": "{{!_local.portfolioAnalyzing && !!portfolio?.data?.portfolio}}",
+                                                        "text": "$t:didimdol.portfolio.reanalyze"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "if": "{{!!_local.portfolioAnalyzing}}",
+                                                        "text": "$t:didimdol.portfolio.analyzing"
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "if": "{{!!_local.portfolioAnalyzing}}",
+                                                "props": {
+                                                    "className": "text-[12px] leading-[1.6] tracking-[-0.3px] text-didim-muted dark:text-gray-400",
+                                                    "data-testid": "didimdol-portfolio-waiting"
+                                                },
+                                                "text": "$t:didimdol.portfolio.analyzing_hint"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "P",
+                                        "if": "{{!!_local.portfolioError && _local.portfolioErrorStatus !== 429}}",
+                                        "props": {
+                                            "className": "text-[13px] text-red-500",
+                                            "data-testid": "didimdol-portfolio-error"
+                                        },
+                                        "text": "{{_local.portfolioError ?? ''}}"
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "P",
+                                        "if": "{{_local.portfolioErrorStatus === 429}}",
+                                        "props": {
+                                            "className": "text-[13px] text-red-500"
+                                        },
+                                        "text": "$t:didimdol.portfolio.too_many"
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "basic",
+                                "name": "Div",
+                                "if": "{{!!portfolio?.data?.portfolio}}",
+                                "props": {
+                                    "className": "flex w-full flex-col gap-6",
+                                    "data-testid": "didimdol-portfolio-result"
+                                },
+                                "children": [
+                                    {
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "props": {
+                                            "className": "flex w-full flex-col gap-2"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "props": {
+                                                    "className": "text-[12px] font-bold text-didim-green dark:text-emerald-400"
+                                                },
+                                                "text": "$t:didimdol.portfolio.result_eyebrow"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "H3",
+                                                "props": {
+                                                    "className": "break-keep text-[20px] font-bold leading-[1.5] tracking-[-0.5px] text-didim-ink dark:text-white",
+                                                    "data-testid": "didimdol-portfolio-headline"
+                                                },
+                                                "text": "{{portfolio?.data?.portfolio?.summary?.headline ?? ''}}"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "P",
+                                                "props": {
+                                                    "className": "break-keep text-[14px] leading-[1.75] tracking-[-0.3px] text-didim-ink dark:text-white"
+                                                },
+                                                "text": "{{portfolio?.data?.portfolio?.summary?.summary ?? ''}}"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Div",
+                                                "props": {
+                                                    "className": "flex flex-wrap gap-2"
+                                                },
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "if": "{{(portfolio?.data?.portfolio?.summary?.fields ?? []).includes('mech')}}",
+                                                        "props": {
+                                                            "className": "rounded-full bg-didim-mint px-3 py-1 text-[12px] font-bold leading-[1.6] text-didim-green dark:bg-gray-800 dark:text-emerald-400"
+                                                        },
+                                                        "text": "$t:didimdol.fields.mech"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "if": "{{(portfolio?.data?.portfolio?.summary?.fields ?? []).includes('elec')}}",
+                                                        "props": {
+                                                            "className": "rounded-full bg-didim-mint px-3 py-1 text-[12px] font-bold leading-[1.6] text-didim-green dark:bg-gray-800 dark:text-emerald-400"
+                                                        },
+                                                        "text": "$t:didimdol.fields.elec"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "if": "{{(portfolio?.data?.portfolio?.summary?.fields ?? []).includes('chem')}}",
+                                                        "props": {
+                                                            "className": "rounded-full bg-didim-mint px-3 py-1 text-[12px] font-bold leading-[1.6] text-didim-green dark:bg-gray-800 dark:text-emerald-400"
+                                                        },
+                                                        "text": "$t:didimdol.fields.chem"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "if": "{{(portfolio?.data?.portfolio?.summary?.fields ?? []).includes('it')}}",
+                                                        "props": {
+                                                            "className": "rounded-full bg-didim-mint px-3 py-1 text-[12px] font-bold leading-[1.6] text-didim-green dark:bg-gray-800 dark:text-emerald-400"
+                                                        },
+                                                        "text": "$t:didimdol.fields.it"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "if": "{{(portfolio?.data?.portfolio?.summary?.fields ?? []).includes('ai')}}",
+                                                        "props": {
+                                                            "className": "rounded-full bg-didim-mint px-3 py-1 text-[12px] font-bold leading-[1.6] text-didim-green dark:bg-gray-800 dark:text-emerald-400"
+                                                        },
+                                                        "text": "$t:didimdol.fields.ai"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "if": "{{(portfolio?.data?.portfolio?.summary?.fields ?? []).includes('material')}}",
+                                                        "props": {
+                                                            "className": "rounded-full bg-didim-mint px-3 py-1 text-[12px] font-bold leading-[1.6] text-didim-green dark:bg-gray-800 dark:text-emerald-400"
+                                                        },
+                                                        "text": "$t:didimdol.fields.material"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "if": "{{(portfolio?.data?.portfolio?.summary?.fields ?? []).includes('energy')}}",
+                                                        "props": {
+                                                            "className": "rounded-full bg-didim-mint px-3 py-1 text-[12px] font-bold leading-[1.6] text-didim-green dark:bg-gray-800 dark:text-emerald-400"
+                                                        },
+                                                        "text": "$t:didimdol.fields.energy"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "if": "{{(portfolio?.data?.portfolio?.summary?.fields ?? []).includes('infra')}}",
+                                                        "props": {
+                                                            "className": "rounded-full bg-didim-mint px-3 py-1 text-[12px] font-bold leading-[1.6] text-didim-green dark:bg-gray-800 dark:text-emerald-400"
+                                                        },
+                                                        "text": "$t:didimdol.fields.infra"
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "if": "{{(portfolio?.data?.portfolio?.summary?.skills ?? []).length > 0}}",
+                                        "props": {
+                                            "className": "flex w-full flex-col gap-2",
+                                            "data-testid": "didimdol-portfolio-skills"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "props": {
+                                                    "className": "text-[15px] font-bold leading-[1.65] tracking-[-0.4px] text-didim-ink dark:text-white"
+                                                },
+                                                "text": "$t:didimdol.portfolio.skills"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Div",
+                                                "props": {
+                                                    "className": "flex flex-wrap gap-2"
+                                                },
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "iteration": {
+                                                            "source": "{{portfolio?.data?.portfolio?.summary?.skills ?? []}}",
+                                                            "item_var": "skill",
+                                                            "index_var": "skillIndex"
+                                                        },
+                                                        "props": {
+                                                            "className": "rounded-full border border-didim-line px-3 py-1 text-[12px] leading-[1.6] text-didim-ink dark:border-gray-700 dark:text-gray-200",
+                                                            "title": "{{skill?.evidence ?? ''}}"
+                                                        },
+                                                        "text": "{{skill?.name ?? ''}}"
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "if": "{{(portfolio?.data?.portfolio?.summary?.experiences ?? []).length > 0}}",
+                                        "props": {
+                                            "className": "flex w-full flex-col gap-3",
+                                            "data-testid": "didimdol-portfolio-experiences"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "props": {
+                                                    "className": "text-[15px] font-bold leading-[1.65] tracking-[-0.4px] text-didim-ink dark:text-white"
+                                                },
+                                                "text": "$t:didimdol.portfolio.experiences"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Div",
+                                                "iteration": {
+                                                    "source": "{{portfolio?.data?.portfolio?.summary?.experiences ?? []}}",
+                                                    "item_var": "exp",
+                                                    "index_var": "expIndex"
+                                                },
+                                                "props": {
+                                                    "className": "flex w-full flex-col gap-2.5 rounded-[14px] border border-didim-line p-4 dark:border-gray-700"
+                                                },
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Div",
+                                                        "props": {
+                                                            "className": "flex flex-wrap items-center gap-2"
+                                                        },
+                                                        "children": [
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "props": {
+                                                                    "className": "text-[15px] font-bold text-didim-ink dark:text-white"
+                                                                },
+                                                                "text": "{{exp?.title ?? ''}}"
+                                                            },
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "if": "{{exp?.source === 'github'}}",
+                                                                "props": {
+                                                                    "className": "rounded-full bg-didim-mist px-2 py-0.5 text-[11px] text-didim-green dark:bg-gray-800 dark:text-emerald-400"
+                                                                },
+                                                                "text": "GitHub"
+                                                            },
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "if": "{{exp?.source === 'pdf'}}",
+                                                                "props": {
+                                                                    "className": "rounded-full bg-didim-mist px-2 py-0.5 text-[11px] text-didim-green dark:bg-gray-800 dark:text-emerald-400"
+                                                                },
+                                                                "text": "PDF"
+                                                            }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "if": "{{!!(exp?.role || exp?.period)}}",
+                                                        "props": {
+                                                            "className": "text-[12px] leading-[1.6] tracking-[-0.3px] text-didim-muted dark:text-gray-400"
+                                                        },
+                                                        "text": "{{[exp?.role, exp?.period].filter(Boolean).join(' · ')}}"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "P",
+                                                        "props": {
+                                                            "className": "break-keep text-[13px] leading-[1.7] text-didim-ink dark:text-white"
+                                                        },
+                                                        "text": "{{exp?.description ?? ''}}"
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "props": {
+                                            "className": "grid w-full grid-cols-1 gap-5 lg:grid-cols-2"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "Div",
+                                                "if": "{{(portfolio?.data?.portfolio?.summary?.strengths ?? []).length > 0}}",
+                                                "props": {
+                                                    "className": "flex w-full flex-col gap-2",
+                                                    "data-testid": "didimdol-portfolio-strengths"
+                                                },
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "props": {
+                                                            "className": "text-[15px] font-bold leading-[1.65] tracking-[-0.4px] text-didim-ink dark:text-white"
+                                                        },
+                                                        "text": "$t:didimdol.portfolio.strengths"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Ul",
+                                                        "props": {
+                                                            "className": "flex flex-col gap-1.5"
+                                                        },
+                                                        "children": [
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Li",
+                                                                "iteration": {
+                                                                    "source": "{{portfolio?.data?.portfolio?.summary?.strengths ?? []}}",
+                                                                    "item_var": "strength",
+                                                                    "index_var": "strengthIndex"
+                                                                },
+                                                                "props": {
+                                                                    "className": "flex gap-2 text-[14px] leading-[1.65] tracking-[-0.3px] text-didim-ink dark:text-white"
+                                                                },
+                                                                "children": [
+                                                                    {
+                                                                        "type": "basic",
+                                                                        "name": "Span",
+                                                                        "props": {
+                                                                            "className": "text-didim-green"
+                                                                        },
+                                                                        "text": "·"
+                                                                    },
+                                                                    {
+                                                                        "type": "basic",
+                                                                        "name": "Span",
+                                                                        "text": "{{strength ?? ''}}"
+                                                                    }
+                                                                ]
+                                                            }
+                                                        ]
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Div",
+                                                "if": "{{(portfolio?.data?.portfolio?.summary?.next_steps ?? []).length > 0}}",
+                                                "props": {
+                                                    "className": "flex w-full flex-col gap-2",
+                                                    "data-testid": "didimdol-portfolio-next"
+                                                },
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "props": {
+                                                            "className": "text-[15px] font-bold leading-[1.65] tracking-[-0.4px] text-didim-ink dark:text-white"
+                                                        },
+                                                        "text": "$t:didimdol.portfolio.next_steps"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Ul",
+                                                        "props": {
+                                                            "className": "flex flex-col gap-1.5"
+                                                        },
+                                                        "children": [
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Li",
+                                                                "iteration": {
+                                                                    "source": "{{portfolio?.data?.portfolio?.summary?.next_steps ?? []}}",
+                                                                    "item_var": "step",
+                                                                    "index_var": "stepIndex"
+                                                                },
+                                                                "props": {
+                                                                    "className": "flex gap-2 text-[14px] leading-[1.65] tracking-[-0.3px] text-didim-ink dark:text-white"
+                                                                },
+                                                                "children": [
+                                                                    {
+                                                                        "type": "basic",
+                                                                        "name": "Span",
+                                                                        "props": {
+                                                                            "className": "text-didim-green"
+                                                                        },
+                                                                        "text": "·"
+                                                                    },
+                                                                    {
+                                                                        "type": "basic",
+                                                                        "name": "Span",
+                                                                        "text": "{{step ?? ''}}"
+                                                                    }
+                                                                ]
+                                                            }
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "props": {
+                                            "className": "flex w-full flex-col gap-1 border-t border-didim-line pt-4 dark:border-gray-700"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "if": "{{!!portfolio?.data?.portfolio?.github_url}}",
+                                                "props": {
+                                                    "className": "text-[12px] leading-[1.6] tracking-[-0.3px] text-didim-muted dark:text-gray-400"
+                                                },
+                                                "text": "$t:didimdol.portfolio.source_github|url={{portfolio?.data?.portfolio?.github_url ?? ''}}"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "if": "{{!!portfolio?.data?.portfolio?.pdf_name}}",
+                                                "props": {
+                                                    "className": "text-[12px] leading-[1.6] tracking-[-0.3px] text-didim-muted dark:text-gray-400"
+                                                },
+                                                "text": "$t:didimdol.portfolio.source_pdf|name={{portfolio?.data?.portfolio?.pdf_name ?? ''}}"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "props": {
+                                                    "className": "text-[12px] leading-[1.6] tracking-[-0.3px] text-didim-muted dark:text-gray-400"
+                                                },
+                                                "text": "$t:didimdol.portfolio.analyzed_at|date={{(portfolio?.data?.portfolio?.analyzed_at ?? '').slice(0, 10)}}"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Div",
+                                                "props": {
+                                                    "className": "mt-2 flex flex-wrap items-center gap-2"
+                                                },
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Button",
+                                                        "if": "{{!_local.portfolioConfirmDelete}}",
+                                                        "props": {
+                                                            "type": "button",
+                                                            "className": "rounded-[10px] border border-didim-line px-4 py-2 text-[13px] font-bold text-didim-ink hover:bg-didim-mist dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800 cursor-pointer",
+                                                            "data-testid": "didimdol-portfolio-delete"
+                                                        },
+                                                        "actions": [
+                                                            {
+                                                                "type": "click",
+                                                                "handler": "setState",
+                                                                "params": {
+                                                                    "target": "local",
+                                                                    "portfolioConfirmDelete": true
+                                                                }
+                                                            }
+                                                        ],
+                                                        "text": "$t:didimdol.portfolio.delete"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "if": "{{!!_local.portfolioConfirmDelete}}",
+                                                        "props": {
+                                                            "className": "text-[13px] text-didim-ink dark:text-white"
+                                                        },
+                                                        "text": "$t:didimdol.portfolio.delete_confirm"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Button",
+                                                        "if": "{{!!_local.portfolioConfirmDelete}}",
+                                                        "props": {
+                                                            "type": "button",
+                                                            "className": "rounded-[10px] bg-red-500 px-4 py-2 text-[13px] font-bold text-white hover:bg-red-600 cursor-pointer",
+                                                            "data-testid": "didimdol-portfolio-delete-confirm"
+                                                        },
+                                                        "actions": [
+                                                            {
+                                                                "type": "click",
+                                                                "handler": "sequence",
+                                                                "actions": [
+                                                                    {
+                                                                        "handler": "apiCall",
+                                                                        "target": "/api/modules/sirsoft-jobfit/me/jobfit/portfolio",
+                                                                        "auth_required": true,
+                                                                        "params": {
+                                                                            "method": "DELETE"
+                                                                        },
+                                                                        "onSuccess": [
+                                                                            {
+                                                                                "handler": "setState",
+                                                                                "params": {
+                                                                                    "target": "local",
+                                                                                    "portfolioConfirmDelete": false
+                                                                                }
+                                                                            },
+                                                                            {
+                                                                                "handler": "refetchDataSource",
+                                                                                "params": {
+                                                                                    "dataSourceId": "portfolio"
+                                                                                }
+                                                                            },
+                                                                            {
+                                                                                "handler": "toast",
+                                                                                "params": {
+                                                                                    "type": "success",
+                                                                                    "message": "$t:didimdol.portfolio.deleted_toast"
+                                                                                }
+                                                                            }
+                                                                        ],
+                                                                        "onError": [
+                                                                            {
+                                                                                "handler": "toast",
+                                                                                "params": {
+                                                                                    "type": "error",
+                                                                                    "message": "{{error.response?.message ?? error.message}}"
+                                                                                }
+                                                                            }
+                                                                        ]
+                                                                    }
+                                                                ]
+                                                            }
+                                                        ],
+                                                        "text": "$t:didimdol.portfolio.delete_yes"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Button",
+                                                        "if": "{{!!_local.portfolioConfirmDelete}}",
+                                                        "props": {
+                                                            "type": "button",
+                                                            "className": "rounded-[10px] border border-didim-line px-4 py-2 text-[13px] font-bold text-didim-ink hover:bg-didim-mist dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800 cursor-pointer"
+                                                        },
+                                                        "actions": [
+                                                            {
+                                                                "type": "click",
+                                                                "handler": "setState",
+                                                                "params": {
+                                                                    "target": "local",
+                                                                    "portfolioConfirmDelete": false
+                                                                }
+                                                            }
+                                                        ],
+                                                        "text": "$t:didimdol.portfolio.delete_no"
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "basic",
+                                "name": "Div",
+                                "if": "{{!!portfolio?.data?.portfolio}}",
+                                "props": {
+                                    "className": "flex w-full flex-col gap-3",
+                                    "data-testid": "didimdol-portfolio-recs"
+                                },
+                                "children": [
+                                    {
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "props": {
+                                            "className": "flex w-full flex-col gap-1"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "props": {
+                                                    "className": "text-[15px] font-bold leading-[1.65] tracking-[-0.4px] text-didim-ink dark:text-white"
+                                                },
+                                                "text": "$t:didimdol.portfolio.recs_title"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "props": {
+                                                    "className": "text-[12px] leading-[1.6] tracking-[-0.3px] text-didim-muted dark:text-gray-400"
+                                                },
+                                                "text": "$t:didimdol.portfolio.recs_hint"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "if": "{{(portfolio?.data?.recommendations ?? []).length > 0}}",
+                                        "props": {
+                                            "className": "grid w-full grid-cols-1 gap-3 lg:grid-cols-2"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "Button",
+                                                "iteration": {
+                                                    "source": "{{portfolio?.data?.recommendations ?? []}}",
+                                                    "item_var": "rec",
+                                                    "index_var": "recIndex"
+                                                },
+                                                "props": {
+                                                    "type": "button",
+                                                    "className": "flex w-full flex-col items-start gap-1.5 rounded-[14px] border border-didim-line bg-white p-4 text-left hover:border-didim-green dark:border-gray-700 dark:bg-gray-900 cursor-pointer",
+                                                    "data-testid": "didimdol-portfolio-rec"
+                                                },
+                                                "actions": [
+                                                    {
+                                                        "type": "click",
+                                                        "handler": "navigate",
+                                                        "params": {
+                                                            "path": "/jobs/{{rec?.internship?.id}}"
+                                                        }
+                                                    }
+                                                ],
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Div",
+                                                        "props": {
+                                                            "className": "flex w-full items-center justify-between gap-2"
+                                                        },
+                                                        "children": [
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "props": {
+                                                                    "className": "text-[12px] font-bold text-didim-green dark:text-emerald-400"
+                                                                },
+                                                                "text": "{{rec?.internship?.institute?.name ?? ''}}"
+                                                            },
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "if": "{{rec?.internship?.d_day !== null && rec?.internship?.d_day !== undefined}}",
+                                                                "props": {
+                                                                    "className": "shrink-0 text-[12px] font-bold text-didim-ink dark:text-white"
+                                                                },
+                                                                "text": "{{rec?.internship?.d_day === 0 ? 'D-DAY' : 'D-' + (rec?.internship?.d_day ?? '')}}"
+                                                            }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "props": {
+                                                            "className": "break-keep text-[14px] font-bold leading-[1.55] text-didim-ink dark:text-white"
+                                                        },
+                                                        "text": "{{rec?.internship?.title ?? ''}}"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Div",
+                                                        "props": {
+                                                            "className": "flex flex-wrap gap-1.5"
+                                                        },
+                                                        "children": [
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "if": "{{(rec?.matched_fields ?? []).includes('mech')}}",
+                                                                "props": {
+                                                                    "className": "rounded-full bg-didim-mint px-3 py-1 text-[12px] font-bold leading-[1.6] text-didim-green dark:bg-gray-800 dark:text-emerald-400"
+                                                                },
+                                                                "text": "$t:didimdol.fields.mech"
+                                                            },
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "if": "{{(rec?.matched_fields ?? []).includes('elec')}}",
+                                                                "props": {
+                                                                    "className": "rounded-full bg-didim-mint px-3 py-1 text-[12px] font-bold leading-[1.6] text-didim-green dark:bg-gray-800 dark:text-emerald-400"
+                                                                },
+                                                                "text": "$t:didimdol.fields.elec"
+                                                            },
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "if": "{{(rec?.matched_fields ?? []).includes('chem')}}",
+                                                                "props": {
+                                                                    "className": "rounded-full bg-didim-mint px-3 py-1 text-[12px] font-bold leading-[1.6] text-didim-green dark:bg-gray-800 dark:text-emerald-400"
+                                                                },
+                                                                "text": "$t:didimdol.fields.chem"
+                                                            },
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "if": "{{(rec?.matched_fields ?? []).includes('it')}}",
+                                                                "props": {
+                                                                    "className": "rounded-full bg-didim-mint px-3 py-1 text-[12px] font-bold leading-[1.6] text-didim-green dark:bg-gray-800 dark:text-emerald-400"
+                                                                },
+                                                                "text": "$t:didimdol.fields.it"
+                                                            },
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "if": "{{(rec?.matched_fields ?? []).includes('ai')}}",
+                                                                "props": {
+                                                                    "className": "rounded-full bg-didim-mint px-3 py-1 text-[12px] font-bold leading-[1.6] text-didim-green dark:bg-gray-800 dark:text-emerald-400"
+                                                                },
+                                                                "text": "$t:didimdol.fields.ai"
+                                                            },
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "if": "{{(rec?.matched_fields ?? []).includes('material')}}",
+                                                                "props": {
+                                                                    "className": "rounded-full bg-didim-mint px-3 py-1 text-[12px] font-bold leading-[1.6] text-didim-green dark:bg-gray-800 dark:text-emerald-400"
+                                                                },
+                                                                "text": "$t:didimdol.fields.material"
+                                                            },
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "if": "{{(rec?.matched_fields ?? []).includes('energy')}}",
+                                                                "props": {
+                                                                    "className": "rounded-full bg-didim-mint px-3 py-1 text-[12px] font-bold leading-[1.6] text-didim-green dark:bg-gray-800 dark:text-emerald-400"
+                                                                },
+                                                                "text": "$t:didimdol.fields.energy"
+                                                            },
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "if": "{{(rec?.matched_fields ?? []).includes('infra')}}",
+                                                                "props": {
+                                                                    "className": "rounded-full bg-didim-mint px-3 py-1 text-[12px] font-bold leading-[1.6] text-didim-green dark:bg-gray-800 dark:text-emerald-400"
+                                                                },
+                                                                "text": "$t:didimdol.fields.infra"
+                                                            },
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "iteration": {
+                                                                    "source": "{{rec?.matched_keywords ?? []}}",
+                                                                    "item_var": "kw",
+                                                                    "index_var": "kwIndex"
+                                                                },
+                                                                "props": {
+                                                                    "className": "rounded-full border border-didim-line px-3 py-1 text-[12px] leading-[1.6] text-didim-ink dark:border-gray-700 dark:text-gray-200"
+                                                                },
+                                                                "text": "{{kw ?? ''}}"
+                                                            }
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "P",
+                                        "if": "{{(portfolio?.data?.recommendations ?? []).length === 0}}",
+                                        "props": {
+                                            "className": "rounded-[14px] bg-didim-mist p-4 text-[13px] leading-[1.7] dark:bg-gray-800 text-didim-ink dark:text-white",
+                                            "data-testid": "didimdol-portfolio-recs-empty"
+                                        },
+                                        "text": "$t:didimdol.portfolio.recs_empty"
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "basic",
+                                "name": "Div",
+                                "if": "{{!portfolio?.data?.portfolio && !_global.didimdolPortfolioSkipped}}",
+                                "props": {
+                                    "className": "flex w-full flex-col items-start gap-2 border-t border-didim-line pt-4 dark:border-gray-700 sm:flex-row sm:items-center sm:justify-between",
+                                    "data-testid": "didimdol-portfolio-skip-row"
+                                },
+                                "children": [
+                                    {
+                                        "type": "basic",
+                                        "name": "P",
+                                        "props": {
+                                            "className": "break-keep text-[13px] leading-[1.6] text-didim-muted dark:text-gray-400"
+                                        },
+                                        "text": "$t:didimdol.engine.skip_desc"
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Button",
+                                        "props": {
+                                            "type": "button",
+                                            "className": "shrink-0 rounded-[10px] border border-didim-line bg-white px-4 py-2.5 text-[14px] font-bold text-didim-ink hover:bg-didim-mist dark:border-gray-600 dark:bg-gray-900 dark:text-white dark:hover:bg-gray-800 cursor-pointer",
+                                            "data-testid": "didimdol-portfolio-skip"
+                                        },
+                                        "text": "$t:didimdol.engine.skip",
+                                        "actions": [
+                                            {
+                                                "type": "click",
+                                                "handler": "sequence",
+                                                "actions": [
+                                                    {
+                                                        "handler": "setState",
+                                                        "params": {
+                                                            "target": "global",
+                                                            "didimdolPortfolioSkipped": true
+                                                        }
+                                                    },
+                                                    {
+                                                        "handler": "scrollIntoView",
+                                                        "params": {
+                                                            "selector": "[data-testid='didimdol-memo-head']",
+                                                            "behavior": "smooth",
+                                                            "block": "start",
+                                                            "waitForElement": true,
+                                                            "timeout": 2000
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "type": "basic",
+                        "name": "Div",
+                        "if": "{{!(!!portfolio?.data?.portfolio || !!_global.didimdolPortfolioSkipped || !!(profile?.data?.interest_note || profile?.data?.experience_note || profile?.data?.explore_note || profile?.data?.next_step))}}",
+                        "props": {
+                            "className": "flex w-full items-start gap-3 rounded-[20px] border border-dashed border-didim-line bg-white p-5 dark:border-gray-700 dark:bg-gray-900 lg:p-6",
+                            "data-testid": "didimdol-steps-locked"
+                        },
+                        "children": [
+                            {
+                                "type": "basic",
+                                "name": "Img",
+                                "props": {
+                                    "className": "mt-0.5 size-5 shrink-0",
+                                    "src": "/api/templates/assets/sirsoft-basic?file=images/didimdol/icon-info.svg",
+                                    "alt": ""
+                                }
+                            },
+                            {
+                                "type": "basic",
+                                "name": "P",
+                                "props": {
+                                    "className": "flex-1 break-keep text-[14px] leading-[1.65] text-didim-ink dark:text-white"
+                                },
+                                "text": "$t:didimdol.engine.steps_locked"
+                            }
+                        ]
+                    },
+                    {
+                        "type": "basic",
+                        "name": "Div",
+                        "props": {
+                            "className": "flex w-full flex-col gap-6 lg:flex-row lg:items-start lg:gap-8"
+                        },
+                        "children": [
+                            {
+                                "type": "basic",
+                                "name": "Div",
+                                "props": {
+                                    "className": "flex min-w-0 flex-1 flex-col gap-[26px] rounded-[20px] border border-didim-line bg-white p-5 lg:gap-[30px] lg:p-8 dark:border-gray-700 dark:bg-gray-900",
+                                    "data-testid": "didimdol-profile-form"
+                                },
+                                "children": [
+                                    {
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "props": {
+                                            "className": "flex w-full flex-col gap-1.5",
+                                            "data-testid": "didimdol-memo-head"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "props": {
+                                                    "className": "text-[12px] font-bold text-didim-green dark:text-emerald-400"
+                                                },
+                                                "text": "$t:didimdol.engine.step2"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "H2",
+                                                "props": {
+                                                    "className": "text-[20px] font-bold leading-[1.5] tracking-[-0.5px] lg:text-[24px] text-didim-ink dark:text-white"
+                                                },
+                                                "text": "$t:didimdol.engine.memo_title"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "P",
+                                                "props": {
+                                                    "className": "break-keep text-[14px] leading-[1.7] text-didim-muted dark:text-gray-400"
+                                                },
+                                                "text": "$t:didimdol.engine.memo_desc"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "props": {
+                                            "className": "flex w-full flex-col gap-3"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "Div",
+                                                "props": {
+                                                    "className": "flex w-full justify-between leading-[1.65] tracking-[-0.4px]"
+                                                },
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "props": {
+                                                            "className": "text-[15px] font-bold text-didim-ink dark:text-white"
+                                                        },
+                                                        "text": "$t:didimdol.explore.rec_fields_label"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "props": {
+                                                            "className": "text-[12px] text-didim-muted dark:text-gray-400"
+                                                        },
+                                                        "text": "$t:didimdol.explore.rec_fields_hint"
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Div",
+                                                "props": {
+                                                    "className": "flex w-full flex-wrap gap-2"
+                                                },
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Button",
+                                                        "props": {
+                                                            "className": "{{(_local.profileForm?.interest_fields ?? []).includes('mech') ? 'border-didim-green bg-didim-green font-bold text-white' : 'border-didim-line bg-white font-normal text-didim-green hover:bg-didim-mist dark:border-gray-700 dark:bg-gray-900'}} rounded-full border px-4 py-2 text-[13px] leading-[1.65] tracking-[-0.4px] whitespace-nowrap cursor-pointer",
+                                                            "type": "button",
+                                                            "aria-pressed": "{{(_local.profileForm?.interest_fields ?? []).includes('mech')}}"
+                                                        },
+                                                        "actions": [
+                                                            {
+                                                                "type": "click",
+                                                                "handler": "setState",
+                                                                "params": {
+                                                                    "target": "local",
+                                                                    "profileForm.interest_fields": "{{(_local.profileForm?.interest_fields ?? []).includes('mech') ? (_local.profileForm?.interest_fields ?? []).filter(x => x !== 'mech') : (_local.profileForm?.interest_fields ?? []).concat(['mech'])}}"
+                                                                }
+                                                            }
+                                                        ],
+                                                        "text": "$t:didimdol.fields.mech"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Button",
+                                                        "props": {
+                                                            "className": "{{(_local.profileForm?.interest_fields ?? []).includes('elec') ? 'border-didim-green bg-didim-green font-bold text-white' : 'border-didim-line bg-white font-normal text-didim-green hover:bg-didim-mist dark:border-gray-700 dark:bg-gray-900'}} rounded-full border px-4 py-2 text-[13px] leading-[1.65] tracking-[-0.4px] whitespace-nowrap cursor-pointer",
+                                                            "type": "button",
+                                                            "aria-pressed": "{{(_local.profileForm?.interest_fields ?? []).includes('elec')}}"
+                                                        },
+                                                        "actions": [
+                                                            {
+                                                                "type": "click",
+                                                                "handler": "setState",
+                                                                "params": {
+                                                                    "target": "local",
+                                                                    "profileForm.interest_fields": "{{(_local.profileForm?.interest_fields ?? []).includes('elec') ? (_local.profileForm?.interest_fields ?? []).filter(x => x !== 'elec') : (_local.profileForm?.interest_fields ?? []).concat(['elec'])}}"
+                                                                }
+                                                            }
+                                                        ],
+                                                        "text": "$t:didimdol.fields.elec"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Button",
+                                                        "props": {
+                                                            "className": "{{(_local.profileForm?.interest_fields ?? []).includes('chem') ? 'border-didim-green bg-didim-green font-bold text-white' : 'border-didim-line bg-white font-normal text-didim-green hover:bg-didim-mist dark:border-gray-700 dark:bg-gray-900'}} rounded-full border px-4 py-2 text-[13px] leading-[1.65] tracking-[-0.4px] whitespace-nowrap cursor-pointer",
+                                                            "type": "button",
+                                                            "aria-pressed": "{{(_local.profileForm?.interest_fields ?? []).includes('chem')}}"
+                                                        },
+                                                        "actions": [
+                                                            {
+                                                                "type": "click",
+                                                                "handler": "setState",
+                                                                "params": {
+                                                                    "target": "local",
+                                                                    "profileForm.interest_fields": "{{(_local.profileForm?.interest_fields ?? []).includes('chem') ? (_local.profileForm?.interest_fields ?? []).filter(x => x !== 'chem') : (_local.profileForm?.interest_fields ?? []).concat(['chem'])}}"
+                                                                }
+                                                            }
+                                                        ],
+                                                        "text": "$t:didimdol.fields.chem"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Button",
+                                                        "props": {
+                                                            "className": "{{(_local.profileForm?.interest_fields ?? []).includes('it') ? 'border-didim-green bg-didim-green font-bold text-white' : 'border-didim-line bg-white font-normal text-didim-green hover:bg-didim-mist dark:border-gray-700 dark:bg-gray-900'}} rounded-full border px-4 py-2 text-[13px] leading-[1.65] tracking-[-0.4px] whitespace-nowrap cursor-pointer",
+                                                            "type": "button",
+                                                            "aria-pressed": "{{(_local.profileForm?.interest_fields ?? []).includes('it')}}"
+                                                        },
+                                                        "actions": [
+                                                            {
+                                                                "type": "click",
+                                                                "handler": "setState",
+                                                                "params": {
+                                                                    "target": "local",
+                                                                    "profileForm.interest_fields": "{{(_local.profileForm?.interest_fields ?? []).includes('it') ? (_local.profileForm?.interest_fields ?? []).filter(x => x !== 'it') : (_local.profileForm?.interest_fields ?? []).concat(['it'])}}"
+                                                                }
+                                                            }
+                                                        ],
+                                                        "text": "$t:didimdol.fields.it"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Button",
+                                                        "props": {
+                                                            "className": "{{(_local.profileForm?.interest_fields ?? []).includes('ai') ? 'border-didim-green bg-didim-green font-bold text-white' : 'border-didim-line bg-white font-normal text-didim-green hover:bg-didim-mist dark:border-gray-700 dark:bg-gray-900'}} rounded-full border px-4 py-2 text-[13px] leading-[1.65] tracking-[-0.4px] whitespace-nowrap cursor-pointer",
+                                                            "type": "button",
+                                                            "aria-pressed": "{{(_local.profileForm?.interest_fields ?? []).includes('ai')}}"
+                                                        },
+                                                        "actions": [
+                                                            {
+                                                                "type": "click",
+                                                                "handler": "setState",
+                                                                "params": {
+                                                                    "target": "local",
+                                                                    "profileForm.interest_fields": "{{(_local.profileForm?.interest_fields ?? []).includes('ai') ? (_local.profileForm?.interest_fields ?? []).filter(x => x !== 'ai') : (_local.profileForm?.interest_fields ?? []).concat(['ai'])}}"
+                                                                }
+                                                            }
+                                                        ],
+                                                        "text": "$t:didimdol.fields.ai"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Button",
+                                                        "props": {
+                                                            "className": "{{(_local.profileForm?.interest_fields ?? []).includes('material') ? 'border-didim-green bg-didim-green font-bold text-white' : 'border-didim-line bg-white font-normal text-didim-green hover:bg-didim-mist dark:border-gray-700 dark:bg-gray-900'}} rounded-full border px-4 py-2 text-[13px] leading-[1.65] tracking-[-0.4px] whitespace-nowrap cursor-pointer",
+                                                            "type": "button",
+                                                            "aria-pressed": "{{(_local.profileForm?.interest_fields ?? []).includes('material')}}"
+                                                        },
+                                                        "actions": [
+                                                            {
+                                                                "type": "click",
+                                                                "handler": "setState",
+                                                                "params": {
+                                                                    "target": "local",
+                                                                    "profileForm.interest_fields": "{{(_local.profileForm?.interest_fields ?? []).includes('material') ? (_local.profileForm?.interest_fields ?? []).filter(x => x !== 'material') : (_local.profileForm?.interest_fields ?? []).concat(['material'])}}"
+                                                                }
+                                                            }
+                                                        ],
+                                                        "text": "$t:didimdol.fields.material"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Button",
+                                                        "props": {
+                                                            "className": "{{(_local.profileForm?.interest_fields ?? []).includes('energy') ? 'border-didim-green bg-didim-green font-bold text-white' : 'border-didim-line bg-white font-normal text-didim-green hover:bg-didim-mist dark:border-gray-700 dark:bg-gray-900'}} rounded-full border px-4 py-2 text-[13px] leading-[1.65] tracking-[-0.4px] whitespace-nowrap cursor-pointer",
+                                                            "type": "button",
+                                                            "aria-pressed": "{{(_local.profileForm?.interest_fields ?? []).includes('energy')}}"
+                                                        },
+                                                        "actions": [
+                                                            {
+                                                                "type": "click",
+                                                                "handler": "setState",
+                                                                "params": {
+                                                                    "target": "local",
+                                                                    "profileForm.interest_fields": "{{(_local.profileForm?.interest_fields ?? []).includes('energy') ? (_local.profileForm?.interest_fields ?? []).filter(x => x !== 'energy') : (_local.profileForm?.interest_fields ?? []).concat(['energy'])}}"
+                                                                }
+                                                            }
+                                                        ],
+                                                        "text": "$t:didimdol.fields.energy"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Button",
+                                                        "props": {
+                                                            "className": "{{(_local.profileForm?.interest_fields ?? []).includes('infra') ? 'border-didim-green bg-didim-green font-bold text-white' : 'border-didim-line bg-white font-normal text-didim-green hover:bg-didim-mist dark:border-gray-700 dark:bg-gray-900'}} rounded-full border px-4 py-2 text-[13px] leading-[1.65] tracking-[-0.4px] whitespace-nowrap cursor-pointer",
+                                                            "type": "button",
+                                                            "aria-pressed": "{{(_local.profileForm?.interest_fields ?? []).includes('infra')}}"
+                                                        },
+                                                        "actions": [
+                                                            {
+                                                                "type": "click",
+                                                                "handler": "setState",
+                                                                "params": {
+                                                                    "target": "local",
+                                                                    "profileForm.interest_fields": "{{(_local.profileForm?.interest_fields ?? []).includes('infra') ? (_local.profileForm?.interest_fields ?? []).filter(x => x !== 'infra') : (_local.profileForm?.interest_fields ?? []).concat(['infra'])}}"
+                                                                }
+                                                            }
+                                                        ],
+                                                        "text": "$t:didimdol.fields.infra"
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "props": {
+                                            "className": "flex w-full flex-col gap-2"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "Div",
+                                                "props": {
+                                                    "className": "flex w-full items-center gap-2 leading-[1.65] tracking-[-0.4px]"
+                                                },
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "props": {
+                                                            "className": "text-[15px] font-bold text-didim-ink dark:text-white"
+                                                        },
+                                                        "text": "$t:didimdol.explore.rec_interest_label"
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "props": {
+                                                    "className": "text-[13px] leading-[1.65] tracking-[-0.4px] text-didim-muted dark:text-gray-400"
+                                                },
+                                                "text": "$t:didimdol.explore.rec_interest_hint"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Input",
+                                                "props": {
+                                                    "className": "min-h-[54px] w-full rounded-[10px] border border-didim-line bg-white p-4 text-[15px] leading-[1.65] tracking-[-0.4px] text-didim-ink dark:text-white placeholder:text-didim-muted focus:border-didim-green focus:outline-none dark:border-gray-700 dark:bg-gray-900",
+                                                    "name": "interest_note",
+                                                    "maxLength": 200,
+                                                    "placeholder": "$t:didimdol.explore.rec_interest_placeholder",
+                                                    "value": "{{_local.profileForm?.interest_note ?? ''}}",
+                                                    "data-testid": "didimdol-profile-interest_note",
+                                                    "type": "text"
+                                                },
+                                                "actions": [
+                                                    {
+                                                        "type": "change",
+                                                        "handler": "setState",
+                                                        "params": {
+                                                            "target": "local",
+                                                            "profileForm.interest_note": "{{$event.target.value}}"
+                                                        }
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "props": {
+                                                    "className": "self-end text-[12px] leading-[1.65] tracking-[-0.4px] text-didim-muted dark:text-gray-400"
+                                                },
+                                                "text": "{{(_local.profileForm?.interest_note ?? '').length + ' / 200'}}"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "props": {
+                                            "className": "flex w-full flex-col gap-2"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "Div",
+                                                "props": {
+                                                    "className": "flex w-full items-center gap-2 leading-[1.65] tracking-[-0.4px]"
+                                                },
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "props": {
+                                                            "className": "text-[15px] font-bold text-didim-ink dark:text-white"
+                                                        },
+                                                        "text": "$t:didimdol.explore.rec_experience_label"
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "props": {
+                                                    "className": "text-[13px] leading-[1.65] tracking-[-0.4px] text-didim-muted dark:text-gray-400"
+                                                },
+                                                "text": "$t:didimdol.explore.rec_experience_hint"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Textarea",
+                                                "props": {
+                                                    "className": "w-full rounded-[10px] border border-didim-line bg-white p-4 text-[15px] leading-[1.65] tracking-[-0.4px] text-didim-ink dark:text-white placeholder:text-didim-muted focus:border-didim-green focus:outline-none dark:border-gray-700 dark:bg-gray-900 resize-y",
+                                                    "name": "experience_note",
+                                                    "maxLength": 1000,
+                                                    "placeholder": "$t:didimdol.explore.rec_experience_placeholder",
+                                                    "value": "{{_local.profileForm?.experience_note ?? ''}}",
+                                                    "data-testid": "didimdol-profile-experience_note",
+                                                    "rows": 4
+                                                },
+                                                "actions": [
+                                                    {
+                                                        "type": "change",
+                                                        "handler": "setState",
+                                                        "params": {
+                                                            "target": "local",
+                                                            "profileForm.experience_note": "{{$event.target.value}}"
+                                                        }
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "props": {
+                                                    "className": "self-end text-[12px] leading-[1.65] tracking-[-0.4px] text-didim-muted dark:text-gray-400"
+                                                },
+                                                "text": "{{(_local.profileForm?.experience_note ?? '').length + ' / 1000'}}"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "props": {
+                                            "className": "flex w-full flex-col gap-2"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "Div",
+                                                "props": {
+                                                    "className": "flex w-full items-center gap-2 leading-[1.65] tracking-[-0.4px]"
+                                                },
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "props": {
+                                                            "className": "text-[15px] font-bold text-didim-ink dark:text-white"
+                                                        },
+                                                        "text": "$t:didimdol.explore.rec_explore_label"
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "props": {
+                                                    "className": "text-[13px] leading-[1.65] tracking-[-0.4px] text-didim-muted dark:text-gray-400"
+                                                },
+                                                "text": "$t:didimdol.explore.rec_explore_hint"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Input",
+                                                "props": {
+                                                    "className": "min-h-[54px] w-full rounded-[10px] border border-didim-line bg-white p-4 text-[15px] leading-[1.65] tracking-[-0.4px] text-didim-ink dark:text-white placeholder:text-didim-muted focus:border-didim-green focus:outline-none dark:border-gray-700 dark:bg-gray-900",
+                                                    "name": "explore_note",
+                                                    "maxLength": 200,
+                                                    "placeholder": "$t:didimdol.explore.rec_explore_placeholder",
+                                                    "value": "{{_local.profileForm?.explore_note ?? ''}}",
+                                                    "data-testid": "didimdol-profile-explore_note",
+                                                    "type": "text"
+                                                },
+                                                "actions": [
+                                                    {
+                                                        "type": "change",
+                                                        "handler": "setState",
+                                                        "params": {
+                                                            "target": "local",
+                                                            "profileForm.explore_note": "{{$event.target.value}}"
+                                                        }
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "props": {
+                                                    "className": "self-end text-[12px] leading-[1.65] tracking-[-0.4px] text-didim-muted dark:text-gray-400"
+                                                },
+                                                "text": "{{(_local.profileForm?.explore_note ?? '').length + ' / 200'}}"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "props": {
+                                            "className": "flex w-full flex-col gap-2"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "Div",
+                                                "props": {
+                                                    "className": "flex w-full items-center gap-2 leading-[1.65] tracking-[-0.4px]"
+                                                },
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "props": {
+                                                            "className": "text-[15px] font-bold text-didim-ink dark:text-white"
+                                                        },
+                                                        "text": "$t:didimdol.explore.rec_next_label"
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "props": {
+                                                    "className": "text-[13px] leading-[1.65] tracking-[-0.4px] text-didim-muted dark:text-gray-400"
+                                                },
+                                                "text": "$t:didimdol.explore.rec_next_hint"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Input",
+                                                "props": {
+                                                    "className": "min-h-[54px] w-full rounded-[10px] border border-didim-line bg-white p-4 text-[15px] leading-[1.65] tracking-[-0.4px] text-didim-ink dark:text-white placeholder:text-didim-muted focus:border-didim-green focus:outline-none dark:border-gray-700 dark:bg-gray-900",
+                                                    "name": "next_step",
+                                                    "maxLength": 200,
+                                                    "placeholder": "$t:didimdol.explore.rec_next_placeholder",
+                                                    "value": "{{_local.profileForm?.next_step ?? ''}}",
+                                                    "data-testid": "didimdol-profile-next_step",
+                                                    "type": "text"
+                                                },
+                                                "actions": [
+                                                    {
+                                                        "type": "change",
+                                                        "handler": "setState",
+                                                        "params": {
+                                                            "target": "local",
+                                                            "profileForm.next_step": "{{$event.target.value}}"
+                                                        }
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "props": {
+                                                    "className": "self-end text-[12px] leading-[1.65] tracking-[-0.4px] text-didim-muted dark:text-gray-400"
+                                                },
+                                                "text": "{{(_local.profileForm?.next_step ?? '').length + ' / 200'}}"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "props": {
+                                            "className": "flex w-full items-start gap-2.5 rounded-[14px] bg-didim-mist p-3.5 lg:rounded-[12px] lg:p-4  dark:bg-gray-800"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "Img",
+                                                "props": {
+                                                    "className": "mt-0.5 size-[18px] shrink-0",
+                                                    "src": "/api/templates/assets/sirsoft-basic?file=images/didimdol/icon-info.svg",
+                                                    "alt": ""
+                                                }
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "P",
+                                                "props": {
+                                                    "className": "flex-1 break-keep text-[12px] leading-[1.5] tracking-[-0.3px] text-didim-muted dark:text-gray-400 lg:text-[13px] lg:leading-[1.65] lg:tracking-[-0.4px]"
+                                                },
+                                                "text": "$t:didimdol.explore.privacy"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "props": {
+                                            "className": "flex w-full flex-col-reverse gap-2.5 sm:flex-row sm:justify-between"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "Button",
+                                                "props": {
+                                                    "className": "flex min-h-[46px] items-center justify-center rounded-[10px] border border-didim-line bg-white px-5 py-2.5 text-[15px] font-bold leading-[1.65] tracking-[-0.4px] text-didim-green dark:text-emerald-400 hover:bg-didim-mist dark:border-gray-700 dark:bg-gray-900 cursor-pointer",
+                                                    "type": "button"
+                                                },
+                                                "actions": [
+                                                    {
+                                                        "type": "click",
+                                                        "handler": "navigate",
+                                                        "params": {
+                                                            "path": "/jobfit"
+                                                        }
+                                                    }
+                                                ],
+                                                "text": "$t:didimdol.mentoring.cancel"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Button",
+                                                "props": {
+                                                    "className": "flex min-h-[46px] items-center justify-center gap-2.5 rounded-[10px] border border-didim-green bg-didim-green px-5 py-2.5 text-[15px] font-bold leading-[1.65] tracking-[-0.4px] text-white hover:bg-[#006b4e] disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer",
+                                                    "type": "button",
+                                                    "disabled": "{{_local.saving}}",
+                                                    "data-testid": "didimdol-profile-save"
+                                                },
+                                                "actions": [
+                                                    {
+                                                        "type": "click",
+                                                        "handler": "sequence",
+                                                        "actions": [
+                                                            {
+                                                                "handler": "setState",
+                                                                "params": {
+                                                                    "target": "local",
+                                                                    "saving": true
+                                                                }
+                                                            },
+                                                            {
+                                                                "handler": "apiCall",
+                                                                "auth_required": true,
+                                                                "target": "/api/modules/sirsoft-jobfit/me/jobfit/profile",
+                                                                "params": {
+                                                                    "method": "PUT",
+                                                                    "body": "{{ { interest_fields: (_local.profileForm?.interest_fields ?? []), interest_note: (_local.profileForm?.interest_note ?? '').trim() || null, experience_note: (_local.profileForm?.experience_note ?? '').trim() || null, explore_note: (_local.profileForm?.explore_note ?? '').trim() || null, next_step: (_local.profileForm?.next_step ?? '').trim() || null } }}"
+                                                                },
+                                                                "onSuccess": [
+                                                                    {
+                                                                        "handler": "setState",
+                                                                        "params": {
+                                                                            "target": "local",
+                                                                            "saving": false
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "handler": "toast",
+                                                                        "params": {
+                                                                            "type": "success",
+                                                                            "message": "$t:didimdol.explore.saved"
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "handler": "navigate",
+                                                                        "params": {
+                                                                            "path": "/jobfit"
+                                                                        }
+                                                                    }
+                                                                ],
+                                                                "onError": [
+                                                                    {
+                                                                        "handler": "setState",
+                                                                        "params": {
+                                                                            "target": "local",
+                                                                            "saving": false
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "handler": "toast",
+                                                                        "params": {
+                                                                            "type": "error",
+                                                                            "message": "{{error.message}}"
+                                                                        }
+                                                                    }
+                                                                ]
+                                                            }
+                                                        ]
+                                                    }
+                                                ],
+                                                "text": "$t:didimdol.explore.save"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "basic",
+                                "name": "Div",
+                                "props": {
+                                    "className": "flex w-full flex-col gap-[22px] lg:w-[320px] lg:shrink-0"
+                                },
+                                "children": [
+                                    {
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "props": {
+                                            "className": "flex w-full flex-col gap-[18px] rounded-[20px] bg-didim-mint p-7 leading-[1.65] tracking-[-0.4px] dark:bg-gray-800"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "Img",
+                                                "props": {
+                                                    "className": "size-[27px]",
+                                                    "src": "/api/templates/assets/sirsoft-basic?file=images/didimdol/icon-footprints.svg",
+                                                    "alt": ""
+                                                }
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "props": {
+                                                    "className": "text-[21px] font-bold text-didim-ink dark:text-white"
+                                                },
+                                                "text": "$t:didimdol.explore.tip_title"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Div",
+                                                "props": {
+                                                    "className": "flex flex-col gap-1 text-[13px] text-didim-muted dark:text-gray-400"
+                                                },
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "text": "$t:didimdol.explore.next_q1"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "text": "$t:didimdol.explore.next_q2"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "text": "$t:didimdol.explore.next_q3"
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "props": {
+                                            "className": "flex w-full flex-col gap-[18px] rounded-[20px] border border-didim-line bg-white p-7 leading-[1.65] tracking-[-0.4px] dark:border-gray-700 dark:bg-gray-900"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "Img",
+                                                "props": {
+                                                    "className": "size-6",
+                                                    "src": "/api/templates/assets/sirsoft-basic?file=images/didimdol/icon-shield-check.svg",
+                                                    "alt": ""
+                                                }
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "props": {
+                                                    "className": "text-[15px] font-bold text-didim-ink dark:text-white"
+                                                },
+                                                "text": "$t:didimdol.explore.only_me_title"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "props": {
+                                                    "className": "text-[13px] text-didim-muted dark:text-gray-400"
+                                                },
+                                                "text": "$t:didimdol.explore.only_me_desc"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ],
+                        "if": "{{!!portfolio?.data?.portfolio || !!_global.didimdolPortfolioSkipped || !!(profile?.data?.interest_note || profile?.data?.experience_note || profile?.data?.explore_note || profile?.data?.next_step)}}"
+                    }
+                ]
+            }
+        ]
+    }
+}

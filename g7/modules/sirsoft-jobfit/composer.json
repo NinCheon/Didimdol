@@ -1,0 +1,36 @@
+{
+    "name": "modules/sirsoft-jobfit",
+    "description": "Job-fit analysis module for Gnuboard7",
+    "type": "library",
+    "version": "0.11.0",
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "Modules\\Sirsoft\\Jobfit\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Modules\\Sirsoft\\Jobfit\\Tests\\": "tests/"
+        }
+    },
+    "require": {
+        "php": "^8.2",
+        "anthropic-ai/sdk": "^1.6"
+    },
+    "provide": {
+        "psr/http-client-implementation": "1.0",
+        "psr/http-factory-implementation": "1.0"
+    },
+    "replace": {
+        "psr/http-client": "*",
+        "psr/http-message": "*",
+        "psr/http-factory": "*",
+        "psr/log": "*"
+    },
+    "config": {
+        "allow-plugins": {
+            "php-http/discovery": false
+        }
+    }
+}

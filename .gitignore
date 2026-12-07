@@ -1,0 +1,16 @@
+# 비밀값·서버 데이터
+.env
+*.env
+!*.env.example
+!deploy/*.example
+engine/collector_data/
+*.sqlite3
+*.log
+
+# 의존성·빌드 부산물
+node_modules/
+vendor/
+__pycache__/
+*.pyc
+*.map
+.DS_Store

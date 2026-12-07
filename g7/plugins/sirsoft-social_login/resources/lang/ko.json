@@ -1,0 +1,64 @@
+{
+    "editor": {
+        "data_source": {
+            "socialAccounts": "간편 로그인 연결",
+            "socialStatus": "간편 로그인 준비 상태"
+        }
+    },
+    "provider": {
+        "kakao": "카카오",
+        "google": "구글"
+    },
+    "buttons": {
+        "divider_login": "또는 간편 로그인",
+        "kakao_login": "카카오 로그인",
+        "google_login": "Google 계정으로 계속하기",
+        "kakao_signup": "카카오로 시작하기",
+        "google_signup": "Google로 가입하기"
+    },
+    "mypage": {
+        "title": "간편 로그인 연결",
+        "description": "카카오·구글 계정을 연결하면 그 계정으로도 로그인할 수 있어요.",
+        "linked": "연결됨",
+        "not_linked": "연결 안 됨",
+        "link": "연결하기",
+        "unlink": "연결 해제",
+        "unlinked": "연결을 해제했어요.",
+        "last_method_note": "간편 가입 계정은 비밀번호를 정하기 전까지 마지막 연결을 해제할 수 없어요. 비밀번호 찾기로 비밀번호를 정할 수 있어요."
+    },
+    "settings": {
+        "title": "간편 로그인 설정",
+        "description": "카카오·구글 로그인을 켜고 키를 관리합니다.",
+        "env_note": "Client ID·Secret 은 여기 입력하거나 서버 .env(KAKAO_CLIENT_ID 등)에 둘 수 있습니다. 여기 입력한 값이 우선합니다. 비워 두면 .env 값을 씁니다.",
+        "section_kakao": "카카오 로그인",
+        "section_google": "구글 로그인",
+        "enabled": "사용",
+        "enabled_hint": "끄면 로그인·가입 화면에서 버튼이 사라집니다.",
+        "client_id": "Client ID",
+        "client_id_hint": "카카오: 플랫폼 키의 REST API 키 · 구글: OAuth 클라이언트 ID",
+        "client_secret": "Client Secret",
+        "client_secret_hint": "암호화해서 저장합니다.",
+        "redirect_uri": "Redirect URI",
+        "redirect_uri_hint": "이 주소를 제공자 콘솔에 글자 그대로 등록하세요.",
+        "status": "준비 상태",
+        "status_env": "준비됨 (.env)",
+        "status_settings": "준비됨 (이 화면)",
+        "status_missing": "키 없음"
+    },
+    "errors": {
+        "disabled": "지금은 이 간편 로그인을 사용할 수 없습니다.",
+        "denied": "간편 로그인을 취소했습니다.",
+        "state_invalid": "로그인 요청이 만료되었거나 올바르지 않습니다. 처음부터 다시 시도해 주세요.",
+        "provider_error": "간편 로그인 제공자와 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.",
+        "email_exists": "이미 가입된 이메일입니다. 기존 계정으로 로그인한 뒤 마이페이지에서 간편 로그인을 연결해 주세요.",
+        "already_linked": "이 간편 로그인 계정은 이미 다른 회원에 연결되어 있습니다.",
+        "provider_linked": "이미 같은 서비스의 다른 계정이 연결되어 있습니다. 연결을 해제한 뒤 다시 시도해 주세요.",
+        "ticket_invalid": "로그인 정보가 만료되었습니다. 처음부터 다시 시도해 주세요.",
+        "account_inactive": "로그인할 수 없는 계정입니다. 관리자에게 문의해 주세요.",
+        "account_locked": "로그인 시도가 많아 계정이 잠겨 있습니다. 잠시 후 다시 시도해 주세요.",
+        "two_factor_required": "이 사이트는 2단계 인증을 사용합니다. 이메일과 비밀번호로 로그인해 주세요.",
+        "last_login_method": "로그인할 수 있는 마지막 수단이라 해제할 수 없습니다. 비밀번호 찾기로 비밀번호를 정한 뒤 해제해 주세요.",
+        "email_verification": "이메일 인증을 마쳐야 가입할 수 있습니다. 인증번호를 받아 확인한 뒤 다시 시도해 주세요.",
+        "not_linked": "연결된 간편 로그인 계정이 없습니다."
+    }
+}

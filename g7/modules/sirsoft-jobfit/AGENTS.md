@@ -21,7 +21,7 @@
 2. **채용 트렌드 분석** — 매일 수집 뒤 `sirsoft-jobfit:analyze-trends` 가 최근 90일 공고(숨김 포함)를 집계하고(`TrendStatsBuilder` — 숫자의 단일 출처), Claude 가 그 집계와 공고 요건 발췌를 읽어 한 줄 요약·눈여겨볼 점·자주 찾는 역량·누구에게나 맞는 학습 추천을 쓴다(`AnthropicTrendAdvisor`). 날짜별 한 건(`jobfit_trend_reports`). AI 가 실패하면 집계만 저장한다(stats_only). 홈 배너가 가장 최근 분석을 보여 준다.
 3. **학습 추천** — 포트폴리오 정리 결과(분야·역량·경험·보완점, 객관적 자료)와 그날의 트렌드로 강의(Coursera·edX·K-MOOC)·자격증(Q-Net·데이터자격검정)을 고른다(`LearningService`). 주소는 AI 가 아니라 서버가 공급처 검색 화면으로 만든다(`LearningLinks`). 개인 추천은 「트렌드 날짜 + 포트폴리오 정리 시각」 기준으로 하루 캐시한다.
 4. **포트폴리오 정리** — GitHub·PDF 를 Claude 로 정리해 저장하고, 잘 맞는 공고를 추천한다.
-5. **멘토링 미팅룸** — 멘토링 게시판(sirsoft-board `mentoring`) 질문 글 하나에 미팅룸 하나. 멘티(질문 작성자)와 멘토(멘토 권한)가 시간을 제안·수락해 일정을 정하고(`MentoringService`), 확정 시각 10분 전부터 미팅 길이 + 30분까지 두 사람만 들어가 채팅한다. 실시간 서버 없이 2초 간격 신호(sync)로 위치·메시지를 주고받는다. 위치는 모듈 캐시에 몇 초만, 메시지만 저장한다.
+5. **멘토링 미팅룸** — 멘토링 게시판(sirsoft-board `mentoring`) 질문 글 하나에 미팅룸 하나. 멘티(질문 작성자)와 그 질문을 맡은 멘토 두 사람만 언제든 들어가 채팅한다(`MentoringService`). 멘토 자리는 비어 있다가 멘토 권한 회원이 들어오거나 시간을 제안·수락하면 그 사람이 맡는다(조건부 갱신이라 먼저 맡은 한 사람). 시간 제안·수락은 만날 시각을 알리는 안내일 뿐 입장을 막지 않는다(2026-12-08 결정). 실시간 서버 없이 2초 간격 신호(sync)로 위치·메시지를 주고받는다. 위치는 모듈 캐시에 몇 초만, 메시지만 저장한다.
 
 수집 원칙: 수집기 이름(`DidimdolInternshipCollector`)을 숨기지 않고, 목록·상세를 읽기 전마다 robots.txt 를 확인한다(`RobotsPolicy`). 자동 수집을 막은 사이트와 서버에서 접속되지 않는 사이트는 `InstituteBoards::UNAVAILABLE` 에 사유와 함께 둔다. 차단을 우회하지 않는다.
 
@@ -61,7 +61,7 @@
 
 트렌드는 `sirsoft-jobfit:analyze-trends` → `TrendService::analyze()` → `JobfitInternshipRepositoryInterface::recentForTrend()` → `TrendStatsBuilder::build()` → `TrendAdvisorInterface::analyze()` → `TrendAnalysis::normalize()` → `JobfitTrendReportRepositoryInterface::saveForDate()`. 공개 API `GET trends/latest` 가 최근 분석과 공통 학습 추천을, `GET me/jobfit/learning` 이 맞춤 추천을 낸다.
 
-멘토링 미팅룸은 `MentoringController` → `MentoringService` → `JobfitMentoringRepositoryInterface` + `MentoringPostLookupInterface`(게시판 모듈의 `PostRepositoryInterface` 로 질문 글 작성자를 읽는다). 모든 주소는 질문 글 번호(`{post}`)로 방을 찾고 처음 열 때 만든다. 멘티가 낸 제안은 멘토 누구나 수락할 수 있고 수락한 멘토가 그 방의 멘토가 된다. 멘토가 낸 제안은 멘티가 수락·거절한다. 수락하면 나머지 제안은 한 트랜잭션에서 닫힌다. 입장·신호·메시지는 참여자이면서 열린 시간일 때만(아니면 403/423).
+멘토링 미팅룸은 `MentoringController` → `MentoringService` → `JobfitMentoringRepositoryInterface` + `MentoringPostLookupInterface`(게시판 모듈의 `PostRepositoryInterface` 로 질문 글 작성자를 읽는다). 모든 주소는 질문 글 번호(`{post}`)로 방을 찾고 처음 열 때 만든다. 빈 방에 멘토가 입장하거나 시간을 내면 `claimMentor()`(멘토 자리가 비었을 때만 쓰는 조건부 갱신)로 자리를 맡고, 그 사이 다른 멘토가 맡았으면 403 `seat_taken`. 멘티가 낸 제안은 그 방의 멘토(자리가 비었으면 멘토 누구나)가 수락하고 수락한 멘토가 자리를 맡는다. 멘토가 낸 제안은 멘티가 수락·거절한다. 수락하면 나머지 제안은 한 트랜잭션에서 닫힌다. 일정 취소는 멘토 자리를 비우지 않는다(탈퇴 정리만 비운다). 입장·신호·메시지는 참여자일 때만(아니면 403).
 
 사용자 화면 공고 목록은 공개 상태이면서 접수 중(마감일이 오늘 이후, 또는 마감일을 모르면 게시 후 `expire_days` 일 이내)인 공고만 낸다.
 <!-- @intent END -->
@@ -107,7 +107,7 @@
 | 주관적 자기평가(성향 검사·자기 점수) 다시 추가 | CV·포트폴리오 같은 객관적 자료만 저장 | 2026-12-07 결정 — 데이터베이스에는 객관적인 정보만 둔다 |
 | 트렌드 숫자를 AI 가 계산하게 함 | `TrendStatsBuilder` 가 집계하고 AI 는 문장만 | 숫자의 단일 출처가 둘이면 배너와 근거가 갈린다 |
 | AI 가 쓴 강의 주소를 그대로 링크 | `LearningLinks` 가 공급처 검색 주소를 만든다 | 생성형 모델의 주소는 없는 페이지일 수 있다 |
-| 미팅룸 참여 판정을 화면에서만 | 서비스가 입장·신호·메시지마다 참여자·열린 시간을 판정 | 화면 조건은 우회할 수 있다 — 대화는 두 사람만 읽어야 한다 |
+| 미팅룸 참여 판정을 화면에서만 | 서비스가 입장·신호·메시지마다 참여자를 판정 | 화면 조건은 우회할 수 있다 — 대화는 두 사람만 읽어야 한다 |
 | 미팅룸 위치 신호를 DB 에 저장 | 모듈 캐시에 몇 초만 | 2초마다 오는 값이다 — 저장하면 쓰기 폭주이고 개인 기록이 된다 |
 | 템플릿에서 임의 태그를 저장 | FormRequest와 카탈로그가 함께 허용하는 태그만 사용 | 추천 근거가 비어 있는 데이터를 막는다 |
 <!-- @intent END -->

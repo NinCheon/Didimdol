@@ -695,10 +695,8 @@
                                                 "type": "click",
                                                 "handler": "navigate",
                                                 "params": {
-                                                    "path": "/mentoring",
-                                                    "query": {
-                                                        "tab": "interview"
-                                                    }
+                                                    "path": "/interviews",
+                                                    "query": {}
                                                 }
                                             }
                                         ],
@@ -2142,10 +2140,8 @@
                                                         "type": "click",
                                                         "handler": "navigate",
                                                         "params": {
-                                                            "path": "/mentoring",
-                                                            "query": {
-                                                                "tab": "interview"
-                                                            }
+                                                            "path": "/interviews",
+                                                            "query": {}
                                                         },
                                                         "comment": "audit:allow layout-list-context-navigate-merge-query 다른 화면(연구직 인터뷰)으로 이동"
                                                     }
@@ -2166,12 +2162,11 @@
                                                     "meta": "한국항공우주연구원 · 위성우주탐사제어팀",
                                                     "image": "/api/templates/assets/sirsoft-basic?file=images/didimdol/interview-mech.jpg",
                                                     "alt": "위성 시험실에서 자세 제어 시험을 지켜보는 연구원 (AI 생성 이미지)",
-                                                    "path": "/mentoring",
+                                                    "path": "/interviews",
                                                     "query": {
-                                                        "tab": "interview",
                                                         "interview": "mech"
                                                     },
-                                                    "href": "/mentoring?tab=interview&interview=mech"
+                                                    "href": "/interviews?interview=mech"
                                                 },
                                                 {
                                                     "id": "elec",
@@ -2180,12 +2175,11 @@
                                                     "meta": "한국항공우주연구원 · 위성우주탐사연구소 위성우주탐사제품보증실",
                                                     "image": "/api/templates/assets/sirsoft-basic?file=images/didimdol/interview-elec.jpg",
                                                     "alt": "현미경으로 위성 전자 기판을 살펴보는 연구원의 손 (AI 생성 이미지)",
-                                                    "path": "/mentoring",
+                                                    "path": "/interviews",
                                                     "query": {
-                                                        "tab": "interview",
                                                         "interview": "elec"
                                                     },
-                                                    "href": "/mentoring?tab=interview&interview=elec"
+                                                    "href": "/interviews?interview=elec"
                                                 },
                                                 {
                                                     "id": "chem",
@@ -2194,12 +2188,11 @@
                                                     "meta": "한국화학연구원 · 고기능고분자연구센터",
                                                     "image": "/api/templates/assets/sirsoft-basic?file=images/didimdol/interview-chem.jpg",
                                                     "alt": "고분자 박막 시료를 핀셋으로 들어 보는 연구원 (AI 생성 이미지)",
-                                                    "path": "/mentoring",
+                                                    "path": "/interviews",
                                                     "query": {
-                                                        "tab": "interview",
                                                         "interview": "chem"
                                                     },
-                                                    "href": "/mentoring?tab=interview&interview=chem"
+                                                    "href": "/interviews?interview=chem"
                                                 },
                                                 {
                                                     "id": "material",
@@ -2208,12 +2201,11 @@
                                                     "meta": "한국전자통신연구원(ETRI) · 플렉시블전자소자연구실",
                                                     "image": "/api/templates/assets/sirsoft-basic?file=images/didimdol/interview-material.jpg",
                                                     "alt": "식물 잎에 붙인 얇은 전자 센서를 조정하는 연구원 (AI 생성 이미지)",
-                                                    "path": "/mentoring",
+                                                    "path": "/interviews",
                                                     "query": {
-                                                        "tab": "interview",
                                                         "interview": "material"
                                                     },
-                                                    "href": "/mentoring?tab=interview&interview=material"
+                                                    "href": "/interviews?interview=material"
                                                 },
                                                 {
                                                     "id": "data",
@@ -2222,12 +2214,11 @@
                                                     "meta": "한국과학기술정보연구원(KISTI) · 기계공학·데이터 분석 전공",
                                                     "image": "/api/templates/assets/sirsoft-basic?file=images/didimdol/interview-data.jpg",
                                                     "alt": "데이터 파이프라인과 지식 그래프를 띄운 화면 앞의 연구원 (AI 생성 이미지)",
-                                                    "path": "/mentoring",
+                                                    "path": "/interviews",
                                                     "query": {
-                                                        "tab": "interview",
                                                         "interview": "data"
                                                     },
-                                                    "href": "/mentoring?tab=interview&interview=data"
+                                                    "href": "/interviews?interview=data"
                                                 }
                                             ],
                                             "interval": 6000,

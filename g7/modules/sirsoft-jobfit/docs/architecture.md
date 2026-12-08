@@ -15,7 +15,7 @@
 
 트렌드는 `TrendService`(오케스트레이션) → `TrendStatsBuilder`(DB 를 모르는 순수 집계) → `TrendAdvisorInterface`(Claude, 구조화 출력) → `TrendAnalysis::normalize`(개수·길이 자르기) → `JobfitTrendReportRepositoryInterface`. 학습 추천은 `LearningService` 가 포트폴리오·트렌드를 모아 같은 AI 계약의 `recommend()` 를 부르고, `LearningLinks` 가 공급처 검색 주소를 붙인다.
 
-멘토링 미팅룸은 `MentoringService` 가 자리(멘티·멘토·방문자)·일정·열린 시간을 판정하고, `JobfitMentoringRepositoryInterface`(방·제안·메시지)와 `MentoringPostLookupInterface`(게시판 모듈 질문 글)를 쓴다. 위치 신호는 모듈 캐시(`CacheInterface`)에만 둔다. 도메인 사유는 `MentoringException`(사유 코드 + HTTP 상태)로 올라와 컨트롤러가 다국어 키 응답으로 바꾼다.
+멘토링 미팅룸은 `MentoringService` 가 자리(멘티·멘토·방문자)·멘토 자리 맡기·일정 제안을 판정하고(입장은 시간과 무관하게 참여자면 열린다), `JobfitMentoringRepositoryInterface`(방·제안·메시지)와 `MentoringPostLookupInterface`(게시판 모듈 질문 글)를 쓴다. 위치 신호는 모듈 캐시(`CacheInterface`)에만 둔다. 도메인 사유는 `MentoringException`(사유 코드 + HTTP 상태)로 올라와 컨트롤러가 다국어 키 응답으로 바꾼다.
 
 디딤돌 AI 엔진(`DidimdolEngineClient`)은 공고 원문 읽기에만 쓴다. `X-Didimdol-Key` 를 실어 부르고, 엔진 오류는 `DidimdolEngineException` 사유 코드로 바뀐다.
 <!-- @intent END -->

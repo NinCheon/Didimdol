@@ -66,8 +66,7 @@ _`getSettingsSchema()` 선언이 없습니다._
 
 | 확장 | 유형 | 요구 버전 |
 |---|---|---|
-| `pre-basic` | 템플릿 | `>=0.9.0` |
-| `sirsoft-basic` | 템플릿 | `>=0.11.0` |
+| `sirsoft-basic` | 템플릿 | `>=0.12.0` |
 <!-- @generated:dependencies END -->
 
 <!-- @intent START -->

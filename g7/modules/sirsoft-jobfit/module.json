@@ -5,7 +5,7 @@
         "ko": "맞는자리",
         "en": "Job Fit"
     },
-    "version": "0.11.0",
+    "version": "0.12.0",
     "license": "MIT",
     "description": {
         "ko": "대구·경북 취준생을 위한 직무 적합도 분석과 지역 멘토링 모듈",

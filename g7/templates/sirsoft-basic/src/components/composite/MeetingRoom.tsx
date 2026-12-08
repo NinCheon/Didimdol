@@ -45,10 +45,9 @@ export interface MeetingEnterInfo {
   room_id: number;
   post_id: number;
   me: { role: MeetingRole; name: string };
-  peer: { role: MeetingRole; name: string };
+  /** 멘토가 아직 들어오지 않았으면 name 이 null — 들어오면 신호가 이름을 실어 온다 */
+  peer: { role: MeetingRole; name: string | null };
   scheduled_label: string | null;
-  closes_at: string | null;
-  closes_label: string | null;
 }
 
 export interface MeetingRoomProps {
@@ -206,12 +205,17 @@ export const MeetingRoom: React.FC<MeetingRoomProps> = ({
           appendMessages(data.messages ?? []);
           const peer = data.peer;
           setPeerOnline(!!peer);
-          engineRef.current?.setPeer(peer ? { ...peer, name: infoRef.current?.peer.name ?? '' } : null);
-          if (data.window && data.window !== 'open') setEnded(true);
+          if (peer?.name && infoRef.current && infoRef.current.peer.name !== peer.name) {
+            const next = { ...infoRef.current, peer: { ...infoRef.current.peer, name: peer.name } };
+            infoRef.current = next;
+            setInfo(next);
+          }
+          engineRef.current?.setPeer(peer ? { ...peer, name: peer.name ?? infoRef.current?.peer.name ?? '' } : null);
         })
         .catch((e: any) => {
           if (!alive) return;
-          if (e?.response?.status === 423 || e?.response?.status === 403) setEnded(true);
+          // 이 방에 더는 머물 수 없다 (다른 멘토가 자리를 맡았거나 질문이 지워짐)
+          if (e?.response?.status === 403 || e?.response?.status === 404) setEnded(true);
         })
         .finally(() => { busy = false; });
     };
@@ -265,7 +269,7 @@ export const MeetingRoom: React.FC<MeetingRoomProps> = ({
       if (message) appendMessages([message]);
       setDraft('');
     } catch (e: any) {
-      if (e?.response?.status === 423) setEnded(true);
+      if (e?.response?.status === 403 || e?.response?.status === 404) setEnded(true);
       setSendError(errorText(e, t('send_failed')));
     } finally {
       setSending(false);
@@ -329,7 +333,7 @@ export const MeetingRoom: React.FC<MeetingRoomProps> = ({
                   <Div className={`flex size-16 items-center justify-center rounded-full ${p.role === 'mentor' ? 'bg-[#f6c9a0]' : 'bg-[#9ad9b8]'}`}>
                     <Ico name="fa-seedling" className="text-2xl text-[#2b2a28]" />
                   </Div>
-                  <Span className="rounded-full bg-white/90 px-3 py-0.5 text-xs font-bold text-[#2b2a28]">{p.name}</Span>
+                  <Span className="rounded-full bg-white/90 px-3 py-0.5 text-xs font-bold text-[#2b2a28]">{p.name ?? t('role_mentor')}</Span>
                 </Div>
               ))}
             </Div>
@@ -337,14 +341,15 @@ export const MeetingRoom: React.FC<MeetingRoomProps> = ({
           </Div>
         )}
 
-        {/* 위쪽 안내 — 상대 접속 · 끝나는 시각 · 피아노 */}
+        {/* 위쪽 안내 — 상대 접속 · 피아노 */}
         <Div className="pointer-events-none absolute inset-x-0 top-0 flex flex-wrap items-start justify-between gap-2 p-3">
           <Div className="pointer-events-auto flex flex-col gap-0.5 rounded-2xl bg-white/90 px-3.5 py-2 shadow-sm backdrop-blur dark:bg-gray-900/85" data-testid="meeting-status">
             <Span className="flex items-center gap-1.5 text-xs font-bold text-didim-ink dark:text-white sm:text-sm">
               <Span className={`inline-block size-2 rounded-full ${peerOnline ? 'bg-emerald-500' : 'bg-gray-400'}`} />
-              {peerOnline ? t('peer_online', { role: peerLabel, name: info.peer.name }) : t('peer_waiting', { role: peerLabel, name: info.peer.name })}
+              {info.peer.name === null
+                ? t('mentor_waiting')
+                : peerOnline ? t('peer_online', { role: peerLabel, name: info.peer.name }) : t('peer_waiting', { role: peerLabel, name: info.peer.name })}
             </Span>
-            {info.closes_label && <Span className="text-[11px] text-didim-muted dark:text-gray-400 sm:text-xs">{t('closes_at', { time: info.closes_label })}</Span>}
           </Div>
           <Div className="pointer-events-auto flex items-center gap-2 rounded-2xl bg-white/90 px-3 py-2 shadow-sm backdrop-blur dark:bg-gray-900/85">
             <Button type="button" onClick={togglePiano} aria-pressed={pianoOn} data-testid="meeting-piano"

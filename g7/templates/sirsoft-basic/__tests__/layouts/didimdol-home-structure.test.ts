@@ -30,6 +30,7 @@ import mentoringRoom from '../../layouts/didimdol/mentoring_room.json';
 import notice from '../../layouts/didimdol/notice.json';
 import noticeDetail from '../../layouts/didimdol/notice_detail.json';
 import mentoring from '../../layouts/didimdol/mentoring.json';
+import interviews from '../../layouts/didimdol/interviews.json';
 import mentoringDetail from '../../layouts/didimdol/mentoring_detail.json';
 import mentoringWrite from '../../layouts/didimdol/mentoring_write.json';
 import explore from '../../layouts/didimdol/explore.json';
@@ -90,6 +91,7 @@ const didimdolNodes: Node[] = [
   notice,
   noticeDetail,
   mentoring,
+  interviews,
   mentoringDetail,
   mentoringWrite,
   explore,
@@ -109,7 +111,7 @@ function lookup(dict: Record<string, any>, key: string): unknown {
 
 describe('디딤돌 레이아웃 구조', () => {
   it('헤더·전체 메뉴·푸터·모바일 앱 바·하단 탭 노드가 기본 레이아웃에 존재한다', () => {
-    expect(didimdolNodes).toHaveLength(20);
+    expect(didimdolNodes).toHaveLength(21);
   });
 
   it('관리자 링크는 관리자 계정에게만, 데스크톱·모바일 모두에 보인다', () => {
@@ -198,7 +200,7 @@ describe('디딤돌 레이아웃 구조', () => {
   it('상단 메뉴와 직무 탐색 탭은 슬라이딩 언더라인(SlidingNav)을 쓴다', () => {
     let header: any;
     walk(findById('didimdol_desktop_header'), (n) => { if (n.name === 'SlidingNav') header = n; });
-    expect(header?.props?.items?.map((i: any) => i.key)).toEqual(['home', 'explore', 'mentoring', 'notice']);
+    expect(header?.props?.items?.map((i: any) => i.key)).toEqual(['home', 'explore', 'interviews', 'mentoring', 'notice']);
     for (const layout of [explore, jobs]) {
       let tabs: any;
       walk(layout, (n) => { if (n.name === 'SlidingNav') tabs = n; });

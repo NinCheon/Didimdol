@@ -2,7 +2,7 @@
  * @file didimdol-mentoring-room.test.ts
  * @description 멘토링 미팅룸 · 정출연 트렌드 배너 · 학습 추천 배너 구조 회귀 테스트 (2026-12-07)
  *
- * 1. 멘토링 질문 상세 — 미팅룸 카드(입장 버튼은 참여자에게 늘 보이고 열린 시간에만 눌림)와 일정 조율 패널
+ * 1. 멘토링 질문 상세 — 미팅룸 카드(입장 버튼은 들어갈 수 있는 사람에게 보이고 언제든 눌림)와 일정 조율 패널(제안하면 바로 들어가기)
  * 2. 미팅룸 화면 — 로그인 전용 경로, MeetingRoom 컴포넌트에 질문 번호 전달
  * 3. 홈 — 맨 위 큰 트렌드 배너 + 오른쪽 작은 학습 추천 배너, 데이터 소스
  * 4. 마음돌봄·AI 직무검사 화면이 어디에도 남아 있지 않다
@@ -69,21 +69,33 @@ describe('멘토링 질문 상세 — 미팅룸 카드', () => {
     expect(left[2].if).toBe("{{!!mroom?.data && mroom?.data.role !== 'visitor'}}");
   });
 
-  it('입장 버튼은 참여자에게 늘 보이고, 열린 시간에만 눌리며 미팅룸 화면으로 간다', () => {
+  it('입장 버튼은 들어갈 수 있는 사람(멘티·그 방의 멘토·빈 방의 멘토)에게 보이고, 막지 않고 미팅룸 화면으로 간다', () => {
     const enter = byTestId(mentoringDetail, 'didimdol-room-enter');
-    expect(enter.if).toBe('{{!!mroom?.data?.is_participant}}');
-    expect(enter.props.disabled).toBe('{{!mroom?.data?.can_enter}}');
+    expect(enter.if).toBe('{{!!mroom?.data?.can_enter}}');
+    expect(enter.props.disabled).toBeUndefined();
     expect(enter.actions[0]).toMatchObject({ handler: 'navigate', params: { path: '/mentoring/{{route.id}}/room' } });
     // 비로그인에게는 로그인 버튼
     expect(byTestId(mentoringDetail, 'didimdol-room-login').actions[0].handler).toBe('redirectToLoginWithReturn');
   });
 
-  it('창 상태마다 안내 문구가 하나씩 있다', () => {
+  it('입장 안내는 멘토 자리 상태로 갈린다 — 시간 창 조건은 남아 있지 않다', () => {
     const hint = byTestId(mentoringDetail, 'didimdol-room-enter-hint');
-    const conds = hint.children.map((c: any) => c.if);
-    for (const w of ['open', 'before', 'ended', 'not_scheduled']) {
-      expect(conds.some((c: string) => c.includes(`window === '${w}'`)), w).toBe(true);
-    }
+    expect(hint.children.map((c: any) => c.text)).toEqual([
+      '$t:didimdol.room.hint_open', '$t:didimdol.room.hint_claim', '$t:didimdol.room.hint_wait_mentor',
+    ]);
+    expect(JSON.stringify(mentoringDetail)).not.toContain('mroom?.data?.window');
+  });
+
+  it('시간을 제안하면 제안한 시각 안내와 바로 들어가기 버튼이 뜬다', () => {
+    const schedule = byTestId(mentoringDetail, 'didimdol-room-schedule');
+    const notice = byTestId(schedule, 'didimdol-room-proposed');
+    expect(schedule.children[1]).toBe(notice);
+    expect(notice.if).toBe('{{!!_local.roomProposed && !!mroom?.data?.can_enter}}');
+    expect(JSON.stringify(notice)).toContain('$t:didimdol.room.proposed_notice|time={{_local.roomProposed');
+    const go = byTestId(notice, 'didimdol-room-proposed-enter');
+    expect(go.actions[0]).toMatchObject({ handler: 'navigate', params: { path: '/mentoring/{{route.id}}/room' } });
+    const submit = byTestId(mentoringDetail, 'didimdol-room-propose-submit');
+    expect(submit.actions[0].onSuccess[0].params.roomProposed).toContain('s.mine');
   });
 
   it('제안 목록의 수락·거절·철회는 각자 권한이 있을 때만 보이고 API 를 부른 뒤 상태를 다시 읽는다', () => {
@@ -103,11 +115,11 @@ describe('멘토링 질문 상세 — 미팅룸 카드', () => {
     }
   });
 
-  it('시간 제안은 10분 단위 날짜·시각 입력으로 보내고, 성공하면 입력을 비우고 다시 읽는다', () => {
+  it('시간 제안은 분 단위 날짜·시각 입력으로 보내고, 성공하면 입력을 비우고 다시 읽는다', () => {
     const form = byTestId(mentoringDetail, 'didimdol-room-propose');
     expect(form.if).toBe('{{!!mroom?.data?.can_propose}}');
     const input = byTestId(form, 'didimdol-room-time');
-    expect(input.props).toMatchObject({ type: 'datetime-local', step: 600, value: "{{_local.slotTime ?? ''}}" });
+    expect(input.props).toMatchObject({ type: 'datetime-local', step: 60, value: "{{_local.slotTime ?? ''}}" });
     const submit = byTestId(form, 'didimdol-room-propose-submit');
     expect(submit.actions[0]).toMatchObject({ handler: 'apiCall', target: API + '/slots', params: { method: 'POST', body: { starts_at: '{{_local.slotTime}}' } } });
     expect(submit.actions[0].onSuccess.map((a: any) => a.handler)).toEqual(['setState', 'refetchDataSource', 'toast']);

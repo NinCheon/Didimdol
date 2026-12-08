@@ -365,9 +365,8 @@
                                                 "type": "click",
                                                 "handler": "navigate",
                                                 "params": {
-                                                    "path": "/mentoring",
+                                                    "path": "/interviews",
                                                     "query": {
-                                                        "tab": "interview",
                                                         "interview": "mech"
                                                     }
                                                 },
@@ -524,9 +523,8 @@
                                                 "type": "click",
                                                 "handler": "navigate",
                                                 "params": {
-                                                    "path": "/mentoring",
+                                                    "path": "/interviews",
                                                     "query": {
-                                                        "tab": "interview",
                                                         "interview": "elec"
                                                     }
                                                 },
@@ -683,9 +681,8 @@
                                                 "type": "click",
                                                 "handler": "navigate",
                                                 "params": {
-                                                    "path": "/mentoring",
+                                                    "path": "/interviews",
                                                     "query": {
-                                                        "tab": "interview",
                                                         "interview": "chem"
                                                     }
                                                 },
@@ -842,9 +839,8 @@
                                                 "type": "click",
                                                 "handler": "navigate",
                                                 "params": {
-                                                    "path": "/mentoring",
+                                                    "path": "/interviews",
                                                     "query": {
-                                                        "tab": "interview",
                                                         "interview": "data"
                                                     }
                                                 },
@@ -1001,9 +997,8 @@
                                                 "type": "click",
                                                 "handler": "navigate",
                                                 "params": {
-                                                    "path": "/mentoring",
+                                                    "path": "/interviews",
                                                     "query": {
-                                                        "tab": "interview",
                                                         "interview": "material"
                                                     }
                                                 },

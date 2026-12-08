@@ -5,7 +5,7 @@
 
 <!-- @generated:badges START — ext:docgen 이 갱신. 이 블록 안은 직접 수정하지 않는다 -->
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.11.0-0066FF?style=flat-square" alt="version 1.11.0">
+  <img src="https://img.shields.io/badge/version-1.12.0-0066FF?style=flat-square" alt="version 1.12.0">
   <img src="https://img.shields.io/badge/type-%ED%85%9C%ED%94%8C%EB%A6%BF-555555?style=flat-square" alt="type 템플릿">
   <img src="https://img.shields.io/badge/%EA%B7%B8%EB%88%84%EB%B3%B4%EB%93%9C7-%3E%3D7.0.11-1F883D?style=flat-square" alt="그누보드7 &gt;=7.0.11">
   <img src="https://img.shields.io/badge/license-MIT-8250DF?style=flat-square" alt="license MIT">
@@ -92,7 +92,7 @@ flowchart LR
 | PHP | `^8.2` |
 | 의존 모듈 | `sirsoft-board` `>=1.0.0` |
 | 의존 모듈 | `sirsoft-ecommerce` `>=1.1.0` |
-| 의존 모듈 | `sirsoft-jobfit` `>=0.11.0` |
+| 의존 모듈 | `sirsoft-jobfit` `>=0.12.0` |
 | 의존 모듈 | `sirsoft-page` `>=1.1.0` |
 | 의존 플러그인 | `sirsoft-daum_postcode` `>=1.0.0` |
 <!-- @generated:requirements END -->
@@ -166,7 +166,7 @@ php artisan template:update sirsoft-basic --force
 |---|---|---|---|
 | `sirsoft-board` | 모듈 | `>=1.0.0` | ✅ |
 | `sirsoft-ecommerce` | 모듈 | `>=1.1.0` | ✅ |
-| `sirsoft-jobfit` | 모듈 | `>=0.11.0` | ✅ |
+| `sirsoft-jobfit` | 모듈 | `>=0.12.0` | ✅ |
 | `sirsoft-page` | 모듈 | `>=1.1.0` | ✅ |
 | `sirsoft-daum_postcode` | 플러그인 | `>=1.0.0` | ✅ |
 

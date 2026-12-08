@@ -1138,7 +1138,7 @@
                                                                 {
                                                                     "handler": "navigate",
                                                                     "params": {
-                                                                        "path": "/mentoring"
+                                                                        "path": "/interviews"
                                                                     }
                                                                 }
                                                             ]
@@ -1504,6 +1504,12 @@
                                             "/jobfit",
                                             "/jobs"
                                         ]
+                                    },
+                                    {
+                                        "key": "interviews",
+                                        "label": "$t:didimdol.nav.interviews",
+                                        "path": "/interviews",
+                                        "testId": "didimdol-nav-interviews"
                                     },
                                     {
                                         "key": "mentoring",
@@ -2444,7 +2450,7 @@
                                                         {
                                                             "handler": "navigate",
                                                             "params": {
-                                                                "path": "/mentoring"
+                                                                "path": "/interviews"
                                                             }
                                                         }
                                                     ]
@@ -3052,6 +3058,63 @@
                                         "className": "{{((_global.routePath ?? route.path ?? '') === '/jobfit' || (_global.routePath ?? route.path ?? '').indexOf('/jobfit/') === 0 || (_global.routePath ?? route.path ?? '') === '/jobs' || (_global.routePath ?? route.path ?? '').indexOf('/jobs/') === 0) ? 'font-bold text-didim-green dark:text-emerald-400' : 'font-normal text-didim-muted dark:text-gray-400'}} text-[11px] leading-[1.5] tracking-[-0.3px] whitespace-nowrap"
                                     },
                                     "text": "$t:didimdol.tabs.explore"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "basic",
+                            "name": "Button",
+                            "props": {
+                                "className": "flex flex-1 flex-col items-center gap-1 cursor-pointer",
+                                "type": "button",
+                                "data-testid": "didimdol-tab-interviews"
+                            },
+                            "actions": [
+                                {
+                                    "type": "click",
+                                    "handler": "navigate",
+                                    "params": {
+                                        "path": "/interviews"
+                                    }
+                                }
+                            ],
+                            "children": [
+                                {
+                                    "type": "basic",
+                                    "name": "Span",
+                                    "props": {
+                                        "className": "{{((_global.routePath ?? route.path ?? '') === '/interviews' || (_global.routePath ?? route.path ?? '').indexOf('/interviews/') === 0) ? 'bg-didim-mint dark:bg-gray-800' : ''}} flex h-7 w-12 items-center justify-center rounded-full"
+                                    },
+                                    "children": [
+                                        {
+                                            "type": "basic",
+                                            "name": "Img",
+                                            "props": {
+                                                "className": "size-[22px]",
+                                                "src": "/api/templates/assets/sirsoft-basic?file=images/didimdol/tab-book-open-active.svg",
+                                                "alt": ""
+                                            },
+                                            "if": "{{((_global.routePath ?? route.path ?? '') === '/interviews' || (_global.routePath ?? route.path ?? '').indexOf('/interviews/') === 0)}}"
+                                        },
+                                        {
+                                            "type": "basic",
+                                            "name": "Img",
+                                            "props": {
+                                                "className": "size-[22px]",
+                                                "src": "/api/templates/assets/sirsoft-basic?file=images/didimdol/tab-book-open.svg",
+                                                "alt": ""
+                                            },
+                                            "if": "{{!(((_global.routePath ?? route.path ?? '') === '/interviews' || (_global.routePath ?? route.path ?? '').indexOf('/interviews/') === 0))}}"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "basic",
+                                    "name": "Span",
+                                    "props": {
+                                        "className": "{{((_global.routePath ?? route.path ?? '') === '/interviews' || (_global.routePath ?? route.path ?? '').indexOf('/interviews/') === 0) ? 'font-bold text-didim-green dark:text-emerald-400' : 'font-normal text-didim-muted dark:text-gray-400'}} text-[11px] leading-[1.5] tracking-[-0.3px] whitespace-nowrap"
+                                    },
+                                    "text": "$t:didimdol.tabs.interviews"
                                 }
                             ]
                         },

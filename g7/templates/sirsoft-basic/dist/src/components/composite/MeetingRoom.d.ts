@@ -16,13 +16,12 @@ export interface MeetingEnterInfo {
         role: MeetingRole;
         name: string;
     };
+    /** 멘토가 아직 들어오지 않았으면 name 이 null — 들어오면 신호가 이름을 실어 온다 */
     peer: {
         role: MeetingRole;
-        name: string;
+        name: string | null;
     };
     scheduled_label: string | null;
-    closes_at: string | null;
-    closes_label: string | null;
 }
 export interface MeetingRoomProps {
     /** 멘토링 질문 글 번호 (route.id) */

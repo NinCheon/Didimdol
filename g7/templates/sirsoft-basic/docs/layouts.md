@@ -5,14 +5,14 @@
 ## 레이아웃 목록
 
 <!-- @generated:layouts START — ext:docgen 이 갱신. 이 블록 안은 직접 수정하지 않는다 -->
-레이아웃 184개 (루트: `layouts`).
+레이아웃 185개 (루트: `layouts`).
 
 | 그룹 | 개수 |
 |---|---|
 | `(root)` | 2개 |
 | `auth` | 6개 |
 | `board` | 5개 |
-| `didimdol` | 12개 |
+| `didimdol` | 13개 |
 | `errors` | 6개 |
 | `jobfit` | 3개 |
 | `mypage` | 12개 |
@@ -39,6 +39,7 @@
 | `coming_soon` | `didimdol` | 화면 | `_user_base` |
 | `explore` | `didimdol` | 화면 | `_user_base` |
 | `home` | `didimdol` | 화면 | `_user_base` |
+| `interviews` | `didimdol` | 화면 | `_user_base` |
 | `job_detail` | `didimdol` | 화면 | `_user_base` |
 | `jobs` | `didimdol` | 화면 | `_user_base` |
 | `mentoring` | `didimdol` | 화면 | `_user_base` |
@@ -242,6 +243,7 @@
 | `/reset-password` | `auth/reset_password` | - |
 | `/jobfit` | `didimdol/explore` | - |
 | `/jobfit/profile` | `didimdol/profile` | - |
+| `/interviews` | `didimdol/interviews` | - |
 | `/mentoring` | `didimdol/mentoring` | - |
 | `/mentoring/write` | `didimdol/mentoring_write` | - |
 | `/mentoring/:id/room` | `didimdol/mentoring_room` | - |

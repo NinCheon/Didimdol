@@ -1,14 +1,14 @@
 /**
  * @file didimdol-interviews.test.tsx
- * @description 멘토링 「연구직 인터뷰」 — 연구자의 하루를 읽어요
+ * @description 「연구직 인터뷰」 화면(/interviews) — 연구자의 하루를 읽어요
  *
  * 1. 인터뷰 5편(기계·전기전자·화학·신소재·데이터 분석)은 정적 데이터 소스에 있고, 질문 4개 순서가 같다
- * 2. 목록: 카드 5장, 누르면 ?tab=interview&interview={id} 로 전문을 연다
+ * 2. 목록: 카드 5장, 누르면 /interviews?interview={id} 로 전문을 연다
  * 3. 전문: 질문 4개와 답이 그대로 렌더되고, 목록으로 돌아가는 버튼이 있다
- * 4. 모르는 id 나 게시판 탭에서는 전문 대신 목록
+ * 4. 모르는 id 면 전문 대신 목록
  * 5. 가상 예시라는 안내 문구는 더 쓰지 않는다
  *
- * 실제 mentoring.json 의 인터뷰 구역·데이터 소스를 그대로 DynamicRenderer 로 렌더링한다.
+ * 실제 interviews.json 의 인터뷰 구역·데이터 소스를 그대로 DynamicRenderer 로 렌더링한다.
  *
  * @vitest-environment jsdom
  */
@@ -18,7 +18,7 @@ import { describe, it, expect, afterEach } from 'vitest';
 import { createLayoutTest, screen } from '@/core/template-engine/__tests__/utils/layoutTestUtils';
 import { ComponentRegistry } from '@/core/template-engine/ComponentRegistry';
 
-import mentoring from '../../layouts/didimdol/mentoring.json';
+import interviews from '../../layouts/didimdol/interviews.json';
 import ko from '../../lang/partial/ko/didimdol.json';
 import en from '../../lang/partial/en/didimdol.json';
 
@@ -46,15 +46,15 @@ function setupRegistry(): void {
   };
 }
 
-const items = (mentoring as any).data_sources.find((d: any) => d.id === 'interviews').data.items as any[];
-const section = (mentoring as any).slots.content[0].children[3];
+const items = (interviews as any).data_sources.find((d: any) => d.id === 'interviews').data.items as any[];
+const section = (interviews as any).slots.content[0].children[1];
 
 /** 실제 인터뷰 구역만 담은 레이아웃 (데이터 소스·computed 는 원본 그대로) */
 function sectionLayout() {
   return {
     version: '1.0.0',
     layout_name: 'interview_section_test',
-    data_sources: (mentoring as any).data_sources.filter((d: any) => d.id === 'interviews'),
+    data_sources: (interviews as any).data_sources.filter((d: any) => d.id === 'interviews'),
     components: [section],
   };
 }
@@ -96,7 +96,7 @@ describe('연구직 인터뷰 — 데이터', () => {
 
   it('가상 예시라는 안내는 쓰지 않고, 쓰는 문구 키는 ko·en 모두 있다', () => {
     for (const lang of [ko, en] as any[]) {
-      expect(lang.mentoring.example_note).not.toMatch(/가상|fictional|example/i);
+      expect(lang.mentoring.interview_note).not.toMatch(/가상|fictional|example/i);
       for (const k of ['interview_desc', 'interview_read', 'interview_back', 'interview_source']) expect(lang.mentoring[k]).toBeTruthy();
     }
   });
@@ -110,17 +110,17 @@ describe('연구직 인터뷰 — 렌더링', () => {
   });
 
   it('목록은 카드 다섯 장이고, 카드를 누르면 그 인터뷰 전문으로 이동한다', async () => {
-    t = await renderWith({ tab: 'interview' });
+    t = await renderWith({});
     expect(screen.getByTestId('interview-list')).toBeTruthy();
     expect(screen.queryByTestId('interview-article')).toBeNull();
     for (const it of items) expect(screen.getByText(it.headline)).toBeTruthy();
 
     const card = section.children[1].children[0];
-    expect(card.actions[0]).toMatchObject({ handler: 'navigate', params: { path: '/mentoring', query: { tab: 'interview', interview: '{{iv.id}}' } } });
+    expect(card.actions[0]).toMatchObject({ handler: 'navigate', params: { path: '/interviews', query: { interview: '{{iv.id}}' } } });
   });
 
   it('?interview=chem 이면 화학 인터뷰 전문(질문 4개·답)을 보여 준다', async () => {
-    t = await renderWith({ tab: 'interview', interview: 'chem' });
+    t = await renderWith({ interview: 'chem' });
     expect(screen.queryByTestId('interview-list')).toBeNull();
     const article = screen.getByTestId('interview-article');
     const chem = items.find((i) => i.id === 'chem');
@@ -133,18 +133,17 @@ describe('연구직 인터뷰 — 렌더링', () => {
   });
 
   it('데이터 분석 인터뷰는 한국과학기술정보연구원(KISTI) 연구원의 이야기다', async () => {
-    t = await renderWith({ tab: 'interview', interview: 'data' });
+    t = await renderWith({ interview: 'data' });
     const article = screen.getByTestId('interview-article');
     expect(article.textContent).toContain('한국과학기술정보연구원(KISTI) · 기계공학·데이터 분석 전공');
     expect(article.textContent).toContain('에이전트형 서비스(agentic service)');
   });
 
-  it('모르는 id 이면 목록을, 게시판 탭이면 인터뷰 구역 자체를 보여 주지 않는다', async () => {
-    t = await renderWith({ tab: 'interview', interview: 'nope' });
+  it('모르는 id 이면 목록을 보여 주고, 전문에서 목록으로 돌아가는 버튼은 /interviews 로 간다', async () => {
+    t = await renderWith({ interview: 'nope' });
     expect(screen.getByTestId('interview-list')).toBeTruthy();
-    t.cleanup();
-    t = await renderWith({ interview: 'chem' });
     expect(screen.queryByTestId('interview-article')).toBeNull();
-    expect(screen.queryByTestId('interview-list')).toBeNull();
+    const back = section.children[2].children[0];
+    expect(back.actions[0]).toMatchObject({ handler: 'navigate', params: { path: '/interviews', query: {} } });
   });
 });

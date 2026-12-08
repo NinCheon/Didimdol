@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 /**
- * MeetingRoom — 입장 확인 · 거절 안내 · 신호(상대 접속·새 메시지) · 메시지 보내기 · 닫힌 방 · 피아노는 누를 때만
+ * MeetingRoom — 입장 확인 · 거절 안내 · 신호(상대 접속·새 메시지·늦게 온 멘토 이름) · 메시지 보내기 · 내쫓김 · 피아노는 누를 때만
  *
  * 3D 엔진은 불러오지 못한 것으로 두고(채팅만 쓰는 미팅룸) 화면 동작만 본다.
  */
@@ -23,7 +23,7 @@ const enterData = {
   room_id: 1, post_id: 7,
   me: { role: 'mentee', name: '새싹' },
   peer: { role: 'mentor', name: '김멘토' },
-  scheduled_label: '12월 9일 (수) 오후 7:00', closes_at: '2026-12-09T11:30:00+00:00', closes_label: '12월 9일 (수) 오후 8:30',
+  scheduled_label: '12월 9일 (수) 오후 7:00',
 };
 const msg = (id: number, body: string, mine = false) => ({ id, body, mine, sender_role: mine ? 'mentee' : 'mentor', sender_name: mine ? '새싹' : '김멘토', time_label: '19:0' + id });
 
@@ -58,7 +58,7 @@ describe('MeetingRoom', () => {
 
   it('들어오면 신호를 보내 상대 접속과 지난 메시지를 받고, 엔진이 없으면 채팅만 쓰는 미팅룸으로 보여 준다', async () => {
     get.mockResolvedValue({ data: enterData });
-    post.mockResolvedValue({ data: { peer: { role: 'mentor', x: 1, z: 0, ry: 0, moving: false }, messages: [msg(1, '안녕하세요')], window: 'open' } });
+    post.mockResolvedValue({ data: { peer: { role: 'mentor', x: 1, z: 0, ry: 0, moving: false }, messages: [msg(1, '안녕하세요')]} });
     render(<MeetingRoom postId={7} syncInterval={60000} />);
     expect(await screen.findByText('안녕하세요')).toBeTruthy();
     const [url, body] = post.mock.calls[0];
@@ -73,7 +73,7 @@ describe('MeetingRoom', () => {
   it('Enter 로 메시지를 보내고 받은 메시지를 목록에 붙인다 (같은 번호는 한 번만)', async () => {
     get.mockResolvedValue({ data: enterData });
     post.mockImplementation((url: string) => (url.endsWith('/sync')
-      ? Promise.resolve({ data: { peer: null, messages: [msg(1, '반가워요')], window: 'open' } })
+      ? Promise.resolve({ data: { peer: null, messages: [msg(1, '반가워요')]} })
       : Promise.resolve({ data: { message: msg(2, '질문이 있어요', true) } })));
     render(<MeetingRoom postId={7} syncInterval={60000} />);
     await screen.findByText('반가워요');
@@ -87,9 +87,26 @@ describe('MeetingRoom', () => {
     expect((input as HTMLTextAreaElement).value).toBe('');
   });
 
-  it('신호가 423(닫힘)을 받으면 끝났다는 안내를 띄우고 입력을 막는다', async () => {
+  it('멘토가 아직 없으면 기다린다고 보여 주고, 멘토가 들어오면 신호에 실린 이름으로 바꾼다', async () => {
+    get.mockResolvedValue({ data: { ...enterData, peer: { role: 'mentor', name: null }, scheduled_label: null } });
+    let peer: any = null;
+    post.mockImplementation(() => Promise.resolve({ data: { peer, messages: [] } }));
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      render(<MeetingRoom postId={7} syncInterval={1000} />);
+      await waitFor(() => expect(screen.getByTestId('meeting-status')).toHaveTextContent('mentor_waiting'));
+      peer = { role: 'mentor', name: '박멘토', x: 1, z: 0, ry: 0, moving: false };
+      await act(async () => { vi.advanceTimersByTime(1100); });
+      await waitFor(() => expect(screen.getByTestId('meeting-status')).toHaveTextContent('박멘토'));
+      expect(screen.getByTestId('meeting-status')).toHaveTextContent('peer_online');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('신호가 403(더는 머물 수 없음)을 받으면 안내를 띄우고 입력을 막는다', async () => {
     get.mockResolvedValue({ data: enterData });
-    post.mockRejectedValue({ response: { status: 423, data: { message: 'room ended' } } });
+    post.mockRejectedValue({ response: { status: 403, data: { message: 'seat taken' } } });
     render(<MeetingRoom postId={7} syncInterval={60000} />);
     expect(await screen.findByTestId('meeting-ended')).toBeTruthy();
     expect(screen.getByTestId('meeting-input')).toBeDisabled();
@@ -97,7 +114,7 @@ describe('MeetingRoom', () => {
 
   it('피아노는 자동으로 켜지지 않고, 누르면 켜지고 다시 누르면 꺼진다', async () => {
     get.mockResolvedValue({ data: enterData });
-    post.mockResolvedValue({ data: { peer: null, messages: [], window: 'open' } });
+    post.mockResolvedValue({ data: { peer: null, messages: []} });
     render(<MeetingRoom postId={7} syncInterval={60000} />);
     const btn = await screen.findByTestId('meeting-piano');
     expect(startPiano).not.toHaveBeenCalled();

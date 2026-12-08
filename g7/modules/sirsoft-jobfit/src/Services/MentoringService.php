@@ -17,27 +17,22 @@ use Modules\Sirsoft\Jobfit\Services\Mentoring\MentoringPostLookupInterface;
 use Modules\Sirsoft\Jobfit\Support\SiteDate;
 
 /**
- * 멘토링 미팅룸 — 질문 글에서 일정을 정하고, 정한 시간에 멘티·멘토 두 사람만 들어가 채팅한다
+ * 멘토링 미팅룸 — 질문 글 하나에 멘티·멘토 두 사람만 들어가 채팅하는 방
  *
- * 일정 조율
- *   - 멘티(질문 작성자)와 멘토(멘토 권한 회원)가 시작 시각을 제안한다.
- *   - 멘티가 낸 제안은 멘토 누구나 수락할 수 있고, 수락한 멘토가 그 방의 멘토가 된다.
- *   - 멘토가 낸 제안은 멘티가 수락하거나 거절한다. 제안한 사람은 언제든 철회할 수 있다.
- *   - 하나가 수락되면 나머지 제안은 닫히고 방은 「일정 확정」이 된다. 멘티·멘토 누구든 확정을 취소하면 다시 조율한다.
+ * 멘토 자리
+ *   - 질문 작성자가 멘티다. 멘토 자리는 처음에 비어 있고, 멘토 권한 회원이 미팅룸에 들어가거나 시간을 제안하면
+ *     그 회원이 맡는다(먼저 맡은 한 사람 — 그 뒤 다른 멘토는 방문자). 멘티가 낸 제안을 수락해도 맡는다.
+ *
+ * 시간 제안 (안내용)
+ *   - 멘티와 멘토가 만날 시각을 제안·수락한다. 입장을 막지 않는다 — 멘티와 그 방의 멘토는 언제든 들어간다.
+ *   - 멘티가 낸 제안은 멘토(자리가 비었으면 멘토 누구나)가 수락하고, 멘토가 낸 제안은 멘티가 수락·거절한다.
+ *   - 하나가 수락되면 나머지 제안은 닫히고 방은 「일정 확정」이 된다. 확정을 취소해도 멘토 자리는 그대로다.
  *
  * 미팅룸
- *   - 확정 시각 10분 전부터, 미팅 길이 + 30분이 지날 때까지 열린다.
- *   - 그 방의 멘티와 확정된 멘토만 들어간다. 대화는 두 사람만 읽는다.
- *   - 위치·접속 신호는 모듈 캐시에만 잠깐 두고(몇 초), 채팅 메시지만 저장한다.
+ *   - 대화는 두 사람만 읽는다. 위치·접속 신호는 모듈 캐시에만 잠깐 두고(몇 초), 채팅 메시지만 저장한다.
  */
 class MentoringService
 {
-    /** 확정 시각 몇 분 전부터 들어갈 수 있는지 */
-    public const OPEN_BEFORE_MINUTES = 10;
-
-    /** 미팅 길이가 끝난 뒤 몇 분까지 머물 수 있는지 */
-    public const GRACE_AFTER_MINUTES = 30;
-
     /** 한 회원이 한 방에 동시에 걸어 둘 수 있는 제안 수 */
     public const MAX_OPEN_SLOTS = 3;
 
@@ -99,7 +94,6 @@ class MentoringService
     {
         $now ??= CarbonImmutable::now();
         $role = $this->roleOf($room, $user);
-        $window = $this->window($room, $now);
         $participant = $this->isParticipant($room, $user);
         $confirmed = $room->status === MentoringRoomStatus::Confirmed;
 
@@ -120,15 +114,13 @@ class MentoringService
             'scheduled_at' => $room->scheduled_at?->toIso8601String(),
             'scheduled_label' => $room->scheduled_at !== null ? $this->timeLabel($room->scheduled_at) : null,
             'duration_minutes' => $room->duration_minutes,
-            'opens_at' => $window['opens_at']?->toIso8601String(),
-            'opens_label' => $window['opens_at'] !== null ? $this->timeLabel($window['opens_at']) : null,
-            'closes_at' => $window['closes_at']?->toIso8601String(),
-            'window' => $window['state'],
             'is_participant' => $participant,
-            'can_enter' => $participant && $window['state'] === 'open',
+            'mentor_assigned' => $room->mentor_user_id !== null,
+            // 멘티와 그 방의 멘토는 언제든, 멘토 자리가 비었으면 멘토 권한 회원도 들어간다(들어가면 자리를 맡는다)
+            'can_enter' => $role !== MentoringRole::Visitor,
             'can_propose' => $role !== MentoringRole::Visitor && ! $confirmed
                 && $this->repository->countOpenSlotsBy($room->id, (int) $user->id) < self::MAX_OPEN_SLOTS,
-            'can_cancel' => $participant && $confirmed && $window['state'] !== 'ended',
+            'can_cancel' => $participant && $confirmed,
             'slots' => $slots,
         ];
     }
@@ -150,6 +142,8 @@ class MentoringService
         if ($this->repository->countOpenSlotsBy($room->id, (int) $user->id) >= self::MAX_OPEN_SLOTS) {
             throw new MentoringException('too_many_slots', 422);
         }
+        // 멘토가 시간을 내면 그 방의 멘토가 된다 — 제안 직후 바로 미팅룸에 들어갈 수 있다
+        $this->claimSeat($room, $user, $role);
 
         return $this->repository->createSlot([
             'room_id' => $room->id,
@@ -165,18 +159,14 @@ class MentoringService
      *
      * @throws MentoringException
      */
-    public function accept(JobfitMentoringRoom $room, User $user, int $slotId, ?CarbonImmutable $now = null): JobfitMentoringRoom
+    public function accept(JobfitMentoringRoom $room, User $user, int $slotId): JobfitMentoringRoom
     {
-        $now ??= CarbonImmutable::now();
         $slot = $this->openSlot($room, $slotId);
         if ($room->status === MentoringRoomStatus::Confirmed) {
             throw new MentoringException('already_confirmed', 409);
         }
         if (! $this->canAccept($slot, $room, $user)) {
             throw new MentoringException('forbidden', 403);
-        }
-        if ($slot->starts_at->lessThan($now)) {
-            throw new MentoringException('slot_past', 422);
         }
 
         $mentorId = $slot->proposer_role === MentoringRole::Mentor ? $slot->proposed_by : (int) $user->id;
@@ -227,30 +217,30 @@ class MentoringService
     }
 
     /**
-     * 미팅룸에 들어갑니다 — 두 사람의 이름과 열린 시간을 돌려준다.
+     * 미팅룸에 들어갑니다 — 두 사람의 이름을 돌려준다. 멘토 자리가 비었으면 들어온 멘토가 맡는다.
      *
      * @return array<string, mixed>
      *
-     * @throws MentoringException 참여자가 아니거나(403) 열린 시간이 아닐 때(423)
+     * @throws MentoringException 참여자가 아닐 때(403)
      */
-    public function enter(JobfitMentoringRoom $room, User $user, ?CarbonImmutable $now = null): array
+    public function enter(JobfitMentoringRoom $room, User $user): array
     {
-        $now ??= CarbonImmutable::now();
-        $this->guardOpen($room, $user, $now);
+        $this->claimSeat($room, $user, $this->roleOf($room, $user));
+        $this->guardParticipant($room, $user);
         $role = $this->roleOf($room, $user);
-        $window = $this->window($room, $now);
 
         return [
             'room_id' => $room->id,
             'post_id' => $room->post_id,
             'me' => ['role' => $role->value, 'name' => $this->displayName($role === MentoringRole::Mentee ? $room->mentee : $room->mentor)],
+            // 멘토가 아직 없으면 이름이 비어 있다 — 멘토가 들어오면 신호(sync)가 이름을 실어 온다
             'peer' => [
                 'role' => $role === MentoringRole::Mentee ? MentoringRole::Mentor->value : MentoringRole::Mentee->value,
-                'name' => $this->displayName($role === MentoringRole::Mentee ? $room->mentor : $room->mentee),
+                'name' => $role === MentoringRole::Mentee && $room->mentor_user_id === null
+                    ? null
+                    : $this->displayName($role === MentoringRole::Mentee ? $room->mentor : $room->mentee),
             ],
             'scheduled_label' => $room->scheduled_at !== null ? $this->timeLabel($room->scheduled_at) : null,
-            'closes_at' => $window['closes_at']?->toIso8601String(),
-            'closes_label' => $window['closes_at'] !== null ? $this->timeLabel($window['closes_at']) : null,
         ];
     }
 
@@ -266,7 +256,7 @@ class MentoringService
     public function sync(JobfitMentoringRoom $room, User $user, array $position, int $afterId, ?CarbonImmutable $now = null): array
     {
         $now ??= CarbonImmutable::now();
-        $this->guardOpen($room, $user, $now);
+        $this->guardParticipant($room, $user);
         $role = $this->roleOf($room, $user);
 
         $key = 'mentoring.presence.'.$room->id;
@@ -288,13 +278,13 @@ class MentoringService
         return [
             'peer' => $peerOnline ? [
                 'role' => $peerRole->value,
+                'name' => $this->displayName($peerRole === MentoringRole::Mentor ? $room->mentor : $room->mentee),
                 'x' => (float) $peer['x'],
                 'z' => (float) $peer['z'],
                 'ry' => (float) $peer['ry'],
                 'moving' => (bool) $peer['moving'],
             ] : null,
             'messages' => $this->messageViews($room, $user, $afterId),
-            'window' => $this->window($room, $now)['state'],
         ];
     }
 
@@ -305,10 +295,9 @@ class MentoringService
      *
      * @throws MentoringException
      */
-    public function sendMessage(JobfitMentoringRoom $room, User $user, string $body, ?CarbonImmutable $now = null): array
+    public function sendMessage(JobfitMentoringRoom $room, User $user, string $body): array
     {
-        $now ??= CarbonImmutable::now();
-        $this->guardOpen($room, $user, $now);
+        $this->guardParticipant($room, $user);
         $body = self::cleanMessage($body);
         if ($body === '') {
             throw new MentoringException('empty_message', 422);
@@ -341,24 +330,6 @@ class MentoringService
         return trim($body);
     }
 
-    /**
-     * 열린 시간 (확정 전이면 null).
-     *
-     * @return array{state: string, opens_at: CarbonImmutable|null, closes_at: CarbonImmutable|null}
-     */
-    public function window(JobfitMentoringRoom $room, CarbonImmutable $now): array
-    {
-        if ($room->status !== MentoringRoomStatus::Confirmed || $room->scheduled_at === null) {
-            return ['state' => 'not_scheduled', 'opens_at' => null, 'closes_at' => null];
-        }
-
-        $opens = $room->scheduled_at->subMinutes(self::OPEN_BEFORE_MINUTES);
-        $closes = $room->scheduled_at->addMinutes($room->duration_minutes + self::GRACE_AFTER_MINUTES);
-        $state = $now->lessThan($opens) ? 'before' : ($now->greaterThan($closes) ? 'ended' : 'open');
-
-        return ['state' => $state, 'opens_at' => $opens, 'closes_at' => $closes];
-    }
-
     public function isParticipant(JobfitMentoringRoom $room, User $user): bool
     {
         $userId = (int) $user->id;
@@ -382,14 +353,27 @@ class MentoringService
     /**
      * @throws MentoringException
      */
-    private function guardOpen(JobfitMentoringRoom $room, User $user, CarbonImmutable $now): void
+    private function guardParticipant(JobfitMentoringRoom $room, User $user): void
     {
         if (! $this->isParticipant($room, $user)) {
             throw new MentoringException('not_participant', 403);
         }
-        $state = $this->window($room, $now)['state'];
-        if ($state !== 'open') {
-            throw new MentoringException('room_'.$state, 423);
+    }
+
+    /**
+     * 멘토 자리가 비었고 이 회원이 멘토 권한이면 자리를 맡깁니다. 그 사이 다른 멘토가 맡았으면 403.
+     *
+     * @throws MentoringException
+     */
+    private function claimSeat(JobfitMentoringRoom $room, User $user, MentoringRole $role): void
+    {
+        if ($role !== MentoringRole::Mentor || $room->mentor_user_id !== null) {
+            return;
+        }
+        $this->repository->claimMentor($room, (int) $user->id);
+        $this->repository->loadParticipants($room);
+        if ($room->mentor_user_id !== (int) $user->id) {
+            throw new MentoringException('seat_taken', 403);
         }
     }
 
@@ -440,7 +424,7 @@ class MentoringService
             'status' => $slot->status->value,
             'mine' => $mine,
             'past' => $past,
-            'can_accept' => $open && ! $past && $room->status !== MentoringRoomStatus::Confirmed && $this->canAccept($slot, $room, $user),
+            'can_accept' => $open && $room->status !== MentoringRoomStatus::Confirmed && $this->canAccept($slot, $room, $user),
             'can_decline' => $open && ! $mine && $slot->proposer_role === MentoringRole::Mentor && $role === MentoringRole::Mentee,
             'can_withdraw' => $open && $mine,
         ];

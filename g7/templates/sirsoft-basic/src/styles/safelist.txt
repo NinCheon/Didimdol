@@ -666,3 +666,6 @@ lg:grid-cols-[1fr_300px] lg:self-stretch lg:text-[34px] lg:w-[260px] max-w-[720p
 sm:min-w-[260px] text-[#24563f] text-[#3b2a10] text-[#8a5a00] text-white/60 text-white/70 text-white/75 text-white/80
 text-white/85 text-white/90 to-[#2d3f63] to-[#3b3557] to-white/90 tracking-[-0.6px] tracking-[0.08em] underline-offset-2
 via-[#24563f]
+
+/* 미팅룸 — 시간 제안 직후 안내 · 바로 들어가기 (layouts/didimdol/mentoring_detail.json) */
+border-didim-green/40 dark:border-emerald-700 dark:bg-emerald-900/30 bg-didim-mint min-h-[44px] shrink-0 sm:items-center sm:justify-between sm:flex-row mt-0.5 text-base

@@ -103,18 +103,28 @@ class JobfitMentoringRepository implements JobfitMentoringRepositoryInterface
         });
     }
 
-    public function resetSchedule(JobfitMentoringRoom $room): JobfitMentoringRoom
+    public function claimMentor(JobfitMentoringRoom $room, int $mentorUserId): JobfitMentoringRoom
     {
-        return DB::transaction(function () use ($room) {
+        // 비어 있을 때만 맡는다 — 두 멘토가 동시에 들어와도 한 사람만 자리를 얻는다
+        JobfitMentoringRoom::query()
+            ->whereKey($room->id)
+            ->whereNull('mentor_user_id')
+            ->update(['mentor_user_id' => $mentorUserId, 'updated_at' => now()]);
+
+        return $room->refresh();
+    }
+
+    public function resetSchedule(JobfitMentoringRoom $room, bool $releaseMentor = false): JobfitMentoringRoom
+    {
+        return DB::transaction(function () use ($room, $releaseMentor) {
             JobfitMentoringSlot::query()
                 ->where('room_id', $room->id)
                 ->where('status', MentoringSlotStatus::Accepted->value)
                 ->update(['status' => MentoringSlotStatus::Withdrawn->value, 'updated_at' => now()]);
-            $room->update([
+            $room->update(array_merge([
                 'status' => MentoringRoomStatus::Scheduling->value,
-                'mentor_user_id' => null,
                 'scheduled_at' => null,
-            ]);
+            ], $releaseMentor ? ['mentor_user_id' => null] : []));
 
             return $room;
         });
@@ -165,7 +175,7 @@ class JobfitMentoringRepository implements JobfitMentoringRepositoryInterface
 
             $mentorRooms = JobfitMentoringRoom::query()->where('mentor_user_id', $userId)->get();
             foreach ($mentorRooms as $room) {
-                $this->resetSchedule($room);
+                $this->resetSchedule($room, releaseMentor: true);
             }
 
             JobfitMentoringMessage::query()->where('user_id', $userId)->delete();

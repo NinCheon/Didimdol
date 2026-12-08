@@ -9,7 +9,7 @@ import { StoryCarousel } from '../StoryCarousel';
 
 const items = ['mech', 'elec', 'chem'].map((id, i) => ({
   id, tag: `분야${i}`, title: `제목 ${id}`, meta: `기관 ${id}`, image: `/img/${id}.jpg`, alt: `alt ${id}`,
-  path: '/mentoring', query: { tab: 'interview', interview: id },
+  path: '/interviews', query: { interview: id },
 }));
 const current = () => screen.getByTestId('story-carousel-card').getAttribute('data-story-id');
 
@@ -63,7 +63,7 @@ describe('StoryCarousel', () => {
     fireEvent.click(screen.getByTestId('story-carousel-prev'));
     expect(current()).toBe('elec');
     fireEvent.click(screen.getByTestId('story-carousel-card'));
-    expect(dispatch).toHaveBeenCalledWith({ handler: 'navigate', params: { path: '/mentoring', query: { tab: 'interview', interview: 'elec' } } });
+    expect(dispatch).toHaveBeenCalledWith({ handler: 'navigate', params: { path: '/interviews', query: { interview: 'elec' } } });
   });
 
   it('항목이 없으면 아무것도 그리지 않고, 하나면 버튼을 두지 않는다', () => {

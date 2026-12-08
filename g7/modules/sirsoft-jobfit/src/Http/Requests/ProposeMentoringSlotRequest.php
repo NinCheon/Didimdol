@@ -11,11 +11,12 @@ use Throwable;
 /**
  * 멘토링 시작 시각 제안 — 화면의 날짜·시각 입력(YYYY-MM-DDTHH:mm)을 사이트 시간대로 읽는다
  *
- * 30분 뒤부터 60일 안까지, 10분 단위로만 받는다.
+ * 제안은 만날 시각을 알리는 안내다(입장을 막지 않는다). 지금(조금 전까지 허용)부터 60일 안의 시각을 받는다.
  */
 class ProposeMentoringSlotRequest extends FormRequest
 {
-    public const MIN_LEAD_MINUTES = 30;
+    /** 지금보다 이만큼 앞선 시각까지 받는다 — 「지금 바로」 고른 시각이 화면에서 머무는 사이 지나가도 막지 않는다 */
+    public const PAST_TOLERANCE_MINUTES = 10;
 
     public const MAX_DAYS_AHEAD = 60;
 
@@ -44,12 +45,10 @@ class ProposeMentoringSlotRequest extends FormRequest
                 return;
             }
             $now = CarbonImmutable::now();
-            if ($at->lessThan($now->addMinutes(self::MIN_LEAD_MINUTES))) {
-                $v->errors()->add('starts_at', __('sirsoft-jobfit::messages.mentoring.validation.too_soon', ['minutes' => self::MIN_LEAD_MINUTES]));
+            if ($at->lessThan($now->subMinutes(self::PAST_TOLERANCE_MINUTES))) {
+                $v->errors()->add('starts_at', __('sirsoft-jobfit::messages.mentoring.validation.past'));
             } elseif ($at->greaterThan($now->addDays(self::MAX_DAYS_AHEAD))) {
                 $v->errors()->add('starts_at', __('sirsoft-jobfit::messages.mentoring.validation.too_far', ['days' => self::MAX_DAYS_AHEAD]));
-            } elseif ((int) $at->format('i') % 10 !== 0) {
-                $v->errors()->add('starts_at', __('sirsoft-jobfit::messages.mentoring.validation.step'));
             }
         });
     }

@@ -426,11 +426,10 @@
                                                     {
                                                         "type": "basic",
                                                         "name": "Button",
-                                                        "if": "{{!!mroom?.data?.is_participant}}",
+                                                        "if": "{{!!mroom?.data?.can_enter}}",
                                                         "props": {
                                                             "type": "button",
-                                                            "className": "flex min-h-[56px] w-full items-center justify-center gap-2.5 rounded-[14px] bg-white px-6 py-3 text-[17px] font-bold text-[#24563f] shadow-lg transition hover:bg-[#f2fbf6] disabled:cursor-not-allowed disabled:bg-white/40 disabled:text-white disabled:shadow-none cursor-pointer sm:w-auto sm:min-w-[260px] lg:text-[18px]",
-                                                            "disabled": "{{!mroom?.data?.can_enter}}",
+                                                            "className": "flex min-h-[56px] w-full items-center justify-center gap-2.5 rounded-[14px] bg-white px-6 py-3 text-[17px] font-bold text-[#24563f] shadow-lg transition hover:bg-[#f2fbf6] cursor-pointer sm:w-auto sm:min-w-[260px] lg:text-[18px]",
                                                             "data-testid": "didimdol-room-enter"
                                                         },
                                                         "children": [
@@ -463,7 +462,7 @@
                                                             {
                                                                 "type": "basic",
                                                                 "name": "Span",
-                                                                "if": "{{mroom?.data?.is_participant && mroom?.data?.window === 'open'}}",
+                                                                "if": "{{!!mroom?.data?.can_enter && !!mroom?.data?.mentor_assigned}}",
                                                                 "props": {
                                                                     "className": "break-keep text-[13px] text-white/85"
                                                                 },
@@ -472,29 +471,20 @@
                                                             {
                                                                 "type": "basic",
                                                                 "name": "Span",
-                                                                "if": "{{mroom?.data?.is_participant && mroom?.data?.window === 'before'}}",
+                                                                "if": "{{!!mroom?.data?.can_enter && !mroom?.data?.mentor_assigned && mroom?.data?.role === 'mentor'}}",
                                                                 "props": {
                                                                     "className": "break-keep text-[13px] text-white/85"
                                                                 },
-                                                                "text": "$t:didimdol.room.hint_before|time={{mroom?.data?.opens_label ?? ''}}"
+                                                                "text": "$t:didimdol.room.hint_claim"
                                                             },
                                                             {
                                                                 "type": "basic",
                                                                 "name": "Span",
-                                                                "if": "{{mroom?.data?.is_participant && mroom?.data?.window === 'ended'}}",
+                                                                "if": "{{!!mroom?.data?.can_enter && !mroom?.data?.mentor_assigned && mroom?.data?.role === 'mentee'}}",
                                                                 "props": {
                                                                     "className": "break-keep text-[13px] text-white/85"
                                                                 },
-                                                                "text": "$t:didimdol.room.hint_ended"
-                                                            },
-                                                            {
-                                                                "type": "basic",
-                                                                "name": "Span",
-                                                                "if": "{{mroom?.data?.is_participant && mroom?.data?.window === 'not_scheduled'}}",
-                                                                "props": {
-                                                                    "className": "break-keep text-[13px] text-white/85"
-                                                                },
-                                                                "text": "$t:didimdol.room.hint_not_scheduled"
+                                                                "text": "$t:didimdol.room.hint_wait_mentor"
                                                             }
                                                         ]
                                                     },
@@ -618,7 +608,7 @@
                                                 ]
                                             }
                                         ],
-                                        "comment": "멘토링 미팅룸 — 질문 글에서 정한 시간에 멘티·멘토가 들어가는 1:1 미팅룸 (sirsoft-jobfit 멘토링 API). 입장 버튼은 참여자에게 늘 보이고, 열린 시간에만 눌린다"
+                                        "comment": "멘토링 미팅룸 — 질문 글에서 정한 시간에 멘티·멘토가 들어가는 1:1 미팅룸 (sirsoft-jobfit 멘토링 API). 입장 버튼은 멘티·그 방의 멘토(멘토 자리가 비었으면 멘토 권한 회원)에게 보이고 언제든 눌린다 — 시간 제안은 안내용"
                                     },
                                     {
                                         "type": "basic",
@@ -661,6 +651,78 @@
                                                             "className": "text-[13px] text-didim-muted dark:text-gray-400 break-keep"
                                                         },
                                                         "text": "$t:didimdol.room.schedule_desc_mentee"
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Div",
+                                                "if": "{{!!_local.roomProposed && !!mroom?.data?.can_enter}}",
+                                                "props": {
+                                                    "className": "flex w-full flex-col gap-3 rounded-[12px] border border-didim-green/40 bg-didim-mint p-4 sm:flex-row sm:items-center sm:justify-between dark:border-emerald-700 dark:bg-emerald-900/30",
+                                                    "role": "status",
+                                                    "data-testid": "didimdol-room-proposed"
+                                                },
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Div",
+                                                        "props": {
+                                                            "className": "flex items-start gap-2"
+                                                        },
+                                                        "children": [
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Icon",
+                                                                "props": {
+                                                                    "name": "fa-circle-check",
+                                                                    "className": "mt-0.5 text-base text-didim-green dark:text-emerald-400",
+                                                                    "aria-hidden": "true"
+                                                                }
+                                                            },
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "props": {
+                                                                    "className": "break-keep text-[14px] font-bold text-didim-ink dark:text-white"
+                                                                },
+                                                                "text": "$t:didimdol.room.proposed_notice|time={{_local.roomProposed ?? ''}}"
+                                                            }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Button",
+                                                        "props": {
+                                                            "type": "button",
+                                                            "className": "flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-[10px] bg-didim-green px-5 text-[14px] font-bold text-white hover:bg-[#006b4e] cursor-pointer",
+                                                            "data-testid": "didimdol-room-proposed-enter"
+                                                        },
+                                                        "children": [
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Icon",
+                                                                "props": {
+                                                                    "name": "fa-door-open",
+                                                                    "aria-hidden": "true"
+                                                                }
+                                                            },
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "text": "$t:didimdol.room.enter_now"
+                                                            }
+                                                        ],
+                                                        "actions": [
+                                                            {
+                                                                "type": "click",
+                                                                "handler": "navigate",
+                                                                "comment": "audit:allow layout-list-context-navigate-merge-query 미팅룸은 목록 클러스터 밖의 별도 화면이라 목록 상태를 싣지 않는다",
+                                                                "params": {
+                                                                    "path": "/mentoring/{{route.id}}/room"
+                                                                }
+                                                            }
+                                                        ]
                                                     }
                                                 ]
                                             },
@@ -921,7 +983,7 @@
                                                                 "props": {
                                                                     "id": "didimdol-room-time",
                                                                     "type": "datetime-local",
-                                                                    "step": 600,
+                                                                    "step": 60,
                                                                     "className": "min-h-[44px] flex-1 rounded-[10px] border border-didim-line bg-white px-3 text-[14px] text-didim-ink focus:border-didim-green focus:outline-none dark:border-gray-600 dark:bg-gray-800 dark:text-white",
                                                                     "value": "{{_local.slotTime ?? ''}}",
                                                                     "data-testid": "didimdol-room-time"
@@ -964,7 +1026,8 @@
                                                                                 "handler": "setState",
                                                                                 "params": {
                                                                                     "target": "local",
-                                                                                    "slotTime": ""
+                                                                                    "slotTime": "",
+                                                                                    "roomProposed": "{{(response.data?.slots ?? []).filter(s => s.mine).sort((a, b) => b.id - a.id)[0]?.label ?? ''}}"
                                                                                 }
                                                                             },
                                                                             {
@@ -1006,7 +1069,7 @@
                                                 ]
                                             }
                                         ],
-                                        "comment": "일정 조율 — 멘티·멘토가 시간을 제안하고 수락한다. 멘티가 낸 제안은 멘토 누구나 수락할 수 있다"
+                                        "comment": "일정 조율 — 멘티·멘토가 만날 시간을 제안하고 수락한다(입장을 막지 않는다). 제안하면 바로 들어가기 버튼이 뜬다"
                                     },
                                     {
                                         "type": "basic",

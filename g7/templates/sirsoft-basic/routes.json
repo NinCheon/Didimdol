@@ -75,6 +75,14 @@
         }
       },
     {
+      "path": "/interviews",
+      "layout": "didimdol/interviews",
+      "auth_required": false,
+      "meta": {
+        "title": "$t:didimdol.nav.interviews"
+      }
+    },
+    {
       "path": "/mentoring",
       "layout": "didimdol/mentoring",
       "auth_required": false,

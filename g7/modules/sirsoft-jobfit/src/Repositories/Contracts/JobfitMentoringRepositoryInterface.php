@@ -54,9 +54,14 @@ interface JobfitMentoringRepositoryInterface
     public function confirm(JobfitMentoringRoom $room, JobfitMentoringSlot $slot, int $mentorUserId, int $responderUserId): JobfitMentoringRoom;
 
     /**
-     * 확정된 일정을 취소하고 다시 조율 상태로 돌립니다.
+     * 비어 있는 멘토 자리를 이 회원이 맡습니다 (이미 다른 멘토가 맡았으면 그대로 둔다 — 결과는 돌려준 방으로 확인).
      */
-    public function resetSchedule(JobfitMentoringRoom $room): JobfitMentoringRoom;
+    public function claimMentor(JobfitMentoringRoom $room, int $mentorUserId): JobfitMentoringRoom;
+
+    /**
+     * 확정된 일정을 취소하고 다시 조율 상태로 돌립니다. 멘토 자리는 $releaseMentor 일 때만 비운다(탈퇴 정리).
+     */
+    public function resetSchedule(JobfitMentoringRoom $room, bool $releaseMentor = false): JobfitMentoringRoom;
 
     /**
      * 이 번호보다 뒤에 온 메시지 (보낸 회원 포함, 오래된 순).

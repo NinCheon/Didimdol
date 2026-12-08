@@ -1,0 +1,534 @@
+{
+    "version": "1.0.0",
+    "layout_name": "didimdol/interviews",
+    "extends": "_user_base",
+    "permissions": [],
+    "data_sources": [
+        {
+            "id": "interviews",
+            "type": "static",
+            "data": {
+                "items": [
+                    {
+                        "id": "mech",
+                        "field": "mech",
+                        "tag": "기계",
+                        "icon": "/api/templates/assets/sirsoft-basic?file=images/didimdol/icon-orbit.svg",
+                        "institute": "한국항공우주연구원",
+                        "team": "위성우주탐사제어팀",
+                        "headline": "위성과 달 착륙선이 어디로 가야 하고, 어떻게 따라갈지 연구해요",
+                        "read_min": 2,
+                        "qa": [
+                            {
+                                "q": "어떤 업무를 하고 계신가요?",
+                                "a": "저는 한국항공우주연구원 위성우주탐사제어팀에 속해 있으며, 저희 팀은 저궤도·정지궤도 위성과 달 착륙선의 유도·항법·제어(GNC)를 연구합니다. 위성이나 착륙선이 \"어디에 있고, 어디로 가야 하고, 어떻게 따라갈지\"를 연구한다고 보시면 됩니다. 그중 저는 정지궤도 위성의 시험과 반작용휠 명령 생성, 달 착륙선의 하강 유도 설계를 맡고 있습니다. 이 외에도 저궤도 위성 보정(Calibration) 업무와 위성 간 충돌을 막는 안전 제어 알고리즘 연구를 수행하고 있습니다."
+                            },
+                            {
+                                "q": "입사 전에 했던 주요 연구·특허·프로젝트",
+                                "a": "학위 기간에는 비선형 제어 이론에 집중해, 불확실성이 있는 비선형 시스템의 적응 제어, 인공지능 기반 제어, 다중에이전트의 분산 제어를 연구했습니다. 이후 KIST 박사후연구원으로 다중로봇 편대 제어, 제어장벽함수 기반 충돌 회피, 병렬기구 로봇을 연구했습니다. 분야는 제어 이론에서 로봇, 그리고 우주로 바뀌었지만, 불확실한 상황에서도 안정적이고 안전하게 움직이도록 제어한다는 큰 틀은 같습니다."
+                            },
+                            {
+                                "q": "입사에 필요한 준비",
+                                "a": "연구직 채용에서는 전공에 대한 깊이 있는 이해와 실적(논문, 특허, 프로젝트)이 가장 중요합니다. 면접위원마다 다를 수 있지만, 저처럼 우주를 전공하지 않았더라도 그동안의 연구를 어떻게 활용할 수 있는지 실적을 근거로 설득력 있게 보여줄 수 있다면 충분하다고 생각합니다. 또한 실제 위성을 개발하고 발사하는 기관인 만큼 위성 체계, 다른 서브시스템, 지상국, 제품보증(PA), 외부 기관과 소통할 일이 많아 협업 능력도 꼭 갖춰야 합니다."
+                            },
+                            {
+                                "q": "정부출연연구기관을 목표로 하는 학부생에게 한마디",
+                                "a": "정부출연연구기관은 대학보다 실제 시스템에 가깝고, 기업보다 긴 호흡으로 아직 아무도 해보지 않은 도전적인 일을 하는 곳입니다. 새로운 아이디어를 실제 시스템에 적용하고 시험으로 검증하며 보람을 느낄 수 있는 특별한 일터라고 생각합니다. 그곳에 가기 위해서는 진부하게 들리겠지만 기초를 단단히 쌓길 바랍니다. 지루한 전공 수업이 그 특별한 일터로 이끄는 길이 될 수 있으니까요. 그리고 끊임없이 새로운 연구에 도전하는 일을 즐길 수 있으면 좋겠습니다."
+                            }
+                        ]
+                    },
+                    {
+                        "id": "elec",
+                        "field": "elec",
+                        "tag": "전기전자",
+                        "icon": "/api/templates/assets/sirsoft-basic?file=images/didimdol/icon-cpu.svg",
+                        "institute": "한국항공우주연구원",
+                        "team": "위성우주탐사연구소 위성우주탐사제품보증실",
+                        "headline": "작은 부품 하나가 임무 전체를 좌우하는 곳에서, 품질과 신뢰성을 지켜요",
+                        "read_min": 5,
+                        "qa": [
+                            {
+                                "q": "어떤 업무를 하고 계신가요?",
+                                "a": "저는 한국항공우주연구원 위성우주탐사연구소 위성우주탐사제품보증실에서 제품보증(Product Assurance, PA) 업무를 수행하고 있습니다. 제품보증은 위성이나 우주탐사선이 발사부터 임무 종료까지 주어진 환경에서 정상적으로 작동하고 임무를 성공적으로 수행할 수 있도록 제품의 품질과 신뢰성을 확보하는 업무입니다.\n\n그중 저는 위성 전자장비를 중심으로 우주방사선 환경에 따른 영향성을 분석하고, 전자부품 선정 및 검증, 신뢰성 평가 등의 업무를 담당하고 있습니다. 특히 우주방사선에 의한 전자부품의 오작동이나 성능 저하 가능성을 평가하고 이를 예방하기 위한 방사선 내성 보증(Radiation Hardness Assurance, RHA) 활동을 수행합니다. 이와 함께 전자부품의 사용 적합성 검토, 설계 마진 분석, 고장 가능성 평가 등도 담당하고 있습니다.\n\n이외에도 위성 개발 과정에서 발생하는 다양한 기술적 문제와 품질 이슈를 분석하고, 관련 기술 규격과 공학적 근거를 바탕으로 해결 방안을 검토하는 업무를 수행하고 있습니다."
+                            },
+                            {
+                                "q": "입사 전에 했던 주요 연구·특허·프로젝트",
+                                "a": "저는 대학원에서 전자회로설계 분야를 전공하며 우주용 내방사선 집적회로(IC) 설계에 관한 연구를 수행했습니다.\n\n이후 삼성전자 메모리사업부 플래시설계팀에서 근무하며 플래시 메모리에 사용되는 센싱 및 구동 회로의 설계와 검증 업무를 수행했습니다. 대학원에서의 연구가 우주환경에 대한 전자회로의 내성을 확보하는 데 초점을 맞추었다면, 삼성전자에서는 실제 반도체 제품에 적용되는 회로를 설계하고 검증하는 경험을 쌓았습니다.\n\n이후 한국항공우주연구원에 입사하여 위성 개발과 제품보증 분야로 업무 영역을 확장했습니다. 우주 분야에서는 전자부품 하나를 선정하는 과정에서도 발사 환경, 열환경, 진공환경, 방사선 환경 등 다양한 요소를 종합적으로 고려해야 합니다. 특히 우주에서는 발사 이후 장비에 문제가 발생하더라도 직접 수리하거나 교체하기 어렵기 때문에 개발 초기 단계부터 잠재적인 고장 요인을 분석하고 예방하는 것이 중요합니다.\n\n그동안 쌓아온 반도체 회로 설계와 검증 경험을 바탕으로 개별 부품의 특성을 이해하는 데 그치지 않고, 해당 부품이 실제 위성 시스템에서 어떤 역할을 하며 어떤 위험 요소를 가질 수 있는지 종합적으로 판단하는 역량을 키워가고 있습니다."
+                            },
+                            {
+                                "q": "입사에 필요한 준비",
+                                "a": "연구직 채용에서는 무엇보다 자신의 전공 분야에 대한 깊이 있는 이해와 이를 증명할 수 있는 연구 실적이 중요하다고 생각합니다. 논문이나 특허, 프로젝트 경험 등을 통해 자신이 어떤 문제를 해결해 왔고, 그 과정에서 어떤 전문성과 역량을 갖추었는지 보여주는 것이 중요합니다.\n\n다만 한국항공우주연구원에서 수행하는 업무가 모두 항공우주 분야의 전공 지식만을 요구하는 것은 아닙니다. 위성 개발에는 기계, 전기·전자, 제어, 재료, 열, 소프트웨어 등 다양한 분야의 전문성이 필요합니다. 저 역시 기존에 공부하고 연구했던 전자회로 분야의 지식을 바탕으로 새로운 분야를 학습하고 업무에 적용하면서 전문성을 넓혀가고 있습니다.\n\n특히 제품보증 업무는 다양한 기술 분야의 전문가들과 협업해야 하는 만큼, 자신의 전문 분야를 깊이 있게 이해하는 동시에 다른 분야의 기술적 요구사항을 이해하고 원활하게 소통할 수 있는 능력도 중요합니다. 또한 ECSS와 NASA 표준 등 국제 우주개발 관련 기술 규격을 이해하고, 이를 실제 개발 과정에 적용할 수 있는 역량도 필요하다고 생각합니다."
+                            },
+                            {
+                                "q": "정부출연연구기관을 목표로 하는 학부생에게 한마디",
+                                "a": "정부출연연구기관은 기초·원천 연구부터 실제 시스템의 개발과 검증까지 다양한 경험을 할 수 있는 곳이라고 생각합니다. 특히 항공우주 분야는 여러 전문 분야의 기술이 하나의 시스템으로 통합되어야 하므로, 자신이 공부한 전공 지식이 실제 우주 시스템에 어떻게 적용되고 구현되는지 경험할 수 있다는 점에서 매우 매력적인 일터입니다.\n\n우주개발은 작은 부품 하나의 문제도 전체 임무의 성공에 영향을 줄 수 있을 만큼 높은 수준의 기술적 완성도를 요구합니다. 그렇기 때문에 눈에 잘 띄지 않는 부분까지 꼼꼼하게 살피고, 문제가 발생했을 때 원인을 끝까지 파고들어 해결하려는 자세가 중요합니다.\n\n진부하게 들릴 수 있지만, 학부 시절에는 전공의 기초를 탄탄하게 다지는 데 집중했으면 좋겠습니다. 당장 실무와 관련이 없어 보이는 수학이나 물리학, 전공 기초 과목들이 결국 복잡한 기술적 문제를 해결하는 밑바탕이 되기 때문입니다. 그리고 자신의 전공에만 머무르기보다는 다른 분야에도 꾸준히 관심을 가지고 새로운 지식을 배우고 도전하는 일을 즐길 수 있으면 좋겠습니다."
+                            }
+                        ]
+                    },
+                    {
+                        "id": "chem",
+                        "field": "chem",
+                        "tag": "화학",
+                        "icon": "/api/templates/assets/sirsoft-basic?file=images/didimdol/icon-flask-conical.svg",
+                        "institute": "한국화학연구원",
+                        "team": "고기능고분자연구센터",
+                        "headline": "새로운 소재를 만들어 반도체와 디스플레이의 성능을 높여요",
+                        "read_min": 4,
+                        "qa": [
+                            {
+                                "q": "어떤 업무를 하고 계신가요?",
+                                "a": "저는 한국화학연구원 고기능고분자연구센터에 소속되어 있으며, 반도체와 디스플레이에 활용되는 고분자 소재 및 전자소자 기술을 연구하고 있습니다. 쉽게 설명하면, 전자제품의 성능을 높이기 위해 새로운 소재를 개발하고, 이를 실제 전자소자에 적용하여 성능과 신뢰성을 향상시키는 연구를 수행하고 있습니다.\n\n주요 연구 분야는 트랜지스터와 멤리스터 등 차세대 반도체 소자, OLED 디스플레이용 광학 소재, 반도체 패키징 및 전자회로용 고분자 절연 소재 등입니다. 최근에는 인공지능 반도체와 데이터센터의 열관리 문제를 해결하기 위한 고방열 복합소재 개발도 진행하고 있습니다.\n\n이처럼 소재의 설계와 제조부터 소자 제작, 특성 분석 및 신뢰성 평가까지 다양한 연구를 수행하고 있으며, 대학 및 기업과의 공동연구를 통해 개발한 기술이 실제 산업에 활용될 수 있도록 노력하고 있습니다."
+                            },
+                            {
+                                "q": "입사 전에 했던 주요 연구·특허·프로젝트",
+                                "a": "학위과정에서는 고분자 소재를 활용한 유기반도체 및 박막 트랜지스터 연구를 주로 수행했습니다. 특히 고분자 절연막의 화학적 구조와 물리적 특성이 반도체 소자의 전기적 성능과 안정성에 미치는 영향을 분석하고, 소재 및 공정 기술을 개선하여 소자의 성능을 향상시키는 연구에 집중했습니다.\n\n이 과정에서 저온 용액공정 기반 고분자 박막 제조, 유기 트랜지스터의 계면 제어, 전기적 특성 및 신뢰성 평가 등의 연구를 수행했으며, 관련 연구 결과를 국제학술지에 발표했습니다.\n\n한국화학연구원 입사 이후에는 기존의 고분자 및 유기반도체 연구 경험을 바탕으로 디스플레이, 차세대 반도체, 반도체 패키징 등으로 연구 분야를 확장하고 있습니다. 연구 대상과 응용 분야는 다양해졌지만, 소재의 구조와 물성을 이해하고 이를 실제 소자의 성능 향상으로 연결한다는 점에서는 공통점이 있습니다."
+                            },
+                            {
+                                "q": "입사에 필요한 준비",
+                                "a": "연구직 채용에서는 지원 분야에 대한 전문성과 이를 뒷받침할 수 있는 연구 경험 및 실적이 중요하다고 생각합니다. 논문이나 특허와 같은 정량적인 성과도 중요하지만, 연구 과정에서 어떤 문제를 발견하고 이를 해결하기 위해 어떻게 접근했는지를 논리적으로 설명할 수 있는 능력도 필요합니다.\n\n특히 한국화학연구원은 화학과 화학공학뿐만 아니라 재료공학, 물리학, 전자공학 등 다양한 전공의 연구자들이 함께 연구하는 기관입니다. 따라서 자신의 전공 분야에 대한 기초를 충실히 쌓으면서도 다른 분야의 지식을 이해하고 융합할 수 있는 역량을 갖추는 것이 도움이 됩니다.\n\n또한 정부출연연구기관에서는 개인 연구뿐만 아니라 대학, 기업 및 다른 연구기관과의 공동연구가 활발하게 이루어지기 때문에 의사소통과 협업 능력도 중요합니다. 학부생이라면 학부연구생이나 인턴십 등을 통해 실제 연구를 경험하고, 자신이 어떤 연구에 흥미와 적성을 가지고 있는지 확인해 보는 것을 추천합니다."
+                            },
+                            {
+                                "q": "정부출연연구기관을 목표로 하는 학부생에게 한마디",
+                                "a": "정부출연연구기관은 기초과학에서부터 산업에 활용되는 응용기술까지 폭넓은 연구를 수행할 수 있는 곳입니다. 특히 대학에서 발전시킨 새로운 아이디어를 실제 소재나 소자로 구현하고, 기업과의 협력을 통해 산업적 활용 가능성까지 검증할 수 있다는 점이 큰 매력이라고 생각합니다.\n\n연구를 하다 보면 예상과 다른 결과가 나오거나 오랜 시간 노력해도 원하는 성과를 얻지 못하는 경우가 많습니다. 하지만 이러한 과정에서 새로운 현상을 발견하고 문제를 해결하는 경험이 연구자로서 성장하는 데 중요한 밑거름이 됩니다.\n\n정부출연연구기관 취업을 목표로 한다면 당장의 연구 성과나 취업 준비에만 집중하기보다는 전공 기초를 탄탄히 다지고, 스스로 질문하고 답을 찾아가는 경험을 많이 쌓았으면 좋겠습니다. 또한 특정 연구 분야에 자신을 한정하기보다는 새로운 기술과 학문에 관심을 가지고 끊임없이 배우는 자세를 갖추길 바랍니다.\n\n무엇보다 자신이 좋아하는 연구 분야를 찾고, 새로운 문제에 도전하는 과정 자체를 즐길 수 있는 연구자가 되었으면 좋겠습니다."
+                            }
+                        ]
+                    },
+                    {
+                        "id": "material",
+                        "field": "material",
+                        "tag": "신소재",
+                        "icon": "/api/templates/assets/sirsoft-basic?file=images/didimdol/icon-layers.svg",
+                        "institute": "한국전자통신연구원(ETRI)",
+                        "team": "플렉시블전자소자연구실",
+                        "headline": "어디서 출발했느냐보다, 어떤 문제를 해결하느냐가 중요해요",
+                        "read_min": 4,
+                        "qa": [
+                            {
+                                "q": "어떤 업무를 하고 계신가요?",
+                                "a": "저는 한국전자통신연구원(ETRI) 플렉시블전자소자연구실에서 유연·신축성 전자소자와 바이오전자공학을 연구하고 있습니다. 쉽게 말해, 기존의 딱딱한 전자소자를 넘어 사람이나 식물처럼 부드럽고 복잡한 표면에도 자연스럽게 부착할 수 있는 전자기술을 개발하고 있습니다. 특히 최근에는 식물과 전자공학을 융합한 '식물전자공학(Plantronics)'이라는 새로운 분야를 연구하고 있습니다. 식물의 잎과 줄기에 초박막 전극과 센서를 부착해 식물의 상태를 전기신호로 읽어내고, 반대로 전기적 자극을 통해 생장과 대사를 조절하는 기술입니다. 궁극적으로는 식물뿐 아니라 사람, 로봇, 주변 환경 등 다양한 대상의 정보를 인공지능(AI)과 연결하는 전자 인터페이스를 구현하고자 합니다."
+                            },
+                            {
+                                "q": "입사 전에 했던 주요 연구·특허·프로젝트",
+                                "a": "저는 KAIST 원자력및양자공학과에서 박사학위를 취득했지만, 학위 과정에서는 반도체 미세패터닝과 나노공정 기술을 연구했습니다. 이후 기존 전공의 틀을 벗어나 새로운 분야에 도전하고자 미국 매사추세츠대학교 애머스트(UMass Amherst)와 일본 도쿄대학교에서 박사후연구원으로 근무하며 유연전자소자와 바이오전자공학 분야로 연구 영역을 확장했습니다. 반도체 공정에서 출발해 유연전자소자, 그리고 현재의 식물전자공학에 이르기까지 연구 분야와 대상은 계속 바뀌었지만, 기존 기술의 한계를 새로운 아이디어로 극복하고 이를 실제 소자로 구현한다는 연구의 본질은 같았습니다. 이러한 경험을 통해 특정 전공이나 기술에 머무르기보다, 해결하고자 하는 문제에 따라 새로운 분야를 배우고 도전하는 것이 중요하다는 것을 배웠습니다."
+                            },
+                            {
+                                "q": "입사에 필요한 준비",
+                                "a": "정부출연연구기관의 연구직에서는 전공에 대한 전문성과 연구 실적도 중요하지만, 그보다 근본적으로는 문제를 정의하고 해결하는 능력, 새로운 분야를 받아들이는 열린 자세, 그리고 연구에 대한 열정이 중요하다고 생각합니다. 저 역시 원자력공학과에서 학위를 취득했지만 현재는 바이오전자공학을 연구하고 있습니다. 처음부터 모든 분야의 지식을 갖출 수는 없으며, 연구 과정에서 필요한 지식과 기술을 끊임없이 배우게 됩니다. 따라서 자신이 어떤 전공을 했는지에 지나치게 얽매이기보다, 주어진 문제를 어떻게 해결할 것인지 고민하고 다양한 분야의 연구자들과 협력하는 경험을 쌓는 것이 좋겠습니다. 논문이나 특허의 숫자뿐 아니라 연구 과정에서 본인이 어떤 질문을 던지고, 어떤 시도를 통해 문제를 해결했는지를 보여줄 수 있다면 좋은 연구자로 성장할 수 있다고 생각합니다."
+                            },
+                            {
+                                "q": "정부출연연구기관을 목표로 하는 학부생에게 한마디",
+                                "a": "제가 생각하는 정부출연연구기관의 가장 큰 매력은 산업적으로 꼭 필요한 기술을 개발하면서도, 학문적으로 새로운 연구에 도전할 수 있다는 점입니다. 실제 산업과 사회의 문제를 해결하는 동시에 아직 누구도 시도하지 않은 기술을 연구할 수 있다는 것은 연구자로서 큰 장점입니다. 또한 개인의 연구 성과를 넘어 다양한 분야의 전문가들이 모인 조직의 역량과 공신력을 바탕으로, 혼자서는 이루기 어려운 연구를 수행하고 그 결과를 사회에 실질적인 변화로 연결할 수 있습니다. 저 역시 전공과 연구 분야를 여러 차례 바꾸면서 새로운 도전을 이어왔습니다. 학부생 여러분도 현재의 전공이 자신의 미래를 제한한다고 생각하지 않았으면 좋겠습니다. 기초를 충실히 쌓되 새로운 분야에 대한 호기심과 열린 마음을 가지고, 자신이 정말 해결하고 싶은 문제를 찾아 도전하길 바랍니다. 중요한 것은 어떤 분야에서 출발했느냐보다, 어떤 문제를 해결하고 어떤 가치를 만들어 내느냐라고 생각합니다."
+                            }
+                        ]
+                    },
+                    {
+                        "id": "data",
+                        "field": "ai",
+                        "tag": "데이터 분석",
+                        "icon": "/api/templates/assets/sirsoft-basic?file=images/didimdol/icon-network.svg",
+                        "institute": "한국과학기술정보연구원(KISTI)",
+                        "team": "기계공학·데이터 분석 전공",
+                        "headline": "정부과제를 기획하고 수행한 경험이 면접과 실무 모두에 도움이 됐어요",
+                        "read_min": 3,
+                        "qa": [
+                            {
+                                "q": "어떤 업무를 하고 계신가요?",
+                                "a": "저는 한국과학기술정보연구원(KISTI)에서 중소기업의 디지털 전환(DX)과 인공지능 전환(AX)을 돕는 기술지원 업무를 하고 있습니다.\n\n기업이 가진 데이터를 모으는 수집 파이프라인부터, 데이터의 의미와 관계를 정리하는 온톨로지, 그리고 그 위에서 스스로 판단하고 작업을 수행하는 에이전트형 서비스(agentic service)까지, 데이터가 실제 서비스로 이어지는 전 과정을 하나의 시스템으로 설계하고 개발하는 End-to-End 시스템 아키텍처 개발을 맡고 있습니다."
+                            },
+                            {
+                                "q": "입사 전에 했던 주요 연구·특허·프로젝트",
+                                "a": "입사 전에는 크게 두 갈래의 연구와 프로젝트를 했습니다.\n\n첫째는 의료 빅데이터 분석입니다. 여러 종류의 데이터를 함께 다루는 멀티모달 데이터 융합 및 분석 방법을 연구했고, 이를 바탕으로 뇌질환을 조기에 진단하는 플랫폼 개발에 참여했습니다.\n\n둘째는 멀티모달 영상 데이터 분석입니다. 배터리 제조 과정에서 일어나는 화재에 지능적으로 대응하는 방법을 다뤘고, AI 기반 초연결 모빌리티 안전기술 개발에도 참여했습니다.\n\n학부 전공은 기계공학이었지만, 의료와 제조, 모빌리티처럼 서로 다른 현장의 데이터를 분석하면서 데이터로 현장의 문제를 푸는 일을 이어 왔습니다."
+                            },
+                            {
+                                "q": "입사에 필요한 준비",
+                                "a": "논문과 특허 실적도 물론 중요합니다. 다만 제 경우에는 다수의 정부과제를 기획하고 수행해 본 경험이 면접을 준비할 때나 입사 후 업무에 대응할 때 큰 도움이 되었습니다.\n\n정부출연연구기관의 연구는 정부과제로 진행되는 경우가 많기 때문에, 과제를 기획하고 계획에 맞춰 수행하며 결과를 정리해 본 경험은 입사 후 맡게 되는 일과 바로 이어집니다. 학부생이라면 학부연구생이나 연구실 프로젝트에 참여해, 과제가 어떻게 기획되고 진행되는지 가까이에서 지켜보는 것부터 시작해 보면 좋겠습니다."
+                            },
+                            {
+                                "q": "정부출연연구기관을 목표로 하는 학부생에게 한마디",
+                                "a": "지원하려는 기관과 부서가 어떤 분야의 일을 하고 어떤 특성을 가졌는지 미리 파악해 두면 큰 도움이 됩니다.\n\n같은 데이터 분석이라도 기관과 부서에 따라 다루는 데이터와 풀려는 문제가 다릅니다. 기관 홈페이지의 연구 분야 소개와 공개된 과제 정보를 살펴보며, 이 부서에서 내 경험이 어디에 쓰일 수 있을지 미리 생각해 보세요. 그 준비가 지원서와 면접에서 나만의 이야기를 만드는 바탕이 됩니다."
+                            }
+                        ]
+                    }
+                ]
+            }
+        }
+    ],
+    "slots": {
+        "content": [
+            {
+                "type": "basic",
+                "name": "Div",
+                "props": {
+                    "className": "mx-auto flex w-full max-w-[1200px] flex-col gap-5 px-1 pb-6 pt-3 lg:gap-[30px] lg:px-0 lg:pb-[60px] lg:pt-9 lg:gap-7",
+                    "data-testid": "didimdol-interviews"
+                },
+                "children": [
+                    {
+                        "type": "basic",
+                        "name": "Div",
+                        "props": {
+                            "className": "flex w-full flex-col gap-[7px] lg:gap-[9px]"
+                        },
+                        "children": [
+                            {
+                                "type": "basic",
+                                "name": "Div",
+                                "props": {
+                                    "className": "hidden flex-wrap items-center gap-2 text-[12px] leading-[1.65] tracking-[-0.4px] text-didim-muted dark:text-gray-400 lg:flex"
+                                },
+                                "children": [
+                                    {
+                                        "type": "basic",
+                                        "name": "Button",
+                                        "props": {
+                                            "className": "hover:text-didim-green cursor-pointer",
+                                            "type": "button"
+                                        },
+                                        "actions": [
+                                            {
+                                                "type": "click",
+                                                "handler": "navigate",
+                                                "params": {
+                                                    "path": "/"
+                                                }
+                                            }
+                                        ],
+                                        "text": "$t:didimdol.nav.home"
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Span",
+                                        "props": {
+                                            "className": "text-didim-line"
+                                        },
+                                        "text": "/"
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Span",
+                                        "text": "$t:didimdol.nav.interviews"
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "basic",
+                                "name": "H1",
+                                "props": {
+                                    "className": "break-keep text-[24px] font-bold leading-[1.5] tracking-[-0.8px] text-didim-ink dark:text-white lg:text-[36px] lg:leading-[1.65] lg:tracking-[-0.4px]"
+                                },
+                                "text": "$t:didimdol.mentoring.title"
+                            },
+                            {
+                                "type": "basic",
+                                "name": "P",
+                                "props": {
+                                    "className": "break-keep text-[13px] leading-[1.5] tracking-[-0.3px] text-didim-muted dark:text-gray-400 lg:text-[16px] lg:leading-[1.65] lg:tracking-[-0.4px]"
+                                },
+                                "text": "$t:didimdol.mentoring.interview_subtitle"
+                            }
+                        ]
+                    },
+                    {
+                        "type": "basic",
+                        "name": "Div",
+                        "props": {
+                            "className": "flex w-full flex-col gap-5",
+                            "data-testid": "interview-section"
+                        },
+                        "children": [
+                            {
+                                "type": "basic",
+                                "name": "Div",
+                                "props": {
+                                    "className": "flex w-full flex-col gap-1.5"
+                                },
+                                "children": [
+                                    {
+                                        "type": "basic",
+                                        "name": "H2",
+                                        "props": {
+                                            "className": "text-[20px] font-bold leading-[1.65] tracking-[-0.4px] text-didim-ink dark:text-white lg:text-[24px]"
+                                        },
+                                        "text": "$t:didimdol.mentoring.interview_title"
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "P",
+                                        "props": {
+                                            "className": "break-keep text-[14px] leading-[1.7] text-didim-muted dark:text-gray-400"
+                                        },
+                                        "text": "$t:didimdol.mentoring.interview_desc"
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "basic",
+                                "name": "Div",
+                                "if": "{{!(query.interview ? ((interviews?.items ?? []).find(i => i.id === query.interview) ?? null) : null)}}",
+                                "props": {
+                                    "className": "grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5",
+                                    "data-testid": "interview-list"
+                                },
+                                "children": [
+                                    {
+                                        "type": "basic",
+                                        "name": "Button",
+                                        "iteration": {
+                                            "source": "{{interviews?.items ?? []}}",
+                                            "item_var": "iv",
+                                            "index_var": "ivIndex"
+                                        },
+                                        "props": {
+                                            "type": "button",
+                                            "className": "flex w-full flex-col items-start gap-3 rounded-[20px] border border-didim-line bg-white p-5 text-left hover:border-didim-green dark:border-gray-700 dark:bg-gray-900 dark:hover:border-emerald-400 cursor-pointer lg:p-6",
+                                            "data-testid": "interview-card-{{iv.id}}"
+                                        },
+                                        "actions": [
+                                            {
+                                                "type": "click",
+                                                "handler": "navigate",
+                                                "params": {
+                                                    "path": "/interviews",
+                                                    "query": {
+                                                        "interview": "{{iv.id}}"
+                                                    }
+                                                },
+                                                "comment": "audit:allow layout-list-context-navigate-merge-query 인터뷰 전문 열기 — 인터뷰 목록에는 이어받을 목록 상태가 없다"
+                                            }
+                                        ],
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "Div",
+                                                "props": {
+                                                    "className": "flex w-full items-center gap-2.5"
+                                                },
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Div",
+                                                        "props": {
+                                                            "className": "flex size-10 shrink-0 items-center justify-center rounded-full bg-didim-mint dark:bg-gray-800"
+                                                        },
+                                                        "children": [
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Img",
+                                                                "props": {
+                                                                    "className": "size-5",
+                                                                    "src": "{{iv.icon}}",
+                                                                    "alt": ""
+                                                                }
+                                                            }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "props": {
+                                                            "className": "text-[13px] font-bold text-didim-green dark:text-emerald-400"
+                                                        },
+                                                        "text": "{{iv.tag}}"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "props": {
+                                                            "className": "ml-auto text-[12px] text-didim-muted dark:text-gray-400"
+                                                        },
+                                                        "text": "$t:didimdol.mentoring.interview_read|min={{iv.read_min}}"
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "props": {
+                                                    "className": "break-keep text-[17px] font-bold leading-[1.5] tracking-[-0.4px] text-didim-ink dark:text-white lg:text-[19px]"
+                                                },
+                                                "text": "{{iv.headline}}"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "props": {
+                                                    "className": "break-keep text-[13px] leading-[1.6] text-didim-muted dark:text-gray-400"
+                                                },
+                                                "text": "{{iv.institute ? iv.institute + ' · ' + iv.team : iv.team}}"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "basic",
+                                "name": "Div",
+                                "if": "{{!!(query.interview ? ((interviews?.items ?? []).find(i => i.id === query.interview) ?? null) : null)}}",
+                                "props": {
+                                    "className": "flex w-full flex-col gap-8 rounded-[20px] border border-didim-line bg-white p-6 dark:border-gray-700 dark:bg-gray-900 lg:p-10",
+                                    "data-testid": "interview-article"
+                                },
+                                "children": [
+                                    {
+                                        "type": "basic",
+                                        "name": "Button",
+                                        "props": {
+                                            "type": "button",
+                                            "className": "self-start text-[14px] font-bold text-didim-green hover:underline dark:text-emerald-400",
+                                            "data-testid": "interview-back"
+                                        },
+                                        "text": "$t:didimdol.mentoring.interview_back",
+                                        "actions": [
+                                            {
+                                                "type": "click",
+                                                "handler": "navigate",
+                                                "params": {
+                                                    "path": "/interviews",
+                                                    "query": {}
+                                                },
+                                                "comment": "audit:allow layout-list-context-navigate-merge-query 인터뷰 목록으로 — 연 인터뷰만 닫는다"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "props": {
+                                            "className": "flex flex-col gap-3 border-b border-didim-line pb-6 dark:border-gray-700"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "Div",
+                                                "props": {
+                                                    "className": "flex items-center gap-2.5"
+                                                },
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Div",
+                                                        "props": {
+                                                            "className": "flex size-10 shrink-0 items-center justify-center rounded-full bg-didim-mint dark:bg-gray-800"
+                                                        },
+                                                        "children": [
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Img",
+                                                                "props": {
+                                                                    "className": "size-5",
+                                                                    "src": "{{((query.interview ? ((interviews?.items ?? []).find(i => i.id === query.interview) ?? null) : null))?.icon ?? ''}}",
+                                                                    "alt": ""
+                                                                }
+                                                            }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "props": {
+                                                            "className": "text-[13px] font-bold text-didim-green dark:text-emerald-400"
+                                                        },
+                                                        "text": "{{((query.interview ? ((interviews?.items ?? []).find(i => i.id === query.interview) ?? null) : null))?.tag ?? ''}}"
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "H3",
+                                                "props": {
+                                                    "className": "break-keep text-[22px] font-bold leading-[1.45] tracking-[-0.5px] text-didim-ink dark:text-white lg:text-[28px]"
+                                                },
+                                                "text": "{{((query.interview ? ((interviews?.items ?? []).find(i => i.id === query.interview) ?? null) : null))?.headline ?? ''}}"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "props": {
+                                                    "className": "break-keep text-[14px] text-didim-muted dark:text-gray-400"
+                                                },
+                                                "text": "{{((query.interview ? ((interviews?.items ?? []).find(i => i.id === query.interview) ?? null) : null))?.institute ? ((query.interview ? ((interviews?.items ?? []).find(i => i.id === query.interview) ?? null) : null)).institute + ' · ' + ((query.interview ? ((interviews?.items ?? []).find(i => i.id === query.interview) ?? null) : null)).team : (((query.interview ? ((interviews?.items ?? []).find(i => i.id === query.interview) ?? null) : null))?.team ?? '')}}"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "props": {
+                                            "className": "flex flex-col gap-8"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "Div",
+                                                "iteration": {
+                                                    "source": "{{((query.interview ? ((interviews?.items ?? []).find(i => i.id === query.interview) ?? null) : null))?.qa ?? []}}",
+                                                    "item_var": "qa",
+                                                    "index_var": "qaIndex"
+                                                },
+                                                "props": {
+                                                    "className": "flex flex-col gap-3"
+                                                },
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "H4",
+                                                        "props": {
+                                                            "className": "break-keep text-[16px] font-bold leading-[1.5] text-didim-green dark:text-emerald-400 lg:text-[18px]"
+                                                        },
+                                                        "text": "{{'Q' + (qaIndex + 1) + '. ' + qa.q}}"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "P",
+                                                        "props": {
+                                                            "className": "whitespace-pre-line break-keep text-[15px] leading-[1.85] tracking-[-0.3px] text-didim-ink dark:text-gray-200 lg:text-[16px]"
+                                                        },
+                                                        "text": "{{qa.a ?? ''}}"
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "P",
+                                        "props": {
+                                            "className": "break-keep rounded-[14px] bg-didim-mist p-4 text-[13px] leading-[1.65] text-didim-muted dark:text-gray-400 dark:bg-gray-800"
+                                        },
+                                        "text": "$t:didimdol.mentoring.interview_source"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "type": "basic",
+                        "name": "Div",
+                        "props": {
+                            "className": "flex w-full items-start gap-2.5 rounded-[14px] bg-didim-mist p-3.5 lg:rounded-[12px] lg:p-4  dark:bg-gray-800"
+                        },
+                        "children": [
+                            {
+                                "type": "basic",
+                                "name": "Img",
+                                "props": {
+                                    "className": "mt-0.5 size-[18px] shrink-0",
+                                    "src": "/api/templates/assets/sirsoft-basic?file=images/didimdol/icon-info.svg",
+                                    "alt": ""
+                                }
+                            },
+                            {
+                                "type": "basic",
+                                "name": "P",
+                                "props": {
+                                    "className": "flex-1 break-keep text-[12px] leading-[1.5] tracking-[-0.3px] text-didim-muted dark:text-gray-400 lg:text-[13px] lg:leading-[1.65] lg:tracking-[-0.4px]"
+                                },
+                                "text": "$t:didimdol.mentoring.interview_note"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+}

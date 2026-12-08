@@ -14,6 +14,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 import mentoring from '../../layouts/didimdol/mentoring.json';
+import interviewsLayout from '../../layouts/didimdol/interviews.json';
 import mentoringWrite from '../../layouts/didimdol/mentoring_write.json';
 import mentoringDetail from '../../layouts/didimdol/mentoring_detail.json';
 import mypageProfile from '../../layouts/mypage/profile.json';
@@ -52,7 +53,7 @@ const allKeysExist = (layout: any, section: string) => {
 
 describe('표현식 괄호', () => {
   it('바꾼 레이아웃의 모든 {{ }} 표현식이 닫혀 있다', () => {
-    for (const [name, layout] of Object.entries({ mentoring, mentoringWrite, mentoringDetail, mypageProfile, mypageView, jobs, jobDetail, profile })) {
+    for (const [name, layout] of Object.entries({ mentoring, interviewsLayout, mentoringWrite, mentoringDetail, mypageProfile, mypageView, jobs, jobDetail, profile })) {
       walk(layout, (n) => {
         for (const v of Object.values(n)) {
           if (typeof v !== 'string' || !v.includes('{{')) continue;
@@ -65,7 +66,7 @@ describe('표현식 괄호', () => {
 
 describe('연구직 인터뷰 — 데이터 분석', () => {
   it('KISTI 연구원 인터뷰이고 다른 인터뷰만큼 길다', () => {
-    const items = (mentoring as any).data_sources.find((d: any) => d.id === 'interviews').data.items;
+    const items = (interviewsLayout as any).data_sources.find((d: any) => d.id === 'interviews').data.items;
     const data = items.find((i: any) => i.id === 'data');
     expect(data.institute).toBe('한국과학기술정보연구원(KISTI)');
     const len = (it: any) => it.qa.reduce((n: number, q: any) => n + q.a.length, 0);
@@ -207,14 +208,14 @@ describe('홈 — 연구라는 일, 그 안의 하루', () => {
     let carousel: any;
     walk(home, (n) => { if (n.name === 'StoryCarousel') carousel = n; });
     const stories = carousel.props.items;
-    const interviews = (mentoring as any).data_sources.find((d: any) => d.id === 'interviews').data.items;
+    const interviews = (interviewsLayout as any).data_sources.find((d: any) => d.id === 'interviews').data.items;
     expect(stories.map((s: any) => s.id)).toEqual(interviews.map((i: any) => i.id));
     stories.forEach((s: any, k: number) => {
       const iv = interviews[k];
       expect(s.title).toBe(iv.headline);
       expect(s.tag).toBe(iv.tag);
       expect(s.meta.startsWith(iv.institute || iv.team)).toBe(true);
-      expect(s).toMatchObject({ path: '/mentoring', query: { tab: 'interview', interview: iv.id }, href: `/mentoring?tab=interview&interview=${iv.id}` });
+      expect(s).toMatchObject({ path: '/interviews', query: { interview: iv.id }, href: `/interviews?interview=${iv.id}` });
       expect(s.alt).toContain('AI 생성 이미지');
       const file = s.image.split('file=')[1];
       for (const dir of ['public', 'dist']) expect(fs.existsSync(path.resolve(__dirname, `../../${dir}/${file}`)), `${dir}/${file}`).toBe(true);
